@@ -1,0 +1,83 @@
+import { __ } from '@wordpress/i18n';
+import RedirectMsg from '@FC/RedirectMsg';
+import { getPlatformLink } from '@FDataStore/Chat/chatApi';
+import { useChatStore } from '@FDataStore/Chat/chatStore';
+import { createChatMessage } from '@FU/createChatMessage';
+import { getPlatformNameBySlug } from '@Utils/getPlatformNameBySlug';
+import { logFunnelComplete } from '@FDataStore/Chat/analyticsApi';
+
+/**
+ * Returns the initial chatbot message with internal logic and store updates.
+ * Everything is self-contained in this function.
+ *
+ * @param {(msg: object) => void} navigateToErrorPage
+ * @param {(url: string) => void} openLink
+ * @returns {object} botMsg
+ */
+export function getInitialMessages(navigateToErrorPage, openLink) {
+  const errorMessage = __(
+    'Sorry, no agents are available at the moment. Please try again later.',
+    'smashballoon-wpchat-livechat-customer-support',
+  );
+
+  const { setChatMessages, funnelContext, clearFunnelContext } = useChatStore.getState();
+
+  const handlePlatformClick = async (platform) => {
+    try {
+      // Log funnel completion if we came from a funnel
+      if (funnelContext) {
+        const { funnelId, funnelName, completionBlock, blockMessage } = funnelContext;
+
+        logFunnelComplete(funnelId, funnelName || '', completionBlock, 'converted', {
+          completion_block: completionBlock,
+          block_message: blockMessage,
+          selected_platform: platform,
+        });
+
+        // Small delay to ensure analytics are sent before potential redirect
+        await new Promise(resolve => setTimeout(resolve, 50));
+
+        // Clear the funnel context after logging
+        clearFunnelContext();
+      }
+
+      const agentData = await getPlatformLink(
+        platform,
+        '', // Empty chat message
+        '', // Empty file attachment
+        funnelContext ? 'funnel' : 'chat', // Pass source to backend
+        funnelContext?.funnelId || null // Pass funnel_id if from funnel
+      );
+
+      const message = <RedirectMsg {...agentData} platformName={getPlatformNameBySlug(platform)} />;
+
+      const msg = {
+        message,
+        messageType: 'receive',
+      };
+      setChatMessages((prev) => [...prev, msg]);
+
+      setTimeout(() => {
+        if (agentData?.link) {
+          openLink(agentData.link);
+        } else {
+          navigateToErrorPage(errorMessage);
+        }
+      }, 3000);
+    } catch {
+      navigateToErrorPage(errorMessage);
+    }
+  };
+
+  return createChatMessage(
+    __('Which platform would you like to talk on?', 'smashballoon-wpchat-livechat-customer-support'),
+    [
+      {
+        label: __('WhatsApp', 'smashballoon-wpchat-livechat-customer-support'),
+        onClick: () => handlePlatformClick('whatsapp'),
+      },
+    ],
+    'receive',
+    true,
+  );
+}

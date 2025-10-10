@@ -1,0 +1,190 @@
+import React, { useEffect } from 'react';
+import { useNavigate } from 'react-router';
+import { Reorder } from 'motion/react';
+import SvgLoader from '@Components/SvgLoader';
+import ChatFAQ from '@FC/ChatFAQ';
+import ChatSubSection from '@FC/ChatSubSection';
+import { getInitialMessages } from '@FC/getInitialMessages';
+import { logCTANavigation, logNavigation } from '@FDataStore/Chat/analyticsApi';
+import { useChatStore } from '@FDataStore/Chat/chatStore';
+import { createChatMessage } from '@FU/createChatMessage';
+import {
+  formatOffHoursMessage,
+  getOffHoursData,
+  isOffHoursError,
+} from '@FDataStore/Chat/offHoursHandler';
+import { cn } from '@Utils/cn';
+import { getLocalizeVariables } from '@Utils/getLocalizeVariables';
+
+// import your fetch function here
+/**
+ * Home component serves as the main landing page of the application.
+ *
+ * @component
+ * @returns {JSX.Element} The rendered Home component.
+ */
+export default function Home() {
+  const navigate = useNavigate();
+  const mode = location.hash.includes('/create') ? 'create' : 'edit';
+  // Zustand store values
+  const sendMessageIcon = useChatStore((s) => s.sendMessageIcon);
+  const sendMessageHeading = useChatStore((s) => s.sendMessageHeading);
+  const sendMessageSubHeading = useChatStore((s) => s.sendMessageSubHeading);
+  const headerHeading = useChatStore((s) => s.headerHeading);
+  const reorderableKeys = useChatStore((s) => s.reorderableKeys);
+  const setReorderableKeys = useChatStore((s) => s.setReorderableKeys);
+  const visibleMap = useChatStore((s) => s.visibleMap);
+  const headerHeadingClasses = useChatStore((s) => s.headerHeadingClasses);
+  const setNavigateTo = useChatStore((s) => s.setNavigateTo);
+  const chatFunnelId = useChatStore((s) => s.chatFunnelId);
+  const funnel = useChatStore((s) => s.funnel);
+  const wpChatBranding = useChatStore((s) => s.wpChatBranding);
+
+  useEffect(() => {
+    // Check if there's a funnel to load
+    const funnelId = chatFunnelId ? chatFunnelId : getLocalizeVariables('funnelId');
+    
+    if (funnelId || mode === 'create') {
+      // Navigate to chat with funnel information, but don't process the funnel yet
+      // The funnel will be processed and logged in the Chat component
+      navigate('/chat', { 
+        state: { 
+          funnelId,
+          funnelData: mode === 'create' ? funnel : null,
+          mode 
+        } 
+      });
+    }
+  }, []);
+
+  const showError = (error) => {
+    let chatMessage = '';
+
+    // Check for specific off-hours scenario
+    if (isOffHoursError(error)) {
+      const offHoursData = getOffHoursData(error);
+      chatMessage = formatOffHoursMessage(offHoursData);
+    } else {
+      // Handle other error types (no agents, configuration issues, etc.)
+      chatMessage =
+        error.message || "Sorry, we're unable to connect you right now. Please try again later.";
+    }
+
+    // Create simple chat message without suggestions
+    const errorMsg = createChatMessage(chatMessage, [], 'receive', true);
+
+    // Log error-triggered navigation
+    logNavigation('home', 'chat', {
+      navigation_type: 'error_redirect',
+      navigation_trigger: 'platform_error',
+      trigger_type: 'error_handling',
+      error_context: 'platform_connection_failed',
+    });
+
+    navigate('/chat', { state: { msg: errorMsg } });
+  };
+
+  const botMsg = getInitialMessages(showError, (url) => {
+    // Set flag to prevent funnel abandonment logging during platform redirect
+    window.wpChatPlatformRedirecting = true;
+    window.location.href = url;
+  });
+
+  const handleChatSectionClick = () => {
+    // Log enhanced CTA navigation event
+    logCTANavigation('home', 'chat', 'start_chat_button');
+    navigate('/chat', { state: { msg: botMsg } });
+  };
+
+  const handleReorder = (newOrder) => {
+    const validKeys = newOrder.filter((key) => key in componentsMap);
+    setReorderableKeys(validKeys);
+  };
+
+  useEffect(() => {
+    // Register navigate with Zustand on mount
+    setNavigateTo((route, state) => {
+      navigate(route, { state });
+    });
+  }, [navigate]);
+
+  const renderSendMessage = () => (
+    <ChatSubSection onClick={handleChatSectionClick}>
+      {sendMessageIcon && (
+        <ul className='wpchat:flex wpchat:cursor-pointer wpchat:gap-3 wpchat:pb-5 wpchat:align-middle'>
+          <li>
+            <SvgLoader
+              name='whatsapp'
+              className='wpchat:h-[22px] wpchat:w-[22px] wpchat:fill-widget-icon'
+            />
+          </li>
+        </ul>
+      )}
+      {sendMessageHeading && (
+        <h6 className='wpchat:m-0 wpchat:text-base wpchat:font-semibold wpchat:text-widget-text-1'>
+          {sendMessageHeading}
+        </h6>
+      )}
+      {sendMessageSubHeading && (
+        <p className='wpchat:text-sm wpchat:text-widget-text-2'>{sendMessageSubHeading}</p>
+      )}
+      <SvgLoader
+        name='chevronRight'
+        className='wpchat:absolute wpchat:top-1/2 wpchat:right-[12px] wpchat:h-[32px] wpchat:w-[32px] wpchat:-translate-y-1/2 wpchat:cursor-pointer wpchat:fill-widget-icon-1'
+      />
+    </ChatSubSection>
+  );
+
+  const renderFAQ = () => <ChatFAQ />;
+
+  // TODO: Replace placeholder when we start implementing AI features
+  const renderTalkToAi = () => <>talk to ai</>;
+
+  const renderWpChatBranding = () => {
+    return (
+      <div className='wpchat:flex wpchat:items-center wpchat:justify-center wpchat:px-2.5 wpchat:absolute wpchat:bottom-0 wpchat:left-0 wpchat:bg-widget-bg-1 wpchat:w-full wpchat:border-t wpchat:border-widget-border wpchat:backdrop-blur'>
+        <SvgLoader name={wpChatBranding} />
+      </div>
+    );
+  };
+
+  const componentsMap = {
+    sendMessage: renderSendMessage,
+    frequentQuestions: renderFAQ,
+    // talktoai: renderTalkToAi,
+    wpChatBranding: renderWpChatBranding
+  };
+
+  return (
+    <div className={cn('wpchat:min-h-[580px] wpchat:p-3 wpchat:[background:var(--wpchat-color-background)]', visibleMap?.wpChatBranding && 'wpchat:pb-10')}>
+      {headerHeading && (
+        <h2
+          className={cn(
+            'wpchat:bg-clip-text wpchat:text-4xl wpchat:font-semibold wpchat:text-transparent',
+            headerHeadingClasses,
+          )}
+          style={{
+            background: 'var(--wpchat-color-widget-heading)',
+            WebkitBackgroundClip: 'text',
+          }}
+        >
+          {headerHeading}
+        </h2>
+      )}
+    {/* Reorderable sections (branding excluded) */}
+    <Reorder.Group axis="y" values={reorderableKeys} onReorder={handleReorder}>
+      {reorderableKeys.map(
+        (key) =>
+          key !== 'wpChatBranding' && visibleMap?.[key] !== false ? (
+            <Reorder.Item key={key} value={key}>
+              {componentsMap[key]?.()}
+            </Reorder.Item>
+          ) : null
+      )}
+    </Reorder.Group>
+
+    {/* Branding (no animation, hide/show works) */}
+    {visibleMap?.wpChatBranding && renderWpChatBranding()}
+  </div>
+  );
+}
