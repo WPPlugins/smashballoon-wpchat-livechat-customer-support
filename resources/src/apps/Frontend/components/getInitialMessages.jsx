@@ -12,9 +12,10 @@ import { logFunnelComplete } from '@FDataStore/Chat/analyticsApi';
  *
  * @param {(msg: object) => void} navigateToErrorPage
  * @param {(url: string) => void} openLink
+ * @param {Array<string>} availablePlatforms - Array of platform slugs (strings), e.g. ['whatsapp', 'telegram', 'messenger', 'instagram']. Each slug should correspond to a supported platform.
  * @returns {object} botMsg
  */
-export function getInitialMessages(navigateToErrorPage, openLink) {
+export function getInitialMessages(navigateToErrorPage, openLink, availablePlatforms = null) {
   const errorMessage = __(
     'Sorry, no agents are available at the moment. Please try again later.',
     'smashballoon-wpchat-livechat-customer-support',
@@ -69,14 +70,22 @@ export function getInitialMessages(navigateToErrorPage, openLink) {
     }
   };
 
+  // Use the dynamic available platforms list passed from parent
+  // If no platforms available, show empty options
+  const platformsToShow = availablePlatforms || [];
+
+  // Map platform slugs to display options with proper labels
+  // Filter out any invalid platforms to be safe
+  const platformOptions = platformsToShow
+    .filter(platformSlug => platformSlug && typeof platformSlug === 'string')
+    .map(platformSlug => ({
+      label: getPlatformNameBySlug(platformSlug),
+      onClick: () => handlePlatformClick(platformSlug),
+    }));
+
   return createChatMessage(
     __('Which platform would you like to talk on?', 'smashballoon-wpchat-livechat-customer-support'),
-    [
-      {
-        label: __('WhatsApp', 'smashballoon-wpchat-livechat-customer-support'),
-        onClick: () => handlePlatformClick('whatsapp'),
-      },
-    ],
+    platformOptions,
     'receive',
     true,
   );

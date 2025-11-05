@@ -7,7 +7,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-10-10T13:21:16+00:00\n"
+"POT-Creation-Date: 2025-11-03T14:38:54+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.9.0\n"
 "X-Domain: smashballoon-wpchat-livechat-customer-support\n"
@@ -16,6 +16,7 @@ msgstr ""
 #: src/Common/Services/AdminPagesService.php:75
 #: src/Common/Services/AdminPagesService.php:76
 #: src/apps/Admin/pages/Customizer/Panels/AssistantAvatarPanel.jsx:51
+#: src/apps/Admin/pages/Customizer/Panels/AssistantAvatarPanel.jsx:52
 msgid "WPChat"
 msgstr ""
 
@@ -147,51 +148,59 @@ msgstr ""
 msgid "End time for the schedule."
 msgstr ""
 
-#: src/Common/RestAPI/ChatPlatformEndpoint.php:105
+#: src/Common/RestAPI/ChatPlatformEndpoint.php:146
+msgid "[WPC-NET-003] Failed to check platform availability"
+msgstr ""
+
+#: src/Common/RestAPI/ChatPlatformEndpoint.php:170
 msgid "Unsupported platform specified."
 msgstr ""
 
-#: src/Common/RestAPI/ChatPlatformEndpoint.php:139
+#: src/Common/RestAPI/ChatPlatformEndpoint.php:204
 msgid "An error occurred: "
 msgstr ""
 
-#: src/Common/RestAPI/ChatPlatformEndpoint.php:172
+#: src/Common/RestAPI/ChatPlatformEndpoint.php:237
 msgid "Agents are currently offline."
 msgstr ""
 
-#: src/Common/RestAPI/ChatPlatformEndpoint.php:178
-msgid "No agents are currently available. Please try again later."
+#: src/Common/RestAPI/ChatPlatformEndpoint.php:246
+msgid "[WPC-AGT-005] No agents available for %s. Please try another platform or contact us later."
 msgstr ""
 
-#: src/Common/RestAPI/ChatPlatformEndpoint.php:185
-msgid "The assigned agent does not have this platform configured."
+#: src/Common/RestAPI/ChatPlatformEndpoint.php:254
+msgid "[WPC-AGT-006] No agents are currently available. Please try again later."
 msgstr ""
 
-#: src/Common/RestAPI/ChatPlatformEndpoint.php:190
+#: src/Common/RestAPI/ChatPlatformEndpoint.php:263
+msgid "[WPC-SYS-004] System configuration error. Please contact support."
+msgstr ""
+
+#: src/Common/RestAPI/ChatPlatformEndpoint.php:268
 msgid "Unable to generate redirection link for the assigned agent."
 msgstr ""
 
-#: src/Common/RestAPI/ChatPlatformEndpoint.php:260
-msgid "The platform to redirect to (e.g., whatsapp, telegram)."
+#: src/Common/RestAPI/ChatPlatformEndpoint.php:338
+msgid "The platform to redirect to (e.g., whatsapp, telegram, messenger, instagram)."
 msgstr ""
 
-#: src/Common/RestAPI/ChatPlatformEndpoint.php:265
+#: src/Common/RestAPI/ChatPlatformEndpoint.php:343
 msgid "Custom text to include in the redirection link."
 msgstr ""
 
-#: src/Common/RestAPI/ChatPlatformEndpoint.php:274
+#: src/Common/RestAPI/ChatPlatformEndpoint.php:352
 msgid "URL of a PDF file to include in the redirection link."
 msgstr ""
 
-#: src/Common/RestAPI/ChatPlatformEndpoint.php:281
+#: src/Common/RestAPI/ChatPlatformEndpoint.php:359
 msgid "Source of the redirect request (chat or funnel)."
 msgstr ""
 
-#: src/Common/RestAPI/ChatPlatformEndpoint.php:286
+#: src/Common/RestAPI/ChatPlatformEndpoint.php:364
 msgid "Funnel ID if the source is funnel."
 msgstr ""
 
-#: src/Common/RestAPI/ChatPlatformEndpoint.php:291
+#: src/Common/RestAPI/ChatPlatformEndpoint.php:369
 msgid "Nonce for security."
 msgstr ""
 
@@ -609,16 +618,16 @@ msgstr ""
 #: src/Common/Services/AdminPagesService.php:119
 #: src/Common/Services/AdminPagesService.php:120
 #: src/apps/Admin/components/Dashboard/FeatureCards.jsx:16
-#: src/apps/Admin/pages/Agent/Agent.jsx:115
-#: src/apps/Admin/pages/Agent/AgentSingle.jsx:122
-#: src/pro/apps/Admin/pages/Agent/AgentSettings.jsx:135
+#: src/apps/Admin/pages/Agent/Agent.jsx:113
+#: src/apps/Admin/pages/Agent/AgentSettings.jsx:152
+#: src/apps/Admin/pages/Agent/AgentSingle.jsx:209
 msgid "Agents"
 msgstr ""
 
 #: src/Common/Services/AdminPagesService.php:128
 #: src/Common/Services/AdminPagesService.php:129
 #: src/apps/Admin/components/Dashboard/FeatureCards.jsx:28
-#: src/apps/Admin/pages/Faq/Faq.jsx:200
+#: src/apps/Admin/pages/Faq/Faq.jsx:203
 #: src/pro/apps/Admin/components/Analytics/FrequentQuestions.jsx:52
 msgid "Frequent Questions"
 msgstr ""
@@ -637,8 +646,8 @@ msgstr ""
 
 #: src/Common/Services/AdminPagesService.php:146
 #: src/Common/Services/AdminPagesService.php:147
+#: src/apps/Admin/pages/Agent/AgentSettings.jsx:153
 #: src/apps/Admin/pages/Settings.jsx:307
-#: src/pro/apps/Admin/pages/Agent/AgentSettings.jsx:136
 msgid "Settings"
 msgstr ""
 
@@ -1277,29 +1286,29 @@ msgstr ""
 msgid "Add smart rules for requests when no agents are available"
 msgstr ""
 
-#: src/apps/Admin/components/Agent/AgentCreateEdit.jsx:159
+#: src/apps/Admin/components/Agent/AgentCreateEdit.jsx:172
 msgid "Profile Picture"
 msgstr ""
 
-#: src/apps/Admin/components/Agent/AgentCreateEdit.jsx:160
+#: src/apps/Admin/components/Agent/AgentCreateEdit.jsx:173
 msgid "Upload a square image that represents your agent. This will be displayed to customers during chat conversations."
 msgstr ""
 
-#: src/apps/Admin/components/Agent/AgentCreateEdit.jsx:169
+#: src/apps/Admin/components/Agent/AgentCreateEdit.jsx:182
 msgid "Agent Name"
 msgstr ""
 
-#: src/apps/Admin/components/Agent/AgentCreateEdit.jsx:191
+#: src/apps/Admin/components/Agent/AgentCreateEdit.jsx:204
 msgid "Contact Details"
 msgstr ""
 
-#: src/apps/Admin/components/Agent/AgentCreateEdit.jsx:192
+#: src/apps/Admin/components/Agent/AgentCreateEdit.jsx:205
 msgid "These are platforms customers will get in touch with"
 msgstr ""
 
 #: src/apps/Admin/components/Agent/AgentSingleItem.jsx:106
-#: src/apps/Admin/pages/Agent/AgentSingle.jsx:125
-#: src/apps/Admin/pages/Faq/Faq.jsx:276
+#: src/apps/Admin/pages/Agent/AgentSingle.jsx:212
+#: src/apps/Admin/pages/Faq/Faq.jsx:279
 #: src/apps/Admin/pages/Funnel/Funnel.jsx:216
 #: src/pro/apps/Admin/components/Funnels/VisibilityTags.jsx:80
 #: src/pro/apps/Admin/pages/Funnel/FunnelCreateEdit.jsx:239
@@ -1312,9 +1321,21 @@ msgid "You cannot delete the only agent"
 msgstr ""
 
 #: src/apps/Admin/components/Agent/AgentSingleItem.jsx:132
-#: src/apps/Admin/pages/Faq/Faq.jsx:312
+#: src/apps/Admin/pages/Faq/Faq.jsx:315
 #: src/apps/Admin/pages/Funnel/Funnel.jsx:250
 msgid "Delete"
+msgstr ""
+
+#: src/apps/Admin/components/Agent/PlatformCoverageWarning.jsx:78
+msgid "%s is enabled but no agents have it configured. Configure this platform for at least one agent by editing an agent below."
+msgstr ""
+
+#: src/apps/Admin/components/Agent/PlatformCoverageWarning.jsx:82
+msgid "%s are enabled but no agents have them configured. Configure these platforms for at least one agent by editing an agent below."
+msgstr ""
+
+#: src/apps/Admin/components/Agent/PlatformCoverageWarning.jsx:89
+msgid "Platform Configuration Warning"
 msgstr ""
 
 #: src/apps/Admin/components/BulkActionSelect.jsx:23
@@ -1380,8 +1401,8 @@ msgstr ""
 #: src/apps/Admin/components/Dashboard/OverviewCard.jsx:140
 #: src/apps/Admin/components/Dashboard/OverviewCard.jsx:166
 #: src/apps/Admin/components/Faq/FaqCreateEdit.jsx:191
-#: src/apps/Admin/pages/Faq/Faq.jsx:191
-#: src/apps/Admin/pages/Faq/Faq.jsx:382
+#: src/apps/Admin/pages/Faq/Faq.jsx:194
+#: src/apps/Admin/pages/Faq/Faq.jsx:385
 #: src/pro/apps/Admin/pages/Funnel/FunnelCreateEdit.jsx:353
 #: src/pro/apps/Admin/pages/Funnel/FunnelSingle.jsx:129
 #: src/pro/apps/Admin/pages/Funnel/FunnelSingle.jsx:133
@@ -1396,7 +1417,7 @@ msgid "Visibility Settings"
 msgstr ""
 
 #: src/apps/Admin/components/DefaultModal.jsx:45
-#: src/apps/Admin/pages/Agent/AgentSingle.jsx:112
+#: src/apps/Admin/pages/Agent/AgentSingle.jsx:199
 #: src/apps/Admin/pages/Faq/FaqSingle.jsx:93
 #: src/pro/apps/Admin/components/Funnels/OptionEditor.jsx:109
 msgid "Cancel"
@@ -1404,7 +1425,7 @@ msgstr ""
 
 #: src/apps/Admin/components/DefaultModal.jsx:63
 #: src/apps/Admin/components/Onboarding/ProFeaturesModal.jsx:71
-#: src/apps/Admin/pages/Customizer/Customizer.jsx:80
+#: src/apps/Admin/pages/Customizer/Customizer.jsx:112
 msgid "Close"
 msgstr ""
 
@@ -1451,7 +1472,7 @@ msgid "The preview of the answer of your question will appear here once"
 msgstr ""
 
 #: src/apps/Admin/components/Faq/FaqCreateEdit.jsx:146
-#: src/apps/Admin/pages/Faq/Faq.jsx:227
+#: src/apps/Admin/pages/Faq/Faq.jsx:230
 msgid "Question"
 msgstr ""
 
@@ -1476,12 +1497,12 @@ msgid "How your FAQ will look like in the chatbot"
 msgstr ""
 
 #: src/apps/Admin/components/Faq/FaqToken.jsx:141
-#: src/pro/apps/Admin/pages/Agent/AgentSettings.jsx:151
+#: src/apps/Admin/pages/Agent/AgentSettings.jsx:179
 msgid "Disable"
 msgstr ""
 
 #: src/apps/Admin/components/Faq/FaqToken.jsx:142
-#: src/pro/apps/Admin/pages/Agent/AgentSettings.jsx:149
+#: src/apps/Admin/pages/Agent/AgentSettings.jsx:177
 msgid "Enable"
 msgstr ""
 
@@ -1528,7 +1549,6 @@ msgstr ""
 #: src/apps/Admin/pages/Home/GettingStarted.jsx:81
 #: src/apps/Admin/pages/Home/GettingStarted.jsx:91
 #: src/apps/Admin/pages/Home/GettingStarted.jsx:101
-#: src/apps/Frontend/components/getInitialMessages.jsx:76
 #: src/utils/getPlatformNameBySlug.jsx:12
 msgid "WhatsApp"
 msgstr ""
@@ -1632,7 +1652,7 @@ msgid "Activate and Complete Setup"
 msgstr ""
 
 #: src/apps/Admin/components/Onboarding/OnboardingNavigation.jsx:63
-#: src/apps/Admin/pages/Customizer/DrillMenu.jsx:409
+#: src/apps/Admin/pages/Customizer/DrillMenu.jsx:419
 msgid "Back"
 msgstr ""
 
@@ -1846,15 +1866,15 @@ msgstr ""
 msgid "onboarding-messenger-background"
 msgstr ""
 
-#: src/apps/Admin/components/Onboarding/Steps/SelectTheme.jsx:63
+#: src/apps/Admin/components/Onboarding/Steps/SelectTheme.jsx:76
 msgid "Theme"
 msgstr ""
 
-#: src/apps/Admin/components/Onboarding/Steps/SelectTheme.jsx:66
+#: src/apps/Admin/components/Onboarding/Steps/SelectTheme.jsx:79
 msgid "This is how your chatbot would look like."
 msgstr ""
 
-#: src/apps/Admin/components/Onboarding/Steps/SelectTheme.jsx:67
+#: src/apps/Admin/components/Onboarding/Steps/SelectTheme.jsx:80
 msgid "Don't worry about the colors. You can change them later!"
 msgstr ""
 
@@ -2228,7 +2248,7 @@ msgid "Lite"
 msgstr ""
 
 #: src/apps/Admin/data/license/licenseApi.js:254
-#: src/utils/getPlatformNameBySlug.jsx:16
+#: src/utils/getPlatformNameBySlug.jsx:20
 msgid "Unknown"
 msgstr ""
 
@@ -2277,105 +2297,170 @@ msgstr ""
 msgid "Activate"
 msgstr ""
 
-#: src/apps/Admin/pages/Agent/Agent.jsx:23
+#: src/apps/Admin/pages/Agent/Agent.jsx:24
 msgid "Upgrade to add unlimited agents"
 msgstr ""
 
-#: src/apps/Admin/pages/Agent/Agent.jsx:27
+#: src/apps/Admin/pages/Agent/Agent.jsx:28
 msgid "Get detailed analytics and much more when you upgrade"
 msgstr ""
 
-#: src/apps/Admin/pages/Agent/Agent.jsx:34
+#: src/apps/Admin/pages/Agent/Agent.jsx:35
 msgid "Add unlimited agents"
 msgstr ""
 
-#: src/apps/Admin/pages/Agent/Agent.jsx:35
+#: src/apps/Admin/pages/Agent/Agent.jsx:36
 msgid "Add an unlimited number of agents to scale your support team"
 msgstr ""
 
-#: src/apps/Admin/pages/Agent/Agent.jsx:42
+#: src/apps/Admin/pages/Agent/Agent.jsx:43
 msgid "Add agent times"
 msgstr ""
 
-#: src/apps/Admin/pages/Agent/Agent.jsx:43
+#: src/apps/Admin/pages/Agent/Agent.jsx:44
 msgid "Fine tune agent timings and we smartly route requests to agents that are available "
 msgstr ""
 
-#: src/apps/Admin/pages/Agent/Agent.jsx:101
+#: src/apps/Admin/pages/Agent/Agent.jsx:102
 #: src/pro/apps/Admin/components/Agent/NewAgentInfo.jsx:49
 msgid "New Agent"
 msgstr ""
 
-#: src/apps/Admin/pages/Agent/Agent.jsx:107
+#: src/apps/Admin/pages/Agent/Agent.jsx:106
 msgid "Agent Settings"
 msgstr ""
 
-#: src/apps/Admin/pages/Agent/AgentSingle.jsx:36
-#: src/apps/Admin/pages/Agent/AgentSingle.jsx:81
-msgid "Agent saved successfully"
+#: src/apps/Admin/pages/Agent/AgentSettings.jsx:73
+msgid "Disable contact option"
 msgstr ""
 
-#: src/apps/Admin/pages/Agent/AgentSingle.jsx:46
-msgid "Agent name is required."
+#: src/apps/Admin/pages/Agent/AgentSettings.jsx:74
+msgid "Disable all contact methods when agents are offline. Customers will see business hours."
 msgstr ""
 
-#: src/apps/Admin/pages/Agent/AgentSingle.jsx:53
-msgid "A valid phone number with country code is required."
+#: src/apps/Admin/pages/Agent/AgentSettings.jsx:81
+msgid "Redirect to an off-hours agent"
 msgstr ""
 
-#: src/apps/Admin/pages/Agent/AgentSingle.jsx:71
-msgid "Agent updated successfully"
+#: src/apps/Admin/pages/Agent/AgentSettings.jsx:82
+msgid "Redirect to an agent of your choice"
 msgstr ""
 
-#: src/apps/Admin/pages/Agent/AgentSingle.jsx:90
-msgid "[WPC-AGT-007] Error saving agent data"
+#: src/apps/Admin/pages/Agent/AgentSettings.jsx:103
+msgid "At least one platform must be active before saving."
 msgstr ""
 
-#: src/apps/Admin/pages/Agent/AgentSingle.jsx:108
+#: src/apps/Admin/pages/Agent/AgentSettings.jsx:125
+#: src/apps/Admin/pages/Customizer/Customizer.jsx:58
+#: src/apps/Admin/pages/Onboarding.jsx:201
+#: src/apps/Admin/pages/Settings.jsx:164
+msgid "Settings saved successfully"
+msgstr ""
+
+#: src/apps/Admin/pages/Agent/AgentSettings.jsx:141
+#: src/apps/Admin/pages/Agent/AgentSingle.jsx:195
 #: src/apps/Admin/pages/Faq/FaqSingle.jsx:89
 #: src/apps/Admin/pages/Settings.jsx:295
 #: src/apps/Admin/pages/Visibility.jsx:112
-#: src/pro/apps/Admin/pages/Agent/AgentSettings.jsx:124
 #: src/pro/apps/Admin/pages/Funnel/FunnelCreateEdit.jsx:262
 #: src/pro/apps/Admin/pages/Funnel/FunnelVisibility.jsx:103
 msgid "Save Changes"
 msgstr ""
 
-#: src/apps/Admin/pages/Agent/AgentSingle.jsx:109
-#: src/apps/Admin/pages/Customizer/Customizer.jsx:58
+#: src/apps/Admin/pages/Agent/AgentSettings.jsx:143
+#: src/apps/Admin/pages/Agent/AgentSingle.jsx:196
+#: src/apps/Admin/pages/Customizer/Customizer.jsx:90
 #: src/apps/Admin/pages/Faq/FaqSingle.jsx:90
 #: src/apps/Admin/pages/Settings.jsx:296
 #: src/apps/Admin/pages/Visibility.jsx:114
 #: src/pro/apps/Admin/components/Funnels/OptionEditor.jsx:105
-#: src/pro/apps/Admin/pages/Agent/AgentSettings.jsx:126
 #: src/pro/apps/Admin/pages/Funnel/FunnelCreateEdit.jsx:264
 #: src/pro/apps/Admin/pages/Funnel/FunnelVisibility.jsx:104
 msgid "Save"
 msgstr ""
 
+#: src/apps/Admin/pages/Agent/AgentSettings.jsx:170
+#: src/pro/apps/Admin/components/Agent/AgentCreateEditPro.jsx:57
+msgid "Timings"
+msgstr ""
+
+#: src/apps/Admin/pages/Agent/AgentSettings.jsx:171
+msgid "Each support agent can have their own timings. Chat Assistant will use these timings to smartly route requests."
+msgstr ""
+
+#: src/apps/Admin/pages/Agent/AgentSettings.jsx:186
+msgid "Off hours rules"
+msgstr ""
+
+#: src/apps/Admin/pages/Agent/AgentSettings.jsx:187
+msgid "In case no agents are available, these rules would be followed"
+msgstr ""
+
+#: src/apps/Admin/pages/Agent/AgentSettings.jsx:232
+msgid "Select Agent"
+msgstr ""
+
+#: src/apps/Admin/pages/Agent/AgentSettings.jsx:254
+msgid "Platforms"
+msgstr ""
+
+#: src/apps/Admin/pages/Agent/AgentSettings.jsx:255
+msgid "Your customers will be provided option to get in touch with on the following platforms"
+msgstr ""
+
+#: src/apps/Admin/pages/Agent/AgentSingle.jsx:39
+#: src/apps/Admin/pages/Agent/AgentSingle.jsx:168
+msgid "Agent saved successfully"
+msgstr ""
+
+#: src/apps/Admin/pages/Agent/AgentSingle.jsx:86
+msgid "Agent name is required."
+msgstr ""
+
+#: src/apps/Admin/pages/Agent/AgentSingle.jsx:98
+msgid "Please enter a valid WhatsApp phone number with country code (e.g., +1234567890)."
+msgstr ""
+
+#: src/apps/Admin/pages/Agent/AgentSingle.jsx:105
+msgid "Please enter a valid Telegram username (5-32 characters) or phone number with country code (e.g., +1234567890)."
+msgstr ""
+
+#: src/apps/Admin/pages/Agent/AgentSingle.jsx:112
+msgid "Please enter a valid Messenger username or numeric ID (10-20 digits)."
+msgstr ""
+
+#: src/apps/Admin/pages/Agent/AgentSingle.jsx:119
+msgid "Please enter a valid Instagram username (1-30 characters, letters, numbers, periods, and underscores only)."
+msgstr ""
+
 #: src/apps/Admin/pages/Agent/AgentSingle.jsx:126
+msgid "Please enter a valid phone number with country code (e.g., +1234567890)."
+msgstr ""
+
+#: src/apps/Admin/pages/Agent/AgentSingle.jsx:133
+msgid "Please enter a valid phone number with country code for iMessage (e.g., +1234567890)."
+msgstr ""
+
+#: src/apps/Admin/pages/Agent/AgentSingle.jsx:158
+msgid "Agent updated successfully"
+msgstr ""
+
+#: src/apps/Admin/pages/Agent/AgentSingle.jsx:177
+msgid "[WPC-AGT-007] Error saving agent data"
+msgstr ""
+
+#: src/apps/Admin/pages/Agent/AgentSingle.jsx:213
 #: src/pro/apps/Admin/pages/Funnel/FunnelCreateEdit.jsx:238
 msgid "Create"
 msgstr ""
 
-#: src/apps/Admin/pages/Customizer/Customizer.jsx:39
-#: src/apps/Admin/pages/Onboarding.jsx:201
-#: src/apps/Admin/pages/Settings.jsx:164
-#: src/pro/apps/Admin/pages/Agent/AgentSettings.jsx:108
-msgid "Settings saved successfully"
-msgstr ""
-
-#: src/apps/Admin/pages/Customizer/Customizer.jsx:79
+#: src/apps/Admin/pages/Customizer/Customizer.jsx:111
 msgid "Close Editor"
 msgstr ""
 
-#: src/apps/Admin/pages/Customizer/Customizer.jsx:91
-#: src/apps/Admin/pages/Customizer/Customizer.jsx:94
+#: src/apps/Admin/pages/Customizer/Customizer.jsx:123
+#: src/apps/Admin/pages/Customizer/Customizer.jsx:126
 msgid "Chat Assistant Editor"
-msgstr ""
-
-#: src/apps/Admin/pages/Customizer/Panels/AssistantAvatarPanel.jsx:52
-msgid "WPChat Alt"
 msgstr ""
 
 #: src/apps/Admin/pages/Customizer/Panels/AssistantAvatarPanel.jsx:53
@@ -2482,36 +2567,36 @@ msgstr ""
 msgid "Like the theme but need different colors? Customise them"
 msgstr ""
 
-#: src/apps/Admin/pages/Faq/Faq.jsx:184
+#: src/apps/Admin/pages/Faq/Faq.jsx:187
 msgid "New Question"
 msgstr ""
 
-#: src/apps/Admin/pages/Faq/Faq.jsx:297
+#: src/apps/Admin/pages/Faq/Faq.jsx:300
 #: src/apps/Admin/pages/Funnel/Funnel.jsx:233
 msgid "Clone"
 msgstr ""
 
-#: src/apps/Admin/pages/Faq/Faq.jsx:331
+#: src/apps/Admin/pages/Faq/Faq.jsx:334
 #: src/apps/Admin/pages/Funnel/Funnel.jsx:270
 msgid "«"
 msgstr ""
 
-#: src/apps/Admin/pages/Faq/Faq.jsx:340
+#: src/apps/Admin/pages/Faq/Faq.jsx:343
 #: src/apps/Admin/pages/Funnel/Funnel.jsx:278
 msgid "‹"
 msgstr ""
 
-#: src/apps/Admin/pages/Faq/Faq.jsx:344
+#: src/apps/Admin/pages/Faq/Faq.jsx:347
 #: src/apps/Admin/pages/Funnel/Funnel.jsx:281
 msgid "of"
 msgstr ""
 
-#: src/apps/Admin/pages/Faq/Faq.jsx:354
+#: src/apps/Admin/pages/Faq/Faq.jsx:357
 #: src/apps/Admin/pages/Funnel/Funnel.jsx:290
 msgid "›"
 msgstr ""
 
-#: src/apps/Admin/pages/Faq/Faq.jsx:363
+#: src/apps/Admin/pages/Faq/Faq.jsx:366
 #: src/apps/Admin/pages/Funnel/Funnel.jsx:298
 msgid "»"
 msgstr ""
@@ -3109,11 +3194,11 @@ msgstr ""
 msgid "We couldn't find any answer matching that result. Please try another keyword."
 msgstr ""
 
-#: src/apps/Frontend/components/getInitialMessages.jsx:18
+#: src/apps/Frontend/components/getInitialMessages.jsx:19
 msgid "Sorry, no agents are available at the moment. Please try again later."
 msgstr ""
 
-#: src/apps/Frontend/components/getInitialMessages.jsx:73
+#: src/apps/Frontend/components/getInitialMessages.jsx:87
 msgid "Which platform would you like to talk on?"
 msgstr ""
 
@@ -3252,11 +3337,6 @@ msgstr ""
 msgid "Su"
 msgstr ""
 
-#: src/pro/apps/Admin/components/Agent/AgentCreateEditPro.jsx:57
-#: src/pro/apps/Admin/pages/Agent/AgentSettings.jsx:142
-msgid "Timings"
-msgstr ""
-
 #: src/pro/apps/Admin/components/Agent/AgentCreateEditPro.jsx:58
 msgid "Add what time this support agent is available"
 msgstr ""
@@ -3277,11 +3357,15 @@ msgstr ""
 msgid "All queries are redirected to this agent %s when no agents are available. %s%s You can edit this in the Agent Settings."
 msgstr ""
 
-#: src/pro/apps/Admin/components/Agent/AgentSingleItemPro.jsx:136
+#: src/pro/apps/Admin/components/Agent/AgentSingleItemPro.jsx:125
+msgid "No platforms configured"
+msgstr ""
+
+#: src/pro/apps/Admin/components/Agent/AgentSingleItemPro.jsx:160
 msgid "∙  "
 msgstr ""
 
-#: src/pro/apps/Admin/components/Agent/AgentSingleItemPro.jsx:140
+#: src/pro/apps/Admin/components/Agent/AgentSingleItemPro.jsx:164
 msgid " to "
 msgstr ""
 
@@ -3835,46 +3919,6 @@ msgstr ""
 msgid "[WPC-FUN-015] Error saving visibility"
 msgstr ""
 
-#: src/pro/apps/Admin/pages/Agent/AgentSettings.jsx:70
-msgid "Disable contact option"
-msgstr ""
-
-#: src/pro/apps/Admin/pages/Agent/AgentSettings.jsx:71
-msgid "Disable all contact methods when agents are offline. Customers will see business hours."
-msgstr ""
-
-#: src/pro/apps/Admin/pages/Agent/AgentSettings.jsx:78
-msgid "Redirect to an off-hours agent"
-msgstr ""
-
-#: src/pro/apps/Admin/pages/Agent/AgentSettings.jsx:79
-msgid "Redirect to an agent of your choice"
-msgstr ""
-
-#: src/pro/apps/Admin/pages/Agent/AgentSettings.jsx:143
-msgid "Each support agent can have their own timings. Chat Assistant will use these timings to smartly route requests."
-msgstr ""
-
-#: src/pro/apps/Admin/pages/Agent/AgentSettings.jsx:158
-msgid "Off hours rules"
-msgstr ""
-
-#: src/pro/apps/Admin/pages/Agent/AgentSettings.jsx:159
-msgid "In case no agents are available, these rules would be followed"
-msgstr ""
-
-#: src/pro/apps/Admin/pages/Agent/AgentSettings.jsx:204
-msgid "Select Agent"
-msgstr ""
-
-#: src/pro/apps/Admin/pages/Agent/AgentSettings.jsx:224
-msgid "Platforms"
-msgstr ""
-
-#: src/pro/apps/Admin/pages/Agent/AgentSettings.jsx:225
-msgid "Your customers will be provided option to get in touch with on the following platforms"
-msgstr ""
-
 #: src/pro/apps/Admin/pages/Funnel/FunnelCreateEdit.jsx:72
 #: src/pro/apps/Admin/pages/Funnel/FunnelVisibility.jsx:68
 msgid "[WPC-FUN-008] Failed to load funnel"
@@ -4019,9 +4063,35 @@ msgid "SB"
 msgstr ""
 
 #: src/utils/getPlatformNameBySlug.jsx:14
+#: src/utils/getPlatforms.jsx:11
 msgid "Telegram"
 msgstr ""
 
+#: src/utils/getPlatformNameBySlug.jsx:16
+msgid "Messenger"
+msgstr ""
+
+#: src/utils/getPlatformNameBySlug.jsx:18
+#: src/utils/getPlatforms.jsx:21
+msgid "Instagram"
+msgstr ""
+
 #: src/utils/getPlatforms.jsx:7
-msgid "+1234567890"
+msgid "Phone number"
+msgstr ""
+
+#: src/utils/getPlatforms.jsx:12
+msgid "Phone Number or Username"
+msgstr ""
+
+#: src/utils/getPlatforms.jsx:16
+msgid "Facebook Messenger"
+msgstr ""
+
+#: src/utils/getPlatforms.jsx:17
+msgid "Messenger ID or Username"
+msgstr ""
+
+#: src/utils/getPlatforms.jsx:22
+msgid "Instagram ID"
 msgstr ""

@@ -25,7 +25,7 @@ const persistableKeys = [
 // If not set in PHP
 const initialState = {
   rootClassName: '',
-  disableFixed: true,
+  disableFixed: false,
   showChat: false,
   showChatInput: false,
   initialRoute: '/',
@@ -70,6 +70,9 @@ const initialState = {
   chatFunnelLastBlockOrder: 1, // Track last interacted block order in funnel (starts at 1)
   funnelContext: null, // Stores context when user reaches support option in funnel
   isPreviewMode: false, // Flag to indicate if chat is in preview/backend mode
+  reorder: false, // Flag to control reordering (disabled in frontend/preview, enabled in customizer)
+  availablePlatforms: null, // Cached list of platforms with agent coverage
+  platformsLoading: true, // Loading state for platforms
 };
 
 export const useChatStore = create((set) => ({
@@ -141,6 +144,48 @@ export const useChatStore = create((set) => ({
   setChatFunnelId: (value) => set({ chatFunnelId: value }),
   setChatFunnelLastBlockOrder: (value) => set({ chatFunnelLastBlockOrder: value }),
   setIsPreviewMode: (flag) => set({ isPreviewMode: flag }),
+  setReorder: (flag) => set({ reorder: flag }),
+  setAvailablePlatforms: (platforms) => set({ availablePlatforms: platforms }),
+  setPlatformsLoading: (loading) => set({ platformsLoading: loading }),
+
+  /**
+   * Fetch and set available platforms.
+   * In preview mode: Returns all enabled platforms from settings (for admin testing)
+   * In frontend mode: Fetches from API (filtered by agent availability)
+   */
+  fetchAvailablePlatforms: async () => {
+    const state = useChatStore.getState();
+
+    // Only fetch if not already fetched
+    if (state.availablePlatforms !== null) {
+      set({ platformsLoading: false });
+      return state.availablePlatforms;
+    }
+
+    set({ platformsLoading: true });
+
+    try {
+      // Always fetch from API to get platforms with actual agent availability
+      // This ensures consistency between preview and frontend modes
+      const { getAvailablePlatforms } = await import('@FDataStore/Chat/chatApi');
+      const platforms = await getAvailablePlatforms();
+
+      set({ availablePlatforms: platforms, platformsLoading: false });
+      return platforms;
+    } catch (error) {
+      console.error('Failed to fetch available platforms:', error);
+
+      // Fall back to showing platforms from settings
+      const settings = useSettingsStore.getState().settings;
+      const enabledPlatforms = settings?.agentSettings?.platforms || {};
+      const fallbackPlatforms = Object.keys(enabledPlatforms).filter(p => enabledPlatforms[p]);
+      const platforms = fallbackPlatforms.length > 0 ? fallbackPlatforms : ['whatsapp'];
+
+      set({ availablePlatforms: platforms, platformsLoading: false });
+      return platforms;
+    }
+  },
+
   reset: () => set((state) => {
     // Preserve persistable settings when resetting
     const persistedSettings = {};

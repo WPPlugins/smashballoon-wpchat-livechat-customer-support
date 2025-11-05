@@ -8,6 +8,8 @@ import { Toast } from '@AC/ui/Toast';
 import { useBodyBackground } from '@AH/useBodyBackground';
 import { HideOnDesktop, HideOnMobile } from '@Components/HideComponent';
 import useAgentsStore from '@DataStore/agents/agentsStore';
+import useSettingsStore from '@DataStore/settings/settingsStore';
+import { isValidTelegram, isValidMessenger, isValidInstagram } from '@Utils/validation';
 
 /**
  * AgentSingle component handles both creating and editing agents.
@@ -21,6 +23,7 @@ export default function AgentSingle() {
   const location = useLocation();
   const navigate = useNavigate();
   const { addAgent, editAgent } = useAgentsStore();
+  const { settings } = useSettingsStore();
   const [errors, setErrors] = useState({});
   const [toast, setToast] = useState({ show: false, message: '' });
   const [isSaving, setIsSaving] = useState(false);
@@ -38,9 +41,46 @@ export default function AgentSingle() {
     }
   }, [location.state]);
 
+  /**
+   * Helper function to validate platform fields
+   * @param {string} platformKey - The platform key in enabledPlatforms and agentData.platforms
+   * @param {object} enabledPlatforms - Object containing enabled platform flags
+   * @param {string} platformValue - The value to validate
+   * @param {function} validatorFn - Validation function to check the value
+   * @param {string} errorMessage - Error message to return if validation fails
+   * @param {boolean} isRequired - Whether the field is required (default: false)
+   * @returns {string|null} - Error message if validation fails, null otherwise
+   */
+  const validatePlatform = (platformKey, enabledPlatforms, platformValue, validatorFn, errorMessage, isRequired = false) => {
+    // Skip validation if platform is not enabled
+    if (!enabledPlatforms[platformKey]) {
+      return null;
+    }
+
+    // For required fields, check if value exists
+    if (isRequired && !platformValue) {
+      return errorMessage;
+    }
+
+    // For optional fields, only validate if value is provided
+    if (!isRequired && !platformValue) {
+      return null;
+    }
+
+    // Run the validation function
+    if (!validatorFn(platformValue)) {
+      return errorMessage;
+    }
+
+    return null;
+  };
+
   const handleSave = async (agentData) => {
     const validationErrors = {};
     setIsSaving(true);
+
+    // Get enabled platforms from settings
+    const enabledPlatforms = settings?.agentSettings?.platforms || {};
 
     if (!agentData.name || agentData.name.trim() === '') {
       validationErrors.name = __(
@@ -49,12 +89,59 @@ export default function AgentSingle() {
       );
     }
 
-    if (!agentData.platforms.whatsapp || !isValidPhoneNumber(agentData.platforms.whatsapp)) {
-      validationErrors.whatsapp = __(
-        'A valid phone number with country code is required.',
-        'smashballoon-wpchat-livechat-customer-support',
-      );
-    }
+    // Platform validation configuration
+    const platformValidations = [
+      {
+        key: 'whatsapp',
+        value: agentData.platforms.whatsapp,
+        validator: isValidPhoneNumber,
+        errorMessage: __('Please enter a valid WhatsApp phone number with country code (e.g., +1234567890).', 'smashballoon-wpchat-livechat-customer-support'),
+        required: true,
+      },
+      {
+        key: 'telegram',
+        value: agentData.platforms.telegram,
+        validator: isValidTelegram,
+        errorMessage: __('Please enter a valid Telegram username (5-32 characters) or phone number with country code (e.g., +1234567890).', 'smashballoon-wpchat-livechat-customer-support'),
+        required: false,
+      },
+      {
+        key: 'messenger',
+        value: agentData.platforms.messenger,
+        validator: isValidMessenger,
+        errorMessage: __('Please enter a valid Messenger username or numeric ID (10-20 digits).', 'smashballoon-wpchat-livechat-customer-support'),
+        required: false,
+      },
+      {
+        key: 'instagram',
+        value: agentData.platforms.instagram,
+        validator: isValidInstagram,
+        errorMessage: __('Please enter a valid Instagram username (1-30 characters, letters, numbers, periods, and underscores only).', 'smashballoon-wpchat-livechat-customer-support'),
+        required: false,
+      },
+      {
+        key: 'phone',
+        value: agentData.platforms.phone,
+        validator: isValidPhoneNumber,
+        errorMessage: __('Please enter a valid phone number with country code (e.g., +1234567890).', 'smashballoon-wpchat-livechat-customer-support'),
+        required: false,
+      },
+      {
+        key: 'message',
+        value: agentData.platforms.message,
+        validator: isValidPhoneNumber,
+        errorMessage: __('Please enter a valid phone number with country code for iMessage (e.g., +1234567890).', 'smashballoon-wpchat-livechat-customer-support'),
+        required: false,
+      },
+    ];
+
+    // Run validation for all platforms
+    platformValidations.forEach(({ key, value, validator, errorMessage, required }) => {
+      const error = validatePlatform(key, enabledPlatforms, value, validator, errorMessage, required);
+      if (error) {
+        validationErrors[key] = error;
+      }
+    });
 
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);

@@ -4,6 +4,7 @@ namespace SmashBalloon\WPChat\Common\RestAPI;
 
 use SmashBalloon\WPChat\Common\Platforms\PlatformFactory;
 use SmashBalloon\WPChat\Common\Services\Database\AgentRoutingService;
+use SmashBalloon\WPChat\Common\Services\SettingsService;
 use SmashBalloon\WPChat\Common\Contracts\ChatPlatformInterface;
 use SmashBalloon\WPChat\Pro\Contracts\AnalyticsServiceInterface;
 use WP_REST_Request;
@@ -40,6 +41,13 @@ class ChatPlatformEndpoint extends RestEndpoint
 	private AgentRoutingService $agentRoutingService;
 
 	/**
+	 * The settings service.
+	 *
+	 * @var SettingsService
+	 */
+	private SettingsService $settingsService;
+
+	/**
 	 * Analytics service for tracking events.
 	 *
 	 * @var AnalyticsServiceInterface|null
@@ -51,15 +59,18 @@ class ChatPlatformEndpoint extends RestEndpoint
 	 *
 	 * @param PlatformFactory                $platformFactory     The platform factory.
 	 * @param AgentRoutingService            $agentRoutingService The agent routing service.
+	 * @param SettingsService                $settingsService     The settings service.
 	 * @param AnalyticsServiceInterface|null $analyticsService   The analytics service (Pro only).
 	 */
 	public function __construct(
 		PlatformFactory $platformFactory,
 		AgentRoutingService $agentRoutingService,
+		SettingsService $settingsService,
 		?AnalyticsServiceInterface $analyticsService = null
 	) {
 		$this->platformFactory = $platformFactory;
 		$this->agentRoutingService = $agentRoutingService;
+		$this->settingsService = $settingsService;
 		$this->analyticsService = $analyticsService;
 	}
 
@@ -82,6 +93,60 @@ class ChatPlatformEndpoint extends RestEndpoint
 				),
 			)
 		);
+
+		// Register available platforms endpoint
+		register_rest_route(
+			$this->namespace,
+			'/' . $this->restBase . '/available-platforms',
+			array(
+				array(
+					'methods'             => \WP_REST_Server::READABLE, // GET.
+					'callback'            => array($this, 'getAvailablePlatforms'),
+					'permission_callback' => array($this, 'checkPublicPermission'),
+				),
+			)
+		);
+	}
+
+	/**
+	 * Get available platforms that have at least one agent configured.
+	 *
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public function getAvailablePlatforms()
+	{
+		try {
+			// Get available platforms from routing service (platforms that have agents)
+			$agentPlatforms = $this->agentRoutingService->getAvailablePlatforms();
+
+			// Get settings to filter by enabled platforms
+			$settings = $this->settingsService->getAllSettings();
+			$enabledPlatforms = $settings['agentSettings']['platforms'] ?? [
+				'whatsapp' => true,
+				'telegram' => true,
+				'instagram' => true,
+				'messenger' => true,
+			];
+
+			// Filter to only include platforms that are both:
+			// 1. Enabled in global settings
+			// 2. Configured on at least one agent
+			$availablePlatforms = array_filter($agentPlatforms, function($platform) use ($enabledPlatforms) {
+				return isset($enabledPlatforms[$platform]) && $enabledPlatforms[$platform] === true; // Use strict comparison to ensure only platforms explicitly enabled with boolean true are included.
+			});
+
+			return rest_ensure_response([
+				'success' => true,
+				'platforms' => array_values($availablePlatforms), // Re-index array
+				'count' => count($availablePlatforms)
+			]);
+		} catch (\Exception $e) {
+			return new WP_Error(
+				'platform_check_failed',
+				__('[WPC-NET-003] Failed to check platform availability', 'smashballoon-wpchat-livechat-customer-support'),
+				array('status' => 500)
+			);
+		}
 	}
 
 	/**
@@ -158,31 +223,44 @@ class ChatPlatformEndpoint extends RestEndpoint
 		?string $customText,
 		?string $pdfFile
 	): array {
-		// Get agent from routing service
-		$result = $this->agentRoutingService->getNextAgent();
-		$agentId = $result['agent_id'];
-		$offHoursInfo = $result['off_hours_info'];
+		// Use optimized availability check (single database query)
+		$availability = $this->agentRoutingService->checkAgentAvailability($platform);
+		$agentId = $availability['agent_id'];
 
 		if (!$agentId) {
-			// Check if off-hours info is provided (timings enabled + disable rule + off-hours)
-			if ($offHoursInfo) {
-				// Specific off-hours scenario: agents exist but outside working hours
-				throw new \Exception(json_encode([
-					'error_type' => 'agents_offline_off_hours',
-					'message' => __('Agents are currently offline.', 'smashballoon-wpchat-livechat-customer-support'),
-					'off_hours_data' => $offHoursInfo
-				]));
-			}
+			// Handle different unavailability scenarios
+			switch ($availability['status']) {
+				case 'off_hours':
+					// Off-hours scenario with timing info
+					throw new \Exception(json_encode([
+						'error_type' => 'agents_offline_off_hours',
+						'message' => __('Agents are currently offline.', 'smashballoon-wpchat-livechat-customer-support'),
+						'off_hours_data' => $availability['off_hours_info'] ?? null
+					]));
 
-			// General unavailability (no agents, inactive agents, etc.)
-			throw new \Exception(esc_html(__('No agents are currently available. Please try again later.', 'smashballoon-wpchat-livechat-customer-support')));
+				case 'no_platform_agents':
+					// Agents exist but none have this platform
+					$platformName = ucfirst($platform);
+					throw new \Exception(esc_html(
+						sprintf(
+							__('[WPC-AGT-005] No agents available for %s. Please try another platform or contact us later.', 'smashballoon-wpchat-livechat-customer-support'),
+							$platformName
+						)
+					));
+
+				case 'no_agents':
+				default:
+					// No agents available at all
+					throw new \Exception(esc_html(__('[WPC-AGT-006] No agents are currently available. Please try again later.', 'smashballoon-wpchat-livechat-customer-support')));
+			}
 		}
 
 		$platformNumber = $this->getAgentPlatformNumber($agentId, $platform);
 		$agentInfo = $this->getAgentInfo($agentId);
 
 		if (!$platformNumber || !$agentInfo) {
-			throw new \Exception(esc_html(__('The assigned agent does not have this platform configured.', 'smashballoon-wpchat-livechat-customer-support')));
+			// This shouldn't happen now with platform filtering, but keep as safety check
+			throw new \Exception(esc_html(__('[WPC-SYS-004] System configuration error. Please contact support.', 'smashballoon-wpchat-livechat-customer-support')));
 		}
 
 		$redirectionLink = $platformInstance->getRedirectionLink($customText, $pdfFile, $platformNumber);
@@ -255,9 +333,9 @@ class ChatPlatformEndpoint extends RestEndpoint
 				'required' => true,
 				'type' => 'string',
 				'validate_callback' => function ($param) {
-					return in_array($param, ['whatsapp', 'telegram'], true);
+					return in_array($param, ['whatsapp', 'telegram', 'messenger', 'instagram'], true);
 				},
-				'description' => __('The platform to redirect to (e.g., whatsapp, telegram).', 'smashballoon-wpchat-livechat-customer-support'),
+				'description' => __('The platform to redirect to (e.g., whatsapp, telegram, messenger, instagram).', 'smashballoon-wpchat-livechat-customer-support'),
 			],
 			'customText' => [
 				'required' => false,

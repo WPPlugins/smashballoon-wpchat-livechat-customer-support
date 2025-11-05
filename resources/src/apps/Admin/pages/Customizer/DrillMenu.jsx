@@ -32,6 +32,7 @@ export const DrillMenu = ({ data, className }) => {
   const [isUpgradeDialogOpen, setIsUpgradeDialogOpen] = useState(false);
   const [isSectionOrderDialogOpen, setIsSectionOrderDialogOpen] = useState(false);
   const [menuItem, setMenuItem] = useState(null);
+  const [isInitialMount, setIsInitialMount] = useState(true);
 
   const entitlements = useEntitlements();
   const { hasFullCustomizerEntitlement, hasWhiteLabelEntitlement, isPro: isProPlan } = entitlements;
@@ -70,9 +71,16 @@ export const DrillMenu = ({ data, className }) => {
   const visibleMap = useChatStore((s) => s.visibleMap);
   const navigateViaStore = useChatStore((s) => s.navigateViaStore);
 
+  // Update items when current changes (fixes blank state issue)
   useEffect(() => {
-    reset(); // Clear stack when the location changes
-  }, [location.pathname]);
+    setItems(current.children || []);
+  }, [current]);
+
+  // Track initial mount for animation purposes
+  useEffect(() => {
+    // After initial render, set to false
+    setIsInitialMount(false);
+  }, []);
 
   const handleBack = () => {
     navigateViaStore('/');
@@ -99,7 +107,7 @@ export const DrillMenu = ({ data, className }) => {
     });
 
     setItems(merged);
-  }, [reorderableKeys, hasFullCustomizerEntitlement]);
+  }, [reorderableKeys, hasFullCustomizerEntitlement, current]);
 
   const toggleVisibility = (item) => {
     const key = item.slug;
@@ -355,7 +363,9 @@ export const DrillMenu = ({ data, className }) => {
 
   const variants = {
     initial: (dir) => ({
-      x: dir === 'forward' ? '100%' : '-100%',
+      // Always slide from left on initial mount or when reopening menu
+      // Otherwise maintain drill behavior for navigation
+      x: isInitialMount ? '-100%' : (dir === 'forward' ? '100%' : '-100%'),
       opacity: 0.5,
     }),
     animate: {

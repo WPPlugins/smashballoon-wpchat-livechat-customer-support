@@ -3,9 +3,7 @@
 namespace SmashBalloon\WPChat\Common\Services;
 
 use SmashBalloon\WPChat\Common\Helpers\Logger;
-
 use SmashBalloon\WPChat\Common\Contracts\ServiceProviderInterface;
-use SmashBalloon\WPChat\Common\Services\SettingsService;
 use SmashBalloon\WPChat\Common\Services\Database\MigratorService;
 use Exception;
 
@@ -41,12 +39,12 @@ class PluginUninstallService implements ServiceProviderInterface
 		$settings = $settingsService->getAllSettings();
 
 		// Check if the 'preserveSettings' key exists in the settings array and is truthy.
-		if (isset($settings['preserveSettings']) && $settings['preserveSettings']) {
+		if (!empty($settings['preserveSettings'])) {
 			return;
 		}
 
 		// Remove all migrations using the migrator service.
-		$migrator = $container->get(MigratorService::class);
+		$migrator = $container->get( MigratorService::class );
 		$migrator->uninstall();
 
 		// Delete plugin settings from WordPress options table.
@@ -54,6 +52,9 @@ class PluginUninstallService implements ServiceProviderInterface
 
 		// Clean up seeding flag
 		delete_option('wpchat_faqs_seeded');
+
+		// Clean up funnels visibility map
+		delete_option('wpchat_funnels_visibility_map');
 
 		// Clean up vector embeddings
 		try {

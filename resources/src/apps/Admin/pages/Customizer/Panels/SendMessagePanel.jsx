@@ -26,7 +26,7 @@ export default function SendMessage() {
   return (
     <>
       <Switch
-        className='wpchat:flex wpchat:flex-row-reverse wpchat:items-start wpchat:justify-between wpchat:pt-4'
+        className='wpchat:flex wpchat:flex-row-reverse wpchat:items-start wpchat:justify-end wpchat:pt-4'
         isSelected={sendMessageIcon}
         onChange={(value) => setSendMessageIcon(value)}
       >

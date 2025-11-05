@@ -6,26 +6,25 @@ Author URI: https://wpchat.com
 Requires at least: 5.8
 Requires PHP: 8.0
 Tested up to: 6.8
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Easily add WhatsApp chat to WordPress to provide instant support and boost sales. The ultimate WordPress WhatsApp plugin for growing your business.
+Add a free chat widget to WordPress. Connect with customers on WhatsApp, Messenger, Telegram & Instagram to provide instant support and boost sales.
 
 == Description ==
 
-**WPChat** lets you add a professional, fully customizable **WhatsApp chat button and live chat widget** to your WordPress site.  
+**WPChat** lets you add a professional, fully customizable **multi-platform chat widget** to your WordPress site.  
 
-Connect directly with your visitors through WhatsApp, answer questions in real time and turn leads into customers.
+Connect directly with your visitors on their favorite messaging app — whether it's WhatsApp, Facebook Messenger, Telegram, or Instagram. Answer questions in real time and turn leads into loyal customers.
 
 Built for **speed, simplicity, and conversions**, WPChat is the easiest way to create personal, 1-on-1 conversations with your visitors — right on your website.
 
 ✅ **No coding required**  
+✅ **Supports WhatsApp, Messenger, Telegram & Instagram**  
 ✅ **Mobile ready**  
 ✅ **AI-powered smart FAQs**  
 ✅ **Works with any WordPress theme**
-
-
 
 == How to Add WhatsApp Chat to WordPress in 3 Easy Steps ==
 
@@ -35,11 +34,9 @@ Built for **speed, simplicity, and conversions**, WPChat is the easiest way to c
 
 3. Set your visibility: Choose to show the WhatsApp chat bubble on all pages or hide it completely with a single click.
 
-That’s it! Your WhatsApp chat is now live on WordPress. No coding required!
+That’s it! Your chat widget is now live on WordPress. You can add Messenger, Telegram, and Instagram right from your agent profile!
 
 👉 [Check out WPChat Pro](https://wpchat.com/?utm_source=readme&utm_medium=wpchat-free-readme&utm_campaign=how-to-add&utm_content=check-out)  
-
-
 
 === Why WPChat is the #1 WordPress WhatsApp Plugin ===
 
@@ -47,11 +44,11 @@ WPChat isn’t just another chat tool plugin. It’s the most powerful WordPress
 
 We help you solve your biggest customer support challenges and unlock new sales opportunities.
 
-*   **Meet Your Customers Where They Are:** Connect directly with over 3 billion users on WhatsApp. Customers can ask questions on the app they’re most comfortable with, without needing to learn a new tool or wait on your website for a reply.
+*   **Meet Your Customers Where They Are:** Let visitors contact you on the apps they already love. The free version lets you add WhatsApp, Facebook Messenger, Telegram, and Instagram, giving every customer a convenient way to connect.
 
 *   **Go Live in Minutes, Not Hours:** A simple, guided 3-step setup means you’re talking to customers right away. You can have a beautiful, functional chat widget live on your site in under 5 minutes, no coding needed.
 
-*   **Skyrocket Engagement & Trust:** People trust WhatsApp. When your chat is just a tap away, you remove barriers, give visitors the confidence to ask pre-sale questions and make it easier for them to buy.
+* **Keep the Conversation Going:** The chat moves to your customer's favorite messaging app, so they can continue the conversation on their phone, even after they leave your website.
 
 *   **Provide 24/7 Answers with an FAQ Assistant:** Your built-in FAQ system works around the clock to provide instant answers, reducing your team's workload and delighting customers even when you're offline.
 
@@ -59,14 +56,17 @@ We help you solve your biggest customer support challenges and unlock new sales 
 
 === 💬 Key Features (Free Version) ===
 
+#### ⭐ Multi-Platform Support
+Connect with visitors on WhatsApp, Facebook Messenger, Telegram, and Instagram — all for free. Manage all platforms from a single agent profile.
+
 #### ⚡ Quick & Easy Setup
 Install, activate, and launch your chat widget in minutes. Our setup wizard guides you through everything. No technical skills needed.
 
-#### 💚 One-Click WhatsApp Connection
-Visitors can start chatting with you instantly via WhatsApp Web or the mobile app — no extra forms or friction.
+#### 💚 Instant Platform Connection
+Visitors can start chatting with you instantly on their favorite app like WhatsApp, Telegram, Facebook Messenger or Instagram — no extra forms or friction.
 
 #### 🤖 AI-Powered Smart FAQs
-Add searchable FAQs to answer common questions automatically. Our built-in AI helps users find answers faster, saving you time and reducing repetitive chats.
+Add up to 10 searchable FAQs to answer common questions automatically. A smart search bar appears to help users find answers faster, saving you time.
 
 #### 🎨 Customizable Widget
 Choose from **3 professionally designed chat themes** that look great on any site, no customization needed.
@@ -76,23 +76,21 @@ Want to fully match your brand? [Unlock **advanced design customization** in **W
 #### 📱 Mobile Responsive & Fast
 Looks perfect on any device and loads asynchronously, ensuring zero impact on your site’s performance.
 
-#### 👥 Agent Management
-Add agent profiles with WhatsApp numbers, names, and photos. 
+#### 👥 Single Agent Profile
+Create a professional profile with your name, photo, and contact details for WhatsApp, Instagram, Facebook Messenger and Instagram to build trust and a human connection.
 
 [Upgrade to Pro to add **unlimited agents** and manage your full support team.](https://wpchat.com/?utm_source=readme&utm_medium=wpchat-free-readme&utm_campaign=key-features&utm_content=add-unlimited-agents) 
 
 #### 🚀 Built for Performance
 Lightweight code, optimized caching, and async loading keep your site fast. No unnecessary scripts or bloat.
 
-
-
 === 🚀 Supercharge Your Support with WPChat Pro 🚀 ===
 
-WPChat Pro provides a full suite of advanced tools designed to save your team time, automate your support, and turn more conversations into high-value conversions. 
+WPChat Pro provides a full suite of advanced tools designed to save your team time, automate your support and turn more conversations into high-value conversions. 
 
 If you’re serious about growth, WPChat Pro gives you the powerful features you need.
 
-Upgrade to **WPChat Pro** for more power, automation, and insights:
+[Upgrade to WPChat Pro for more power, automation, and insights:](https://wpchat.com/?utm_source=readme&utm_medium=wpchat-free-readme&utm_campaign=supercharge-pro&utm_content=upgrade-more-power) 
 
 **Build and Manage Your Professional Support Team**
 
@@ -108,7 +106,7 @@ Humanize every interaction by building out your entire support team right inside
 
 Move beyond reactive support and start proactively guiding your visitors with Chat Funnels. 
 
-These are pre-built, interactive conversation flows that can answer common questions, qualify leads, and guide visitors toward a purchase—all automatically.
+These are pre-built, interactive conversation flows that can answer common questions, qualify leads and guide visitors toward a purchase—all automatically.
 
 *   **For E-Commerce:** Create a funnel that asks visitors about their needs (e.g., "Are you looking for a gift?") and guides them to the perfect product category.
 
@@ -120,13 +118,13 @@ These are pre-built, interactive conversation flows that can answer common quest
 
 Stop guessing and start optimizing for results! WPChat Pro includes a powerful Analytics Dashboard right in WordPress to give you crystal-clear, actionable insights.
 
-*   **Track Key Metrics:** Monitor total interactions, chats initiated, and conversion rates over time.
+*   **Track Key Metrics:** Monitor total interactions, chats initiated and conversion rates over time.
 
 *   **Identify Peak Hours:** See your busiest times of day and week, so you can schedule your agents more effectively.
 
 *   **Analyze Agent Performance:** View assignments per agent to ensure the workload is balanced and your team is operating efficiently.
 
-*   **Optimize Funnels & FAQs:** Track funnel completion rates, abandonment points, and your most-viewed FAQs to constantly improve your automated support.
+*   **Optimize Funnels & FAQs:** Track funnel completion rates, abandonment points and your most-viewed FAQs to constantly improve your automated support.
 
 **Full Brand Customization & Control**
 
@@ -142,15 +140,14 @@ Make the chat assistant an integral part of your website, not a third-party add-
 
 *   **Advanced Targeting:** Control exactly where your chat widget appears (specific pages, categories, tags, etc.).
 
-👉 [Upgrade to WPChat Pro](https://wpchat.com)  
+[Upgrade to WPChat Pro for advanced customization options](https://wpchat.com/?utm_source=readme&utm_medium=wpchat-free-readme&utm_campaign=supercharge-pro&utm_content=upgrade-customization) 
+
 
 * Unlimited agents & chat routing  
 * AI funnels for conversation automation  
 * Chat analytics & performance metrics  
 * Remove WPChat branding  
 * Priority support & updates  
-
-
 
 ### 🎯 Why WPChat?
 
@@ -168,37 +165,43 @@ Make the chat assistant an integral part of your website, not a third-party add-
 
 * **Regular updates** – Constant improvements and new features from the Smash Balloon team.  
 
-
-
 == Free vs Pro: What’s the Difference? ==
 
 Choosing the right **WordPress WhatsApp plugin** can make all the difference in your customer support and conversion rates.
 
 WPChat comes in two powerful versions, so you can start for free and upgrade whenever your business is ready to grow.
 
-**WPChat Free gives you everything you need for essential WhatsApp chat support:**
+**WPChat Free gives you an incredible multi-platform chat toolkit:**
 
 *   Instantly add a WhatsApp chat bubble to your WordPress site, no coding or complex setup.
-*   Allow visitors to connect with your business on WhatsApp with one touch, providing personal, direct customer support.
+
+*   Chat with your website visitors on WhatsApp, Facebook Messenger, Telegram and Instagram.
+
+* Manage chat platforms for Facebook Messenger, Instagram, WhatsApp and Telegram with a single agent profile.
+
 *   **Include up to 10 Frequently Asked Questions** directly in your chat, helping answer the most common queries before visitors contact you.
+
 *   Choose from 3 professional themes to control the widget's appearance.
+
 *   Use an out-of-the-box, mobile-friendly design that looks great on any device.
 
-**Unlock WPChat Pro for enterprise-level live chat and advanced features that help your business thrive:**
+[**Unlock WPChat Pro for more powerful features that help your business thrive:**](https://wpchat.com/?utm_source=readme&utm_medium=wpchat-free-readme&utm_campaign=freevspro&utm_content=unlock-powerful) 
 
 *   **Add unlimited live support agents** and set their unique availability schedules, so chats are instantly routed to the right expert at the right time.
+
 *   **Create unlimited FAQs and fully interactive, multi-step Chat Funnels** for flawless customer journeys and conversions.
+
 *   **Activate AI-powered Smart Search** to deliver more accurate FAQ results and provide 24/7 instant answers.
-*   **Access a full suite of analytics inside WordPress:** See chat conversion rates, funnel performance, busiest times, and agent metrics so you can measure and improve support success.
+
+*   **Access a full suite of analytics inside WordPress:** See chat conversion rates, funnel performance, most busy times and agent metrics so you can measure and improve support success.
+
 *   **Enjoy advanced customization** to match your chat widget to your brand with **custom colors, premium icons, and your own bot avatar.**
-*   **Precisely control where your chat widget shows up** by targeting individual pages, posts, categories, or products.
+
+*   **Precisely control where your chat widget shows up** by targeting individual pages, categories, tags or custom post types.**
+
 *   **Receive priority support** from our expert team, ensuring your live chat always performs at its best.
-*   **Get first access to new platform integrations like Messenger and Telegram as they are released!**
 
-[Get WPChat Pro Now](https://wpchat.com/)
-
-
-
+[Get WPChat Pro Now](https://wpchat.com/?utm_source=readme&utm_medium=wpchat-free-readme&utm_campaign=freevspro&utm_content=get-wpchat-pro)
 
 ### 🧩 How to Set Up WPChat
 
@@ -208,11 +211,9 @@ WPChat comes in two powerful versions, so you can start for free and upgrade whe
 4. Customize the chat widget theme.  
 5. (Optional) Add Smart FAQs to answer common questions.
 
-That’s it — your live chat widget is now active!  
+That’s it — your live chat widget is now active! You can easily add contact details for WhatsApp, Facebook Messenger, Telegram, and Instagram right from your agent profile. 
 
 For detailed setup instructions with screenshots, visit [our documentation](https://wpchat.com/help-center/).
-
-
 
 == Installation ==
 
@@ -220,8 +221,6 @@ For detailed setup instructions with screenshots, visit [our documentation](http
 2. Activate the plugin through the **Plugins** menu in WordPress.  
 3. Go to **WPChat → Setup Wizard** and follow the steps.  
 4. Customize your widget and start chatting instantly.
-
-
 
 == Frequently Asked Questions ==
 
@@ -236,6 +235,12 @@ You can add WhatsApp chat to your website without any coding. Just follow the si
 Yes! WPChat is the easiest **WordPress WhatsApp plugin** for the job. 
 
 Your visitors will see a WhatsApp chat icon and can start chatting with you on WhatsApp instantly with just one click, providing fast and direct communication.
+
+= Does this WordPress chat plugin support more than just WhatsApp? =
+
+Yes, absolutely! The free version of WPChat lets you add WhatsApp, Facebook Messenger, Telegram, and Instagram to your chat widget. You can manage all four platforms with a single agent profile. 
+
+When you're ready to grow, WPChat Pro allows you to add multiple agents to your team.
 
 = Can I add WhatsApp chat to multiple places on my WordPress site? =
 
@@ -255,14 +260,16 @@ Currently, WPChat is focused on providing the best, most powerful WhatsApp integ
 
 The Pro version unlocks a huge suite of advanced features for WhatsApp, and it will also give you first access to future integrations with other platforms as soon as they become available.
 
-== Screenshots ==
-1. Plugin dashboard and chatbot widget.
-2. Customizer panel.
-3. Visibility settings.
-4. Agents management.
-5. FAQ management interface.
-
 == Changelog ==
+
+= 1.1.0 =
+- New: Added support for messaging on Telegram, Instagram, and Facebook Messenger.
+- Tweak: Improved customizer usability on smaller screens.  
+- Tweak: The verified badge color now matches your selected theme.  
+- Tweak: The admin menu now highlights correctly on create and edit pages.  
+- Tweak: Updated page titles to match their corresponding admin menu items.
+- Tweak: Enhanced the onboarding wizard performance.  
+- Fix: Resolved a display issue with the funnel visibility notice.  
 
 = 1.0.0 =
 * Initial release 🎉  

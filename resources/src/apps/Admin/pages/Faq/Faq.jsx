@@ -2,12 +2,11 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { TableBody } from 'react-aria-components';
 import { TooltipTrigger } from 'react-aria-components';
 import { useNavigate } from 'react-router';
-import { __, sprintf } from '@wordpress/i18n';
+import { __ } from '@wordpress/i18n';
 import BulkActionSelect from '@AC/BulkActionSelect';
 import EmbeddedFrontend from '@AC/EmbeddedFrontend';
 import FaqToken from '@AC/Faq/FaqToken';
 import PageLayout from '@AC/PageLayout';
-import UpgradeToPro from '@AC/UpgradeToPro';
 import UpgradeToProDialog from '@AC/UpgradeToProDialog';
 import { Button } from '@AC/ui/Button';
 import { Dialog } from '@AC/ui/Dialog';
@@ -45,7 +44,7 @@ export default function Faq() {
   const setDisableFaqTracking = useChatStore((s) => s.setDisableFaqTracking);
   const setIsPreviewMode = useChatStore((s) => s.setIsPreviewMode);
   const setDisableChatToggle = useChatStore((s) => s.setDisableChatToggle);
-  
+  const reset = useChatStore((s) => s.reset);
 
   const {
     faqs: faqList,
@@ -104,6 +103,7 @@ export default function Faq() {
 
   // UseEffect
   useEffect(() => {
+    reset(); // Reset chat state including messages
     setDisableFixed(true);
     setShowChat(true);
     setInitialRoute('/');
@@ -117,6 +117,9 @@ export default function Faq() {
 
   // Load FAQs on component mount with proper cleanup
   useEffect(() => {
+    // Reset chat state when component mounts (e.g., when coming back from single FAQ)
+    reset();
+    
     // Reset store to ensure clean state when navigating from other routes
     resetStore();
 

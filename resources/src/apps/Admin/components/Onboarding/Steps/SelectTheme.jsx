@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { __ } from '@wordpress/i18n';
 import { Select, SelectItem } from '@AC/ui/Select';
@@ -7,15 +7,28 @@ import { useChatStore } from '@FDataStore/Chat/chatStore';
 import ThemePresets from '@FDataStore/Themes/ThemePresets';
 import { availableThemes } from '@FDataStore/Themes/availableThemes';
 import OnboardingPreview from '../OnboardingPreview';
+import { iconLoaders } from '@Components/iconLoaders';
 
-const SelectTheme = ({ 
-  value, 
-  onChange, 
+const SelectTheme = ({
+  value,
+  onChange,
   availableOptions = availableThemes,
-  showPreview = true 
+  showPreview = true
 }) => {
   const setTheme = useChatStore((s) => s.setTheme);
   const currentOption = availableOptions.find((opt) => opt.slug === value);
+
+  // Preload all theme SVGs when component mounts
+  useEffect(() => {
+    availableOptions.forEach((option) => {
+      const loader = iconLoaders[option.image];
+      if (loader) {
+        loader().catch(() => {
+          // Silently handle preload errors
+        });
+      }
+    });
+  }, [availableOptions]);
   
   const handleSelectionChange = (slug) => {
     setTheme(slug);

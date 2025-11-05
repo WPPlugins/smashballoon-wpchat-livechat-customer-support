@@ -89,7 +89,7 @@ function Frontend() {
       data-theme={theme}
       className={cn(
         'wpchat:z-9 wpchat:flex wpchat:w-[100%] wpchat:max-w-[400px] wpchat:flex-wrap wpchat:justify-end wpchat:p-5 wpchat:antialiased',
-        (!disableFixed || typeof wpChatFrontend !== 'undefined') &&
+        (!disableFixed) &&
           'wpchat:fixed wpchat:right-0 wpchat:bottom-0 wpchat:z-99999',
         frontendClassName,
       )}

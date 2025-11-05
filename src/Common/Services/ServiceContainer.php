@@ -6,6 +6,7 @@ use SmashBalloon\WPChat\Vendor\DI\Container;
 use SmashBalloon\WPChat\Common\Contracts\ServiceProviderInterface;
 use SmashBalloon\WPChat\Common\Services\Chat\ChatBubbleGUIService;
 use SmashBalloon\WPChat\Common\Contracts\LicenseServiceInterface;
+use SmashBalloon\WPChat\Common\Services\Database\AgentRoutingService;
 
 /**
  * ServiceContainer
@@ -46,7 +47,8 @@ class ServiceContainer implements ServiceProviderInterface
 		GateService::class,
 		EntitlementCronService::class,
 		EntitlementDataService::class,
-		PluginUpgradeService::class
+		PluginUpgradeService::class,
+		AgentRoutingService::class
 	];
 
 	/**

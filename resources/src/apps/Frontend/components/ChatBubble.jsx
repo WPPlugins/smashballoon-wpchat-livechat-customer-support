@@ -100,9 +100,9 @@ function ChatBubble({ msg, setChatMessages }) {
           )}
           {verifiedQuote && (
             <div className='wpchat:flex wpchat:justify-end'>
-              <span className='wpchat:text-purple-800 wpchat:mt-2 wpchat:flex wpchat:items-center wpchat:justify-center wpchat:rounded-md wpchat:bg-white wpchat:px-2 wpchat:py-1 wpchat:text-xs wpchat:font-semibold'>
+              <span className='wpchat:text-widget-accent-1 wpchat:mt-2 wpchat:flex wpchat:items-center wpchat:justify-center wpchat:rounded-md wpchat:bg-white wpchat:px-2 wpchat:py-1 wpchat:text-xs wpchat:font-semibold'>
                 <SvgLoader
-                  name='checkCircle'
+                  name='shieldCheck'
                   className='wpchat:mr-1 wpchat:h-[1.6em] wpchat:w-[1.6em]'
                 />
                 {__('Verified quote', 'smashballoon-wpchat-livechat-customer-support')}
@@ -118,7 +118,7 @@ function ChatBubble({ msg, setChatMessages }) {
             label ? (
               <button
                 key={index}
-                className='wpchat:mr-2 wpchat:mb-2 wpchat:cursor-pointer wpchat:rounded-2xl wpchat:border wpchat:border-solid wpchat:bg-transparent wpchat:px-5 wpchat:py-1 wpchat:text-base wpchat:text-widget-accent-1 wpchat:hover:border-transparent wpchat:hover:bg-widget-accent-1 wpchat:hover:text-white'
+                className='wpchat:mr-1 wpchat:mb-1.5 wpchat:cursor-pointer wpchat:rounded-2xl wpchat:border wpchat:border-solid wpchat:bg-transparent wpchat:px-5 wpchat:py-1 wpchat:text-base wpchat:text-widget-accent-1 wpchat:hover:border-transparent wpchat:hover:bg-widget-accent-1 wpchat:hover:text-white'
                 onClick={() => handleClick({ label, onClick })}
               >
                 {label}

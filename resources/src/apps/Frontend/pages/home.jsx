@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Reorder } from 'motion/react';
 import SvgLoader from '@Components/SvgLoader';
@@ -15,6 +15,7 @@ import {
 } from '@FDataStore/Chat/offHoursHandler';
 import { cn } from '@Utils/cn';
 import { getLocalizeVariables } from '@Utils/getLocalizeVariables';
+import useSettingsStore from '@DataStore/settings/settingsStore';
 
 // import your fetch function here
 /**
@@ -39,23 +40,41 @@ export default function Home() {
   const chatFunnelId = useChatStore((s) => s.chatFunnelId);
   const funnel = useChatStore((s) => s.funnel);
   const wpChatBranding = useChatStore((s) => s.wpChatBranding);
+  const reorder = useChatStore((s) => s.reorder);
+  const settings = useSettingsStore((s) => s.settings);
+
+  // Get available platforms from Zustand store
+  const availablePlatforms = useChatStore((s) => s.availablePlatforms);
+  const platformsLoading = useChatStore((s) => s.platformsLoading);
+  const fetchAvailablePlatforms = useChatStore((s) => s.fetchAvailablePlatforms);
+
+  // Add initial loading state
+  const [isInitialLoad, setIsInitialLoad] = useState(true);
 
   useEffect(() => {
+    // Fetch platforms using centralized store method (handles preview vs frontend mode)
+    if (availablePlatforms === null) {
+      fetchAvailablePlatforms();
+    } else {
+      // Set initial load to false once platforms are loaded
+      setIsInitialLoad(false);
+    }
+
     // Check if there's a funnel to load
     const funnelId = chatFunnelId ? chatFunnelId : getLocalizeVariables('funnelId');
-    
+
     if (funnelId || mode === 'create') {
       // Navigate to chat with funnel information, but don't process the funnel yet
       // The funnel will be processed and logged in the Chat component
-      navigate('/chat', { 
-        state: { 
+      navigate('/chat', {
+        state: {
           funnelId,
           funnelData: mode === 'create' ? funnel : null,
-          mode 
-        } 
+          mode
+        }
       });
     }
-  }, []);
+  }, [availablePlatforms, chatFunnelId]);
 
   const showError = (error) => {
     let chatMessage = '';
@@ -88,7 +107,7 @@ export default function Home() {
     // Set flag to prevent funnel abandonment logging during platform redirect
     window.wpChatPlatformRedirecting = true;
     window.location.href = url;
-  });
+  }, availablePlatforms);
 
   const handleChatSectionClick = () => {
     // Log enhanced CTA navigation event
@@ -108,32 +127,39 @@ export default function Home() {
     });
   }, [navigate]);
 
-  const renderSendMessage = () => (
-    <ChatSubSection onClick={handleChatSectionClick}>
-      {sendMessageIcon && (
-        <ul className='wpchat:flex wpchat:cursor-pointer wpchat:gap-3 wpchat:pb-5 wpchat:align-middle'>
-          <li>
-            <SvgLoader
-              name='whatsapp'
-              className='wpchat:h-[22px] wpchat:w-[22px] wpchat:fill-widget-icon'
-            />
-          </li>
-        </ul>
-      )}
-      {sendMessageHeading && (
-        <h6 className='wpchat:m-0 wpchat:text-base wpchat:font-semibold wpchat:text-widget-text-1'>
-          {sendMessageHeading}
-        </h6>
-      )}
-      {sendMessageSubHeading && (
-        <p className='wpchat:text-sm wpchat:text-widget-text-2'>{sendMessageSubHeading}</p>
-      )}
-      <SvgLoader
-        name='chevronRight'
-        className='wpchat:absolute wpchat:top-1/2 wpchat:right-[12px] wpchat:h-[32px] wpchat:w-[32px] wpchat:-translate-y-1/2 wpchat:cursor-pointer wpchat:fill-widget-icon-1'
-      />
-    </ChatSubSection>
-  );
+  const renderSendMessage = () => {
+    // Use the same dynamic platform list everywhere
+    const platformsToShow = availablePlatforms || [];
+
+    return (
+      <ChatSubSection onClick={handleChatSectionClick}>
+        {sendMessageIcon && platformsToShow.length > 0 && !platformsLoading && (
+          <ul className='wpchat:flex wpchat:cursor-pointer wpchat:gap-3 wpchat:mb-5 wpchat:items-center wpchat:min-h-[22px]'>
+            {platformsToShow.map((platform) => (
+              <li key={platform} className='wpchat:flex wpchat:h-[22px] wpchat:w-[22px] wpchat:items-center wpchat:justify-center'>
+                <SvgLoader
+                  name={platform}
+                  className='wpchat:h-[22px] wpchat:w-[22px] wpchat:fill-widget-icon'
+                />
+              </li>
+            ))}
+          </ul>
+        )}
+        {sendMessageHeading && (
+          <h6 className='wpchat:m-0 wpchat:text-base wpchat:font-semibold wpchat:text-widget-text-1'>
+            {sendMessageHeading}
+          </h6>
+        )}
+        {sendMessageSubHeading && (
+          <p className='wpchat:text-sm wpchat:text-widget-text-2'>{sendMessageSubHeading}</p>
+        )}
+        <SvgLoader
+          name='chevronRight'
+          className='wpchat:absolute wpchat:top-1/2 wpchat:right-[12px] wpchat:h-[32px] wpchat:w-[32px] wpchat:-translate-y-1/2 wpchat:cursor-pointer wpchat:fill-widget-icon-1'
+        />
+      </ChatSubSection>
+    );
+  };
 
   const renderFAQ = () => <ChatFAQ />;
 
@@ -155,6 +181,26 @@ export default function Home() {
     wpChatBranding: renderWpChatBranding
   };
 
+  // Memoize filtered keys to avoid recalculating on every render
+  const filteredKeys = useMemo(
+    () => reorderableKeys.filter((key) => key !== 'wpChatBranding' && visibleMap?.[key] !== false),
+    [reorderableKeys, visibleMap]
+  );
+
+  // Show loading screen during initial load
+  if (isInitialLoad && platformsLoading) {
+    return (
+      <div className='wpchat:min-h-[580px] wpchat:p-3 wpchat:[background:var(--wpchat-color-background)] wpchat:flex wpchat:items-center wpchat:justify-center'>
+        <div className='wpchat:text-center'>
+          <div className='wpchat:inline-block wpchat:animate-pulse'>
+            <div className='wpchat:h-12 wpchat:w-12 wpchat:mx-auto wpchat:mb-4 wpchat:rounded-full wpchat:bg-widget-bg-2'></div>
+            <div className='wpchat:h-4 wpchat:w-24 wpchat:mx-auto wpchat:rounded wpchat:bg-widget-bg-2'></div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className={cn('wpchat:min-h-[580px] wpchat:p-3 wpchat:[background:var(--wpchat-color-background)]', visibleMap?.wpChatBranding && 'wpchat:pb-10')}>
       {headerHeading && (
@@ -171,17 +217,23 @@ export default function Home() {
           {headerHeading}
         </h2>
       )}
-    {/* Reorderable sections (branding excluded) */}
-    <Reorder.Group axis="y" values={reorderableKeys} onReorder={handleReorder}>
-      {reorderableKeys.map(
-        (key) =>
-          key !== 'wpChatBranding' && visibleMap?.[key] !== false ? (
-            <Reorder.Item key={key} value={key}>
-              {componentsMap[key]?.()}
-            </Reorder.Item>
-          ) : null
-      )}
-    </Reorder.Group>
+    {/* Conditionally reorderable sections (branding excluded) */}
+    {reorder ? (
+      <Reorder.Group axis="y" values={reorderableKeys} onReorder={handleReorder}>
+        {filteredKeys.map((key) => (
+          <Reorder.Item key={key} value={key}>
+            {componentsMap[key]()}
+          </Reorder.Item>
+        ))}
+      </Reorder.Group>
+    ) : (
+      // Static rendering when reordering is disabled
+      filteredKeys.map((key) => (
+        <div key={key}>
+          {componentsMap[key]()}
+        </div>
+      ))
+    )}
 
     {/* Branding (no animation, hide/show works) */}
     {visibleMap?.wpChatBranding && renderWpChatBranding()}

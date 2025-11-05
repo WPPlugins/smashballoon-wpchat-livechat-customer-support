@@ -59,7 +59,14 @@ class AgentsService implements AgentsServiceInterface
 	 */
 	public function addAgent(array $agentData): int|false
 	{
-		return $this->agentsRepository->save($agentData);
+		$agentId = $this->agentsRepository->save($agentData);
+
+		if ($agentId) {
+			// Trigger generic agent changed hook.
+			do_action('wpchat_agent_updated', 'added');
+		}
+
+		return $agentId;
 	}
 
 	/**
@@ -70,6 +77,13 @@ class AgentsService implements AgentsServiceInterface
 	 */
 	public function removeAgent(int $id): bool
 	{
-		return $this->agentsRepository->deleteById($id);
+		$deleted = $this->agentsRepository->deleteById($id);
+
+		if ($deleted) {
+			// Trigger generic agent changed hook.
+			do_action('wpchat_agent_updated', 'removed');
+		}
+
+		return $deleted;
 	}
 }

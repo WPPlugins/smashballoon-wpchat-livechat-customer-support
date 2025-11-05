@@ -118,6 +118,19 @@ export default function AgentCreateEdit({
     }
   }, []);
 
+  // Filter messaging apps based on enabled platforms in agent settings
+  const enabledPlatforms = settings?.agentSettings?.platforms || {};
+  const filteredMessagingApps = useMemo(() => {
+    // If no platform settings exist yet, show all platforms
+    const hasPlatformSettings = Object.keys(enabledPlatforms).length > 0;
+    if (!hasPlatformSettings) {
+      return messagingApps;
+    }
+
+    // Filter to only show enabled platforms
+    return messagingApps.filter(app => enabledPlatforms[app.slug] === true);
+  }, [messagingApps, enabledPlatforms]);
+
   const avatarFallback = getAvatarFallback(currentAgentName);
 
   const handlePlatformChange = useCallback(
@@ -192,7 +205,7 @@ export default function AgentCreateEdit({
         description={__('These are platforms customers will get in touch with', 'smashballoon-wpchat-livechat-customer-support')}
       ></TitleDescription>
       <Separator className='wpchat:mt-8' />
-      {messagingApps.map((app, index) => (
+      {filteredMessagingApps.map((app, index) => (
         <div key={app.slug}>
           <TextField
             label={
@@ -219,7 +232,7 @@ export default function AgentCreateEdit({
             errorMessage={errors[app.slug]}
             isInvalid={!!errors[app.slug]}
           />
-          {index !== messagingApps.length - 1 && <Separator className='wpchat:mt-4 wpchat:mb-4' />}
+          {index !== filteredMessagingApps.length - 1 && <Separator className='wpchat:mt-4 wpchat:mb-4' />}
         </div>
       ))}
       {!isPro && <UpgradeToPro {...UpgradeToProData} className="wpchat:mt-10"/>}

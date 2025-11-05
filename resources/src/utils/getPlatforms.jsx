@@ -4,6 +4,21 @@ export const freePlatforms = [
   {
     slug: 'whatsapp',
     label: __('Whatsapp', 'smashballoon-wpchat-livechat-customer-support'),
-    placeholder: __('+1234567890', 'smashballoon-wpchat-livechat-customer-support'),
+    placeholder: __('Phone number', 'smashballoon-wpchat-livechat-customer-support'),
+  },
+    {
+    slug: 'telegram',
+    label: __('Telegram', 'smashballoon-wpchat-livechat-customer-support'),
+    placeholder: __('Phone Number or Username', 'smashballoon-wpchat-livechat-customer-support'),
+  },
+  {
+    slug: 'messenger',
+    label: __('Facebook Messenger', 'smashballoon-wpchat-livechat-customer-support'),
+    placeholder: __('Messenger ID or Username', 'smashballoon-wpchat-livechat-customer-support'),
+  },
+  {
+    slug: 'instagram',
+    label: __('Instagram', 'smashballoon-wpchat-livechat-customer-support'),
+    placeholder: __('Instagram ID', 'smashballoon-wpchat-livechat-customer-support'),
   },
 ];

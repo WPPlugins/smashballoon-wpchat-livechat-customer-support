@@ -163,6 +163,17 @@ class SingletonContainer
 
 		// if the Pro version is active, use the Pro services.
 		if (defined('WPCHAT_PRO') && WPCHAT_PRO) {
+			// Configure routing strategy
+			// Available strategies:
+			// - RoundRobinRoutingStrategy: Simple round-robin distribution
+			// - StrideSchedulingStrategy: Mathematically fair stride scheduling with single global pool (tracks total workload across all platforms)
+			self::$instance->set(
+				\SmashBalloon\WPChat\Pro\Services\Routing\AgentRoutingStrategyInterface::class,
+				// autowire(\SmashBalloon\WPChat\Pro\Services\Routing\RoundRobinRoutingStrategy::class)
+				// To use Stride Scheduling instead, uncomment the line below and comment the line above:
+				 autowire(\SmashBalloon\WPChat\Pro\Services\Routing\StrideSchedulingStrategy::class)
+			);
+
 			self::$instance->set(
 				MigratorService::class,
 				autowire(\SmashBalloon\WPChat\Pro\Services\Database\MigratorService::class)
@@ -187,6 +198,7 @@ class SingletonContainer
 			self::$instance->set(
 				\SmashBalloon\WPChat\Common\RestAPI\ChatPlatformEndpoint::class,
 				autowire(\SmashBalloon\WPChat\Common\RestAPI\ChatPlatformEndpoint::class)
+					->constructorParameter('settingsService', \SmashBalloon\WPChat\Vendor\DI\get(\SmashBalloon\WPChat\Common\Services\SettingsService::class))
 					->constructorParameter('analyticsService', \SmashBalloon\WPChat\Vendor\DI\get(\SmashBalloon\WPChat\Pro\Contracts\AnalyticsServiceInterface::class))
 			);
 
@@ -198,6 +210,12 @@ class SingletonContainer
 			self::$instance->set(
 				\SmashBalloon\WPChat\Pro\Contracts\FunnelsServiceInterface::class,
 				autowire(\SmashBalloon\WPChat\Pro\Services\Database\FunnelsService::class)
+			);
+		} else {
+			// Free version needs the common MigratorService
+			self::$instance->set(
+				MigratorService::class,
+				autowire(\SmashBalloon\WPChat\Common\Services\Database\MigratorService::class)
 			);
 		}
 	}

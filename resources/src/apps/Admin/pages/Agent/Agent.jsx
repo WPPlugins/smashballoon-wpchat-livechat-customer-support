@@ -2,6 +2,7 @@ import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { __, sprintf } from '@wordpress/i18n';
 import AgentSingleItem from '@AC/Agent/AgentSingleItem';
+import PlatformCoverageWarning from '@AC/Agent/PlatformCoverageWarning';
 import PageLayout from '@AC/PageLayout';
 import UpgradeToPro from '@AC/UpgradeToPro';
 import UpgradeToProDialog from '@AC/UpgradeToProDialog';
@@ -100,19 +101,17 @@ export default function Agents() {
           <SvgLoader name='plus' />
           <HideOnMobile>{__('New Agent', 'smashballoon-wpchat-livechat-customer-support')}</HideOnMobile>
         </Button>
-
-        {isPro && (
-          <Button variant='secondary' onPress={() => navigate('/agents/settings')}>
-            <SvgLoader name='cog' />
-            <HideOnMobile>{__('Agent Settings', 'smashballoon-wpchat-livechat-customer-support')}</HideOnMobile>
-          </Button>
-        )}
+        <Button variant='secondary' onPress={() => navigate('/agents/settings')}>
+          <SvgLoader name='cog' />
+          <HideOnMobile>{__('Agent Settings', 'smashballoon-wpchat-livechat-customer-support')}</HideOnMobile>
+        </Button>
       </div>
     );
   }
 
   return (
     <PageLayout breadcrumb={[{ label: __('Agents', 'smashballoon-wpchat-livechat-customer-support') }]} HeaderButtons={HeaderButtons}>
+      <PlatformCoverageWarning enabledPlatforms={settings?.agentSettings?.platforms || {}} />
       {(isPro ? agents : agents.slice(0, 1)).map((agent, index) => (
         <AgentSingleItem
           key={agent.id}

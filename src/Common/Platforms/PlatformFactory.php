@@ -34,7 +34,9 @@ class PlatformFactory
 	{
 		$platformMap = [
 			'whatsapp' => WhatsApp::class,
-			// Add more platforms here as needed, e.g., 'telegram' => Telegram::class.
+			'telegram' => Telegram::class,
+			'messenger' => Messenger::class,
+			'instagram' => Instagram::class,
 		];
 
 		return $platformMap[$platformName] ?? null;

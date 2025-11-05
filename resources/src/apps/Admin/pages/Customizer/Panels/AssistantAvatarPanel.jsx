@@ -49,7 +49,7 @@ export default function AssistantAvatarPanel() {
 
   const avatars = [
     { icon: 'wpChat', title: __('WPChat', 'smashballoon-wpchat-livechat-customer-support'), isPro: false },
-    { icon: 'wpChatAlt', title: __('WPChat Alt', 'smashballoon-wpchat-livechat-customer-support'), isPro: false },
+    { icon: 'wpChatAlt', title: __('WPChat', 'smashballoon-wpchat-livechat-customer-support'), isPro: false },
     { icon: 'juno', title: __('Juno', 'smashballoon-wpchat-livechat-customer-support'), isPro: true },
     { icon: 'quark', title: __('Quark', 'smashballoon-wpchat-livechat-customer-support'), isPro: true },
     { icon: 'tera', title: __('Tera', 'smashballoon-wpchat-livechat-customer-support'), isPro: true },

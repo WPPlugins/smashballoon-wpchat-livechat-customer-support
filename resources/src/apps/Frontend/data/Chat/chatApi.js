@@ -1,3 +1,4 @@
+import { makeWPChatRequest } from '@Utils/apiHelper';
 import { makeFrontendRequest } from '@Utils/apiHelper';
 
 /**
@@ -36,5 +37,28 @@ export const getPlatformLink = async (platform, customText = '', pdfFile = '', s
 		return response;
 	} catch (error) {
 		throw error;
+	}
+};
+
+/**
+ * Get available platforms that have at least one agent configured.
+ *
+ * @returns {Promise<Array>} List of available platform slugs.
+ */
+export const getAvailablePlatforms = async () => {
+	try {
+		const response = await makeWPChatRequest('chatbot/available-platforms', {
+			method: 'GET',
+			context: 'both'
+		});
+
+		if (!response?.success) {
+			throw new Error(response?.message || 'Failed to get available platforms');
+		}
+
+		return Array.isArray(response.platforms) && response.platforms.length > 0 ? response.platforms : ['whatsapp'];
+	} catch (error) {
+		console.error('Error fetching available platforms:', error);
+		return ['whatsapp'];
 	}
 };

@@ -67,10 +67,10 @@ class SettingsService implements ServiceProviderInterface
 				'timings' => false,
 				'platforms' => [
 					'whatsapp' => true,
-					'telegram' => false,
-					'instagram' => false,
+					'telegram' => true,
+					'instagram' => true,
+					'messenger' => true,
 					'phone' => false,
-					'messenger' => false,
 					'message' => false,
 					'facetime' => false,
 				],

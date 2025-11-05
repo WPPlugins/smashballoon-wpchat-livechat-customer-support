@@ -9,7 +9,9 @@ import SvgLoader from '@Components/SvgLoader';
 import { chatSettingsSaver, useChatStore } from '@FDataStore/Chat/chatStore';
 import { DrillMenu } from './DrillMenu';
 import { menuData } from './menuData';
-/** 
+import { useEntitlements } from '@AH/useEntitlements';
+import { useMenuStore } from '@DataStore/Customizer/menuStore';
+/**
  * Customizer component provides a UI for customizing application settings or appearance.
  *
  * @component
@@ -23,10 +25,27 @@ export default function Customizer() {
   const setIsPreviewMode = useChatStore((s) => s.setIsPreviewMode);
   const setDisableChatToggle = useChatStore((s) => s.setDisableChatToggle);
   const setDisableFaqTracking = useChatStore((s) => s.setDisableFaqTracking);
+  const setReorder = useChatStore((s) => s.setReorder);
   const reset = useChatStore((s) => s.reset);
+  const { hasFullCustomizerEntitlement } = useEntitlements();
+  const resetMenu = useMenuStore((s) => s.reset);
   const [toast, setToast] = useState({ show: false, message: '' });
   const [isSaving, setIsSaving] = useState(false);
   const [isOpenSideNav, setIsOpenSideNav] = useState(true);
+
+  // Ensure sidebar is always open on desktop
+  useEffect(() => {
+    const handleResize = () => {
+      // 768px is the md breakpoint - sidebar should always be open on desktop
+      if (window.innerWidth >= 768) {
+        setIsOpenSideNav(true);
+      }
+    };
+
+    handleResize(); // Check on mount
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   const handleSaveSettings = () => {
     setIsSaving(true);
@@ -41,15 +60,28 @@ export default function Customizer() {
     }, 500);
   };
 
-  useEffect(() => { 
+  // Initialize customizer environment on mount
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => {
     reset();
+    resetMenu(); // Reset drill menu when entering customizer page
     setDisableFixed(true);
     setDisableChatToggle(true);
     setShowChat(true);
     setRootClassName('wpchat:flex wpchat:justify-center');
     setIsPreviewMode(true); // Set preview mode to prevent analytics logging
     setDisableFaqTracking(true); // Disable FAQ click tracking in customizer preview
-  }, [location.pathname]);
+  }, []); // Intentionally empty - run only once on mount
+
+  useEffect(() => {
+  if (hasFullCustomizerEntitlement) {
+    setReorder(true);
+  }
+
+  return () => {
+    setReorder(false); // Cleanup always
+  };
+}, [hasFullCustomizerEntitlement]);
 
   function HeaderButtonsRight() {
     return (
@@ -69,7 +101,7 @@ export default function Customizer() {
           onPress={() => setIsOpenSideNav((prev) => !prev)}
           className='wpchat:block wpchat:md:hidden'
         >
-          <SvgLoader name='cog' />
+          <SvgLoader name={isOpenSideNav ? 'close' : 'hamburger'} className="wpchat:h-4 wpchat:w-4"/>
         </Button>
         <Button
           variant='secondary'
