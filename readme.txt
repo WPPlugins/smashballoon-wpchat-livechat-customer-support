@@ -5,8 +5,8 @@ Author: Smash Balloon
 Author URI: https://wpchat.com
 Requires at least: 5.8
 Requires PHP: 8.0
-Tested up to: 6.8
-Stable tag: 1.1.0
+Tested up to: 6.9
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -261,6 +261,9 @@ Currently, WPChat is focused on providing the best, most powerful WhatsApp integ
 The Pro version unlocks a huge suite of advanced features for WhatsApp, and it will also give you first access to future integrations with other platforms as soon as they become available.
 
 == Changelog ==
+
+= 1.1.1 =
+- Tweak: The plugin is now more compatible with older themes.
 
 = 1.1.0 =
 - New: Added support for messaging on Telegram, Instagram, and Facebook Messenger.

@@ -25,7 +25,7 @@ class ChatBubbleGUIService implements ServiceProviderInterface
 	 */
 	public function register(): void
 	{
-		add_action('wp_body_open', [$this, 'injectChatBubbleTemplate']);
+		add_action('wp_footer', [$this, 'injectChatBubbleTemplate']);
 		add_action('init', [$this, 'chatBubbleShortCode']);
 		add_action('wp', [$this, 'detectShortcodePresence']);
 	}
