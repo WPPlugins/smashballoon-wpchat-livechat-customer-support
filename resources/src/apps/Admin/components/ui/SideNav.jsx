@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { cn } from '@Utils/cn';
 import { useProUpsellBanner } from '@AH/useProUpsellBanner';
+import { useRTL } from '@Hooks/useRTL';
 
 /**
  * SideNav component renders a sliding side navigation panel.
@@ -27,8 +28,12 @@ export function SideNav({
   const [showChildren, setShowChildren] = useState(isOpen);
   const [adminMenuWidth, setAdminMenuWidth] = useState(160);
   const { shouldShowBanner } = useProUpsellBanner();
+  const isRTL = useRTL();
 
   const isRight = position === 'right';
+
+  // RTL-aware slide direction - flip the slide direction in RTL
+  const getSlideX = (value) => isRTL ? (value === '100%' ? '-100%' : '100%') : value;
 
   useEffect(() => {
     if (isOpen) {
@@ -71,10 +76,10 @@ export function SideNav({
         shouldShowBanner ? 'wpchat:mt-[130px]' : 'wpchat:mt-[98px]',
         className,
       )}
-      style={!isRight ? { left: adminMenuWidth } : { right: 0 }}
-      initial={{ x: isRight ? '100%' : '-100%' }}
+      style={!isRight ? { insetInlineStart: adminMenuWidth } : { insetInlineEnd: 0 }}
+      initial={{ x: isRight ? getSlideX('100%') : getSlideX('-100%') }}
       animate={{ x: 0 }}
-      exit={{ x: isRight ? '100%' : '-100%' }}
+      exit={{ x: isRight ? getSlideX('100%') : getSlideX('-100%') }}
       transition={{
         duration: 0.35,
         ease: [0.4, 0, 0.2, 1],

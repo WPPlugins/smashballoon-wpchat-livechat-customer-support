@@ -21,7 +21,7 @@ const OnboardingHeader = ({
   return (
     <header className='wpchat:bg-gray-100'>
       {/* Top bar: Exit button flush to the very top-right */}
-      <div className='wpchat:fixed wpchat:top-0 wpchat:md:right-[5%] wpchat:right-4 wpchat:z-50'>
+      <div className='wpchat:fixed wpchat:top-0 wpchat:md:end-[5%] wpchat:end-4 wpchat:z-50'>
         <Button
           variant='ghost'
           onPress={onExit}

@@ -286,6 +286,6 @@ class EDDLicenseProvider implements LicenseProviderInterface
             return WPCHAT_VERSION;
         }
 
-        return '1.0.0';
+        return '1.2.0';
     }
 }

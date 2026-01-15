@@ -74,13 +74,13 @@ export function TextField({
             <div
               className={cn(
                 'wpchat:absolute wpchat:top-[1px] wpchat:h-[95%] wpchat:w-[1px] wpchat:bg-gray-200',
-                isIconRight ? 'wpchat:right-10' : 'wpchat:left-10',
+                isIconRight ? 'wpchat:end-10' : 'wpchat:start-10',
               )}
             ></div>
             <div
               className={cn(
-                'wpchat:pointer-events-none wpchat:absolute wpchat:top-1/2 wpchat:-translate-y-1/2 wpchat:border-r-gray-200',
-                isIconRight ? 'wpchat:right-3' : 'wpchat:left-3',
+                'wpchat:pointer-events-none wpchat:absolute wpchat:top-1/2 wpchat:-translate-y-1/2 wpchat:border-e-gray-200',
+                isIconRight ? 'wpchat:end-3' : 'wpchat:start-3',
               )}
             >
               <SvgLoader
@@ -95,7 +95,7 @@ export function TextField({
         <InputComponent
           className={cn(
             inputStyles({ variant }),
-            icon && (isIconRight ? 'wpchat:pr-11' : 'wpchat:pl-11'),
+            icon && (isIconRight ? 'wpchat:pe-11' : 'wpchat:ps-11'),
             isHorizontal && 'wpchat:w-full',
             inputClassName,
           )}

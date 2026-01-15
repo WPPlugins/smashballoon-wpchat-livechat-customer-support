@@ -53,7 +53,7 @@ function GettingStarted() {
             }}
           >
             {__('Set Up', 'smashballoon-wpchat-livechat-customer-support')}
-            <SvgLoader name='chevronRight' className='wpchat:h-[1.2em] wpchat:w-[1.2em]' />
+            <SvgLoader name='chevronRight' className='wpchat:h-[1.2em] wpchat:w-[1.2em] wpchat:rtl:rotate-180' />
           </Button>
         </div>
         <div className='wpchat:relative wpchat:mx-auto wpchat:mb-15 wpchat:max-w-[565px] wpchat:md:mb-15'>

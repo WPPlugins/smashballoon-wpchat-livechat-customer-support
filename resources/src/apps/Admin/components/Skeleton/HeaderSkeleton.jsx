@@ -18,7 +18,7 @@ export default function HeaderSkeleton() {
           <SkeletonBlock className='wpchat:h-6 wpchat:w-6 wpchat:rounded' />
 
           {/* Breadcrumb skeleton */}
-          <div className='wpchat:flex wpchat:items-center wpchat:pl-3 wpchat:md:pl-5'>
+          <div className='wpchat:flex wpchat:items-center wpchat:ps-3 wpchat:md:ps-5'>
             <SkeletonBlock className='wpchat:h-5 wpchat:w-20' />
           </div>
         </div>

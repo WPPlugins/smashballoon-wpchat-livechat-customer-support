@@ -1,6 +1,5 @@
 import bufferManager from './AnalyticsBufferManager';
 import { useChatStore } from './chatStore';
-import { isPro } from '@Utils/isPro';
 
 /**
  * Log an event to the analytics system using the buffer manager.
@@ -11,9 +10,8 @@ import { isPro } from '@Utils/isPro';
  */
 export const logEvent = (eventType, data = {}, context = {}) => {
 	// Skip logging if in preview mode (backend admin preview)
-	//TODO: Remove the !isPro once backend analytics endpoints are available for free plans
 	const isPreviewMode = useChatStore.getState().isPreviewMode;
-	if (isPreviewMode || !isPro) {
+	if (isPreviewMode) {
 		return;
 	}
 
@@ -27,9 +25,8 @@ export const logEvent = (eventType, data = {}, context = {}) => {
  */
 export const logBatchEvents = (events) => {
 	// Skip logging if in preview mode (backend admin preview)
-	//TODO: Remove the !isPro once backend analytics endpoints are available for free plans
 	const isPreviewMode = useChatStore.getState().isPreviewMode;
-	if (isPreviewMode || !isPro) {
+	if (isPreviewMode) {
 		return;
 	}
 

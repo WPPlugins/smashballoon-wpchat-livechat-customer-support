@@ -60,14 +60,14 @@ const ProFeaturesModal = ({ features = [], onPrimary, onSecondary, onClose }) =>
           className='wpchat:px-3 wpchat:py-2 wpchat:justify-center wpchat:bg-green-600 hover:wpchat:bg-green-700'
         >
           {__('Purchase and Install Now', 'smashballoon-wpchat-livechat-customer-support')}
-          <SvgLoader name='chevronRight' className='wpchat:h-[1.1em] wpchat:w-[1.1em]' />
+          <SvgLoader name='chevronRight' className='wpchat:h-[1.1em] wpchat:w-[1.1em] wpchat:rtl:rotate-180' />
         </Button>
       </div>
 
       {/* Close button */} 
       <button
         type='button'
-        className='wpchat:absolute wpchat:top-3 wpchat:right-3 wpchat:bg-transparent wpchat:p-0 wpchat:border-0 wpchat:cursor-pointer'
+        className='wpchat:absolute wpchat:top-3 wpchat:end-3 wpchat:bg-transparent wpchat:p-0 wpchat:border-0 wpchat:cursor-pointer'
         aria-label={__('Close', 'smashballoon-wpchat-livechat-customer-support')}
         onClick={onClose}
       >

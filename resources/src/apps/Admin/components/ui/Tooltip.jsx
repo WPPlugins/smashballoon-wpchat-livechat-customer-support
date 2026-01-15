@@ -2,16 +2,17 @@ import { motion } from 'framer-motion';
 import React, { useEffect, useState } from 'react';
 import { Tooltip as AriaTooltip, OverlayArrow } from 'react-aria-components';
 import { tv } from 'tailwind-variants';
+import { useRTL, rtlX } from '@Hooks/useRTL';
 
 const styles = tv({
   base: 'wpchat:group wpchat:rounded-lg wpchat:border wpchat:border-slate-800 wpchat:bg-slate-700 wpchat:px-3 wpchat:py-1 wpchat:text-sm wpchat:text-white wpchat:shadow-[inset_0_1px_0_0_var(--color-gray-600)] wpchat:drop-shadow-lg wpchat:will-change-transform wpchat:max-w-xs wpchat:break-words',
 });
 
-const motionVariants = {
+const getMotionVariants = (isRTL) => ({
   initial: (custom) => ({
     opacity: 0,
     y: custom?.includes('bottom') ? 4 : custom?.includes('top') ? -4 : 0,
-    x: custom?.includes('left') ? -4 : custom?.includes('right') ? 4 : 0,
+    x: custom?.includes('left') ? rtlX(-4, isRTL) : custom?.includes('right') ? rtlX(4, isRTL) : 0,
   }),
   animate: {
     opacity: 1,
@@ -22,13 +23,15 @@ const motionVariants = {
   exit: (custom) => ({
     opacity: 0,
     y: custom?.includes('bottom') ? 4 : custom?.includes('top') ? -4 : 0,
-    x: custom?.includes('left') ? -4 : custom?.includes('right') ? 4 : 0,
+    x: custom?.includes('left') ? rtlX(-4, isRTL) : custom?.includes('right') ? rtlX(4, isRTL) : 0,
     transition: { duration: 0.15, ease: 'easeIn' },
   }),
-};
+});
 
 export function Tooltip({ children, ...props }) {
   const [placement, setPlacement] = useState(null);
+  const isRTL = useRTL();
+  const motionVariants = getMotionVariants(isRTL);
 
   return (
     <AriaTooltip

@@ -9,9 +9,9 @@ export default function VisibilitySkeleton() {
         {[...Array(2)].map((_, index) => (
           <div
             key={index}
-            className='wpchat:relative wpchat:rounded-lg wpchat:border wpchat:border-gray-200 wpchat:bg-white wpchat:py-5 wpchat:pr-5 wpchat:pl-13 wpchat:shadow-md'
+            className='wpchat:relative wpchat:rounded-lg wpchat:border wpchat:border-gray-200 wpchat:bg-white wpchat:py-5 wpchat:pe-5 wpchat:ps-13 wpchat:shadow-md'
           >
-            <SkeletonBlock className='wpchat:absolute wpchat:top-6 wpchat:left-5 wpchat:h-4 wpchat:w-4 wpchat:rounded-full' />
+            <SkeletonBlock className='wpchat:absolute wpchat:top-6 wpchat:start-5 wpchat:h-4 wpchat:w-4 wpchat:rounded-full' />
             <SkeletonBlock className='wpchat:h-5 wpchat:w-48 wpchat:mb-2' />
             <SkeletonBlock className='wpchat:h-4 wpchat:w-full' />
           </div>

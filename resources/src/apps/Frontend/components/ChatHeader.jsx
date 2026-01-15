@@ -15,7 +15,7 @@ function ChatHeader() {
   const disableNavigation = useChatStore((s) => s.disableNavigation);
 
   return (
-    <div className='wpchat:flex wpchat:items-center wpchat:rounded-tl-[var(--wpchat-widget-border-radius)] wpchat:rounded-tr-[var(--wpchat-widget-border-radius)] wpchat:bg-widget-bg-2 wpchat:py-5'>
+    <div className='wpchat:flex wpchat:items-center wpchat:rounded-ss-[var(--wpchat-widget-border-radius)] wpchat:rounded-se-[var(--wpchat-widget-border-radius)] wpchat:bg-widget-bg-2 wpchat:py-5'>
       <button
         onClick={() => {
           if (!disableNavigation) {
@@ -27,7 +27,7 @@ function ChatHeader() {
       >
         <SvgLoader
           name='chevronLeft'
-          className='wpchat:ml-[15px] wpchat:h-[1.6em] wpchat:w-[1.6em] wpchat:cursor-pointer wpchat:fill-widget-alt-accent'
+          className='wpchat:ms-[15px] wpchat:h-[1.6em] wpchat:w-[1.6em] wpchat:cursor-pointer wpchat:fill-widget-alt-accent wpchat:rtl:rotate-180'
         />
       </button>
     </div>

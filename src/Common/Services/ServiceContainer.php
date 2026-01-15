@@ -7,6 +7,7 @@ use SmashBalloon\WPChat\Common\Contracts\ServiceProviderInterface;
 use SmashBalloon\WPChat\Common\Services\Chat\ChatBubbleGUIService;
 use SmashBalloon\WPChat\Common\Contracts\LicenseServiceInterface;
 use SmashBalloon\WPChat\Common\Services\Database\AgentRoutingService;
+use SmashBalloon\WPChat\Common\Services\Analytics\AnalyticsCron;
 
 /**
  * ServiceContainer
@@ -48,7 +49,8 @@ class ServiceContainer implements ServiceProviderInterface
 		EntitlementCronService::class,
 		EntitlementDataService::class,
 		PluginUpgradeService::class,
-		AgentRoutingService::class
+		AgentRoutingService::class,
+		AnalyticsCron::class,
 	];
 
 	/**

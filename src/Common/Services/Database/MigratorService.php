@@ -5,6 +5,11 @@ namespace SmashBalloon\WPChat\Common\Services\Database;
 use SmashBalloon\WPChat\Common\Database\Migrations\AgentsTableMigration;
 use SmashBalloon\WPChat\Common\Database\Migrations\FaqsTableMigration;
 use SmashBalloon\WPChat\Common\Database\Migrations\MigrationsTableMigration;
+use SmashBalloon\WPChat\Common\Database\Migrations\AnalyticsTableMigration;
+use SmashBalloon\WPChat\Common\Database\Migrations\AnalyticsDailySummaryTableMigration;
+use SmashBalloon\WPChat\Common\Database\Migrations\AnalyticsHourlySummaryTableMigration;
+use SmashBalloon\WPChat\Common\Database\Migrations\AnalyticsFaqDailySummaryTableMigration;
+use SmashBalloon\WPChat\Common\Database\Migrations\AnalyticsAgentDailySummaryTableMigration;
 use wpdb;
 
 /**
@@ -23,6 +28,11 @@ class MigratorService
 		MigrationsTableMigration::class,
 		AgentsTableMigration::class,
 		FaqsTableMigration::class,
+		AnalyticsTableMigration::class,
+		AnalyticsDailySummaryTableMigration::class,
+		AnalyticsHourlySummaryTableMigration::class,
+		AnalyticsFaqDailySummaryTableMigration::class,
+		AnalyticsAgentDailySummaryTableMigration::class,
 	];
 
 	/**

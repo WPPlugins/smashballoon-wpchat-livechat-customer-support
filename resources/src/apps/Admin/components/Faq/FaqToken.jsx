@@ -157,7 +157,7 @@ function FaqToken() {
           <SvgLoader name={enabledIcon} className='wpchat:mb-5' />
 
           {hasAccessToken && (
-            <div className='wpchat:absolute wpchat:top-2 wpchat:right-2 wpchat:flex wpchat:gap-2'>
+            <div className='wpchat:absolute wpchat:top-2 wpchat:end-2 wpchat:flex wpchat:gap-2'>
               <Button
                 variant={isSmartSearchEnabled ? 'secondary' : 'primary'}
                 onClick={toggleSearch}
@@ -198,7 +198,7 @@ function FaqToken() {
 
         {isSmartSearchEnabled && (
           <button
-            className='wpchat:text-wp-blue-500 wpchat:flex wpchat:w-full wpchat:cursor-pointer wpchat:justify-center wpchat:gap-1.5 wpchat:rounded-br-sm wpchat:rounded-bl-sm wpchat:bg-gray-50 wpchat:p-2 wpchat:text-sm wpchat:font-semibold'
+            className='wpchat:text-wp-blue-500 wpchat:flex wpchat:w-full wpchat:cursor-pointer wpchat:justify-center wpchat:gap-1.5 wpchat:rounded-ee-sm wpchat:rounded-es-sm wpchat:bg-gray-50 wpchat:p-2 wpchat:text-sm wpchat:font-semibold'
             onClick={() => setIsOpen(true)}
           >
             <SvgLoader name='questionMarkCircleSolid' className='wpchat:fill-wp-blue-500' />
@@ -348,7 +348,7 @@ function FaqToken() {
                   ) : (
                     <>
                       {__('Claim Deal', 'smashballoon-wpchat-livechat-customer-support')}
-                      <SvgLoader name='chevronRight' className='wpchat:h-4 wpchat:w-4' />
+                      <SvgLoader name='chevronRight' className='wpchat:h-4 wpchat:w-4 wpchat:rtl:rotate-180' />
                     </>
                   )}
                 </Button>
@@ -383,7 +383,7 @@ function FaqToken() {
               </LinkButton>
               <Button variant='secondary' onPress={handleUpgradeClick}>
                 {__('Learn More', 'smashballoon-wpchat-livechat-customer-support')}
-                <SvgLoader name='chevronRight' className='wpchat:h-[1.3em] wpchat:w-[1.3em]' />
+                <SvgLoader name='chevronRight' className='wpchat:h-[1.3em] wpchat:w-[1.3em] wpchat:rtl:rotate-180' />
               </Button>
             </div>
           </div>

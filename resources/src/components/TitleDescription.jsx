@@ -43,7 +43,7 @@ export default function TitleDescription({
             {title}
           </TitleTag>
           {badgeType && badgeText && (
-            <Badge variant={badgeType} className='wpchat:ml-2'>
+            <Badge variant={badgeType} className='wpchat:ms-2'>
               {badgeText}
             </Badge>
           )}

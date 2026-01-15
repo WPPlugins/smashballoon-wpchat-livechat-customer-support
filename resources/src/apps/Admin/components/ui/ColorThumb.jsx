@@ -3,7 +3,7 @@ import { ColorThumb as AriaColorThumb } from 'react-aria-components';
 import { tv } from 'tailwind-variants';
 
 const thumbStyles = tv({
-  base: 'wpchat:top-[50%] wpchat:left-[50%] wpchat:h-6 wpchat:w-6 wpchat:rounded-full wpchat:border-2 wpchat:border-white',
+  base: 'wpchat:top-[50%] wpchat:start-[50%] wpchat:h-6 wpchat:w-6 wpchat:rounded-full wpchat:border-2 wpchat:border-white',
   variants: {
     isFocusVisible: {
       true: 'wpchat:h-8 wpchat:w-8',

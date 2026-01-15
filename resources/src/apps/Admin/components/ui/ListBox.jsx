@@ -48,7 +48,7 @@ export function ListBoxItem(props) {
       {composeRenderProps(props.children, (children) => (
         <>
           {children}
-          <div className='absolute left-4 right-4 bottom-0 h-px bg-white/20 forced-colors:bg-[HighlightText] hidden [.group[data-selected]:has(+[data-selected])_&]:block' />
+          <div className='absolute start-4 end-4 bottom-0 h-px bg-white/20 forced-colors:bg-[HighlightText] hidden [.group[data-selected]:has(+[data-selected])_&]:block' />
         </>
       ))}
     </AriaListBoxItem>

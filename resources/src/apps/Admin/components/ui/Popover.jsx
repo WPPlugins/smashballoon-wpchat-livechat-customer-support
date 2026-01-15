@@ -7,16 +7,17 @@ import {
 } from 'react-aria-components';
 import { motion } from 'motion/react';
 import { tv } from 'tailwind-variants';
+import { useRTL, rtlX } from '@Hooks/useRTL';
 
 const styles = tv({
   base: 'forced-colors:wpchat:bg-[Canvas] wpchat:border-gray-200 wpchat:w-[var(--trigger-width)] wpchat:rounded-sm wpchat:border wpchat:bg-white wpchat:bg-clip-padding wpchat:text-slate-700 wpchat:shadow-2xl',
 });
 
-const motionVariants = {
+const getMotionVariants = (isRTL) => ({
   initial: (custom) => ({
     opacity: 0,
     y: custom?.includes('bottom') ? -10 : custom?.includes('top') ? 10 : 0,
-    x: custom?.includes('left') ? 10 : custom?.includes('right') ? -10 : 0,
+    x: custom?.includes('left') ? rtlX(10, isRTL) : custom?.includes('right') ? rtlX(-10, isRTL) : 0,
   }),
   animate: {
     opacity: 1,
@@ -27,15 +28,17 @@ const motionVariants = {
   exit: (custom) => ({
     opacity: 0,
     y: custom?.includes('bottom') ? -10 : custom?.includes('top') ? 10 : 0,
-    x: custom?.includes('left') ? 10 : custom?.includes('right') ? -10 : 0,
+    x: custom?.includes('left') ? rtlX(10, isRTL) : custom?.includes('right') ? rtlX(-10, isRTL) : 0,
     transition: { duration: 0.15, ease: 'easeIn' },
   }),
-};
+});
 
 export function Popover({ children, showArrow, className, ...props }) {
   const popoverContext = useSlottedContext(PopoverContext);
   const isSubmenu = popoverContext?.trigger === 'SubmenuTrigger';
   const offset = isSubmenu ? (showArrow ? 6 : 2) : showArrow ? 12 : 8;
+  const isRTL = useRTL();
+  const motionVariants = getMotionVariants(isRTL);
 
   const [placement, setPlacement] = useState(null);
 

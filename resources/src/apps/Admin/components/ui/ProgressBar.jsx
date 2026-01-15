@@ -26,8 +26,8 @@ export function ProgressBar({ label, ...props }) {
             <div
               className={`wpchat:bg-wp-blue-500 forced-colors:wpchat:bg-[Highlight] wpchat:absolute wpchat:top-0 wpchat:h-full wpchat:rounded-full ${
                 isIndeterminate
-                  ? 'wpchat:animate-in wpchat:slide-in-from-left-[20rem] wpchat:repeat-infinite wpchat:left-full wpchat:duration-1000 wpchat:ease-out'
-                  : 'wpchat:left-0'
+                  ? 'wpchat:animate-in wpchat:slide-in-from-start-[20rem] wpchat:repeat-infinite wpchat:start-full wpchat:duration-1000 wpchat:ease-out'
+                  : 'wpchat:start-0'
               }`}
               style={{ width: (isIndeterminate ? 40 : percentage) + '%' }}
             />

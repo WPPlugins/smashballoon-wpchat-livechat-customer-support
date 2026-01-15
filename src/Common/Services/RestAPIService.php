@@ -10,6 +10,7 @@ use SmashBalloon\WPChat\Common\RestAPI\FaqsEndpoint;
 use SmashBalloon\WPChat\Common\RestAPI\SmartSearchEndpoint;
 use SmashBalloon\WPChat\Common\RestAPI\WPChatApiEndpoint;
 use SmashBalloon\WPChat\Common\RestAPI\LicenseEndpoint;
+use SmashBalloon\WPChat\Common\RestAPI\AnalyticsEndpoint;
 
 /**
  * Class RestAPIService
@@ -54,6 +55,7 @@ class RestAPIService implements ServiceProviderInterface
 			SmartSearchEndpoint::class,
 			WPChatApiEndpoint::class,
 			LicenseEndpoint::class,
+			AnalyticsEndpoint::class,
 		];
 
 		foreach ($endpointsClasses as $endpointClass) {

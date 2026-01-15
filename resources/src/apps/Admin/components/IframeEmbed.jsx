@@ -25,13 +25,13 @@ const IframeEmbed = ({ imageSrc, iframeSrc, className }) => {
         <img
           src={imageSrc}
           alt={__('iframe-thumbnail', 'smashballoon-wpchat-livechat-customer-support')}
-          className='wpchat:absolute wpchat:top-0 wpchat:left-0 wpchat:h-full wpchat:w-full wpchat:cursor-pointer wpchat:rounded-lg wpchat:object-cover'
+          className='wpchat:absolute wpchat:top-0 wpchat:start-0 wpchat:h-full wpchat:w-full wpchat:cursor-pointer wpchat:rounded-lg wpchat:object-cover'
           onClick={() => setIsPlaying(true)}
         />
       ) : (
         <iframe
           src={iframeSrc}
-          className='wpchat:absolute wpchat:top-0 wpchat:left-0 wpchat:h-full wpchat:w-full'
+          className='wpchat:absolute wpchat:top-0 wpchat:start-0 wpchat:h-full wpchat:w-full'
           allow='autoplay'
           allowFullScreen
         ></iframe>

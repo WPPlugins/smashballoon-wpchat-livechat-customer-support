@@ -79,6 +79,31 @@ class AssetsManagerService implements ServiceProviderInterface
 
 
 	/**
+	 * Get the hashed entry file path for a given entry name.
+	 *
+	 * @param string $entryName The entry name (e.g., 'admin', 'frontend').
+	 * @return string|false The file URL or false if not found.
+	 */
+	private function getHashedEntryFile(string $entryName)
+	{
+		$jsDir = WPCHAT_PLUGIN_DIR . 'public/js/';
+		$pattern = $jsDir . 'wp-chat-' . $entryName . '-*.js';
+		$files = glob($pattern);
+
+		if (empty($files)) {
+			return false;
+		}
+
+		// Get the most recently modified file (in case multiple exist during deployment)
+		usort($files, function ($a, $b) {
+			return filemtime($b) - filemtime($a);
+		});
+
+		$filename = basename($files[0]);
+		return WPCHAT_PLUGIN_URL . 'public/js/' . $filename;
+	}
+
+	/**
 	 * Registers the service provider.
 	 *
 	 * This method is called to register the service provider with WordPress.
@@ -92,8 +117,10 @@ class AssetsManagerService implements ServiceProviderInterface
 		add_action('init', [$this, 'registerStyles']);
 		add_action('admin_enqueue_scripts', [$this, 'enqueueAdminScripts']);
 		add_action('admin_enqueue_scripts', [$this, 'enqueueAdminStyles']);
+		add_action('admin_enqueue_scripts', [$this, 'addInlineTranslations'], 20);
 		add_action('wp_enqueue_scripts', [$this, 'enqueueFrontendScripts']);
 		add_action('wp_enqueue_scripts', [$this, 'enqueueFrontendStyles']);
+		add_action('wp_enqueue_scripts', [$this, 'addInlineTranslations'], 20);
 		add_filter('admin_body_class', [$this, 'addAdminBodyClass']);
 	}
 
@@ -150,10 +177,16 @@ class AssetsManagerService implements ServiceProviderInterface
 		// Enqueue admin scripts only on our admin pages.
 		if ($this->shouldEnqueueAdminAssets()) {
 			wp_enqueue_style('wpchat-inter-font');
+
+			$adminScriptUrl = $this->getHashedEntryFile('admin');
+			if (!$adminScriptUrl) {
+				return;
+			}
+
 			wp_register_script(
 				'wp-chat-admin',
-				WPCHAT_PLUGIN_URL . 'public/js/wp-chat-admin.js',
-				['wp-api-fetch'],
+				$adminScriptUrl,
+				['wp-api-fetch', 'wp-i18n'],
 				WPCHAT_VERSION,
 				true
 			);
@@ -284,10 +317,15 @@ class AssetsManagerService implements ServiceProviderInterface
 
 		$funnelId = $visibilityResult['funnel_id'];
 
+		$frontendScriptUrl = $this->getHashedEntryFile('frontend');
+		if (!$frontendScriptUrl) {
+			return;
+		}
+
 		wp_enqueue_script(
 			'wp-chat-frontend',
-			WPCHAT_PLUGIN_URL . 'public/js/wp-chat-frontend.js',
-			[],
+			$frontendScriptUrl,
+			['wp-i18n'],
 			WPCHAT_VERSION,
 			true
 		);
@@ -298,6 +336,7 @@ class AssetsManagerService implements ServiceProviderInterface
 			'frontendNonce' => wp_create_nonce('wpchat_frontend'),
 			'isPro' => defined('WPCHAT_PRO') && WPCHAT_PRO,
 			'funnelId' => $funnelId,
+			'brandingLogoUrl' => UTMUrlGenerator::brandingLogoUrl(),
 		]);
 	}
 
@@ -323,6 +362,120 @@ class AssetsManagerService implements ServiceProviderInterface
 	 *
 	 * @return string The modified or unmodified script tag.
 	 */
+	/**
+	 * Add inline translations for our scripts.
+	 * This is needed because we use external WordPress globals, so WordPress
+	 * can't auto-detect that our scripts need translations.
+	 *
+	 * @return void
+	 */
+	public function addInlineTranslations(): void
+	{
+		// Determine which script to load translations for
+		$handle = is_admin() ? 'wp-chat-admin' : 'wp-chat-frontend';
+
+		if (WP_DEBUG) {
+			error_log(sprintf(
+				'[WPChat] Checking translations - Handle: %s, Registered: %s, Enqueued: %s',
+				$handle,
+				wp_script_is($handle, 'registered') ? 'yes' : 'no',
+				wp_script_is($handle, 'enqueued') ? 'yes' : 'no'
+			));
+		}
+
+		// Only proceed if our script is enqueued
+		if (!wp_script_is($handle, 'enqueued')) {
+			if (WP_DEBUG) {
+				error_log(sprintf('[WPChat] Script %s not enqueued yet', $handle));
+			}
+			return;
+		}
+
+		// Get current locale
+		$locale = determine_locale();
+		if (WP_DEBUG) {
+			error_log(sprintf('[WPChat] Current locale: %s', $locale));
+		}
+
+		if ($locale === 'en_US') {
+			return; // No translations needed for default English
+		}
+
+		// Find the JSON translation file (single file for both admin and frontend)
+		$json_file = $this->findTranslationFile($locale);
+		if (!$json_file || !file_exists($json_file)) {
+			if (WP_DEBUG) {
+				error_log(sprintf(
+					'[WPChat] Translation file not found for locale %s',
+					$locale
+				));
+			}
+			return;
+		}
+
+		if (WP_DEBUG) {
+			error_log(sprintf('[WPChat] Loading translations from: %s', $json_file));
+		}
+
+		// Load and validate the translations
+		$json_data = file_get_contents($json_file);
+		if (empty($json_data)) {
+			if (WP_DEBUG) {
+				error_log(sprintf('[WPChat] Empty translation file: %s', $json_file));
+			}
+			return;
+		}
+
+		// Decode and validate JSON structure
+		$translations = json_decode($json_data, true);
+		if (json_last_error() !== JSON_ERROR_NONE) {
+			error_log(sprintf(
+				'[WPChat] Invalid JSON in translation file %s: %s',
+				$json_file,
+				json_last_error_msg()
+			));
+			return;
+		}
+
+		$domain = 'smashballoon-wpchat-livechat-customer-support';
+
+		// Create inline script in WordPress format
+		// Re-encode translations with wp_json_encode() for proper escaping
+		$inline_script = sprintf(
+			'( function( domain, translations ) {
+				var localeData = translations.locale_data[ domain ] || translations.locale_data.messages;
+				localeData[""].domain = domain;
+				wp.i18n.setLocaleData( localeData, domain );
+			} )( %s, %s );',
+			wp_json_encode($domain),
+			wp_json_encode($translations)
+		);
+
+		// Add as inline script to our script handle (before the main script runs)
+		wp_add_inline_script('wp-i18n', $inline_script, 'after');
+
+		if (WP_DEBUG) {
+			error_log(sprintf('[WPChat] Translations loaded successfully for locale: %s, handle: %s', $locale, $handle));
+		}
+	}
+
+	/**
+	 * Find the translation JSON file for a given locale.
+	 *
+	 * @param string $locale Locale code
+	 * @return string|false Path to JSON file or false if not found
+	 */
+	private function findTranslationFile($locale)
+	{
+		$languages_dir = WPCHAT_PLUGIN_DIR . 'languages/';
+		$domain = 'smashballoon-wpchat-livechat-customer-support';
+
+		// Build filename: smashballoon-wpchat-livechat-customer-support-ar.json
+		$json_file = $languages_dir . $domain . '-' . $locale . '.json';
+
+		return file_exists($json_file) ? $json_file : false;
+	}
+
 	public function filterScriptLoaderTag($tag, $handle, $source)
 	{
 		if (strpos($handle, 'wp-chat-') !== false) {

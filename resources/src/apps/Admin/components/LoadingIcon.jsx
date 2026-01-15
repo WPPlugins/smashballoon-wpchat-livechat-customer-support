@@ -6,7 +6,7 @@ const LoadingIcon = ({ size = 'wpchat:size-5', className = '' }) => {
   return (
     <svg
       className={twMerge(
-        `wpchat:-ml-1 ${size} wpchat:animate-spin wpchat:text-white`,
+        `wpchat:-ms-1 ${size} wpchat:animate-spin wpchat:text-white`,
         className
       )}
       xmlns="http://www.w3.org/2000/svg"

@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
+import DefaultModal from '@AC/DefaultModal';
 import { Button } from '@AC/ui/Button';
+import { Dialog } from '@AC/ui/Dialog';
+import { Modal } from '@AC/ui/Modal';
 import SvgLoader from '@Components/SvgLoader';
 import { cn } from '@Utils/cn';
 
@@ -16,11 +19,13 @@ const MODAL_REOPEN_DELAY_MS = 100;
  * @param {string} [props.className] - Additional CSS classes for styling.
  * @param {string} [props.previewClassName] - Additional CSS classes for the preview container.
  * @param {string} [props.file] - Initial file URL to display in preview mode (only used in preview mode).
+ * @param {Function} [props.onReset] - Optional callback function for reset button. If provided, a reset button will be shown next to the upload button.
  *
  * @returns {JSX.Element} The rendered ImageUpload component.
  */
-export default function ImageUpload({ onFileSelect, mode = 'simple', className, previewClassName, file, modalSetIsOpen }) {
+export default function ImageUpload({ onFileSelect, mode = 'simple', className, previewClassName, file, modalSetIsOpen, onReset }) {
   const [previewUrl, setPreviewUrl] = useState(mode === 'preview' ? file : null);
+  const [isResetModalOpen, setIsResetModalOpen] = useState(false);
 
   useEffect(() => {
     if (mode === 'preview') {
@@ -77,6 +82,11 @@ export default function ImageUpload({ onFileSelect, mode = 'simple', className, 
     onFileSelect(null);
   };
 
+  const handleResetConfirm = () => {
+    onReset();
+    setIsResetModalOpen(false);
+  };
+
   if (mode === 'preview') {
     return (
       <div className={cn('wpchat:relative wpchat:h-16 wpchat:w-16', previewClassName)}>
@@ -106,7 +116,7 @@ export default function ImageUpload({ onFileSelect, mode = 'simple', className, 
         </Button>
         {previewUrl && (
           <button
-            className='wpchat:bg-red-100 wpchat:border-gray-300 wpchat:absolute wpchat:top-[-10px] wpchat:right-[-10px] wpchat:cursor-pointer wpchat:rounded-full wpchat:p-0.5'
+            className='wpchat:bg-red-100 wpchat:border-gray-300 wpchat:absolute wpchat:top-[-10px] wpchat:end-[-10px] wpchat:cursor-pointer wpchat:rounded-full wpchat:p-0.5'
             onClick={handleRemove}
           >
             <SvgLoader name='close' className='wpchat:h-4 wpchat:w-4 wpchat:fill-red-700' />
@@ -117,13 +127,43 @@ export default function ImageUpload({ onFileSelect, mode = 'simple', className, 
   }
 
   return (
-    <Button 
-      variant='secondary' 
-      className={cn('wpchat:[&_svg]:fill-gray-900', className)} 
-      onPress={handleMediaUpload}
-    >
-      <SvgLoader name='uploadFile' />
-      {__('Upload', 'smashballoon-wpchat-livechat-customer-support')}
-    </Button> 
+    <>
+      <div className='wpchat:flex wpchat:gap-2'>
+        <Button
+          variant='secondary'
+          className={cn('wpchat:[&_svg]:fill-gray-900', className)}
+          onPress={handleMediaUpload}
+        >
+          <SvgLoader name='uploadFile' />
+          {__('Upload', 'smashballoon-wpchat-livechat-customer-support')}
+        </Button>
+        {onReset && (
+          <Button
+            variant='secondary'
+            className='wpchat:[&_svg]:fill-gray-900'
+            onPress={() => setIsResetModalOpen(true)}
+          >
+            <SvgLoader name='rotate' />
+            {__('Reset', 'smashballoon-wpchat-livechat-customer-support')}
+          </Button>
+        )}
+      </div>
+      <Modal isOpen={isResetModalOpen} onOpenChange={setIsResetModalOpen} isDismissable>
+        <Dialog>
+          <DefaultModal
+            variant='simple'
+            title={__('Reset profile picture', 'smashballoon-wpchat-livechat-customer-support')}
+            setIsOpen={setIsResetModalOpen}
+            button={
+              <Button onPress={handleResetConfirm}>
+                {__('Reset', 'smashballoon-wpchat-livechat-customer-support')}
+              </Button>
+            }
+          >
+            {__('This will reset your profile picture to default. Are you sure you want to continue?', 'smashballoon-wpchat-livechat-customer-support')}
+          </DefaultModal>
+        </Dialog>
+      </Modal>
+    </>
   );
 }

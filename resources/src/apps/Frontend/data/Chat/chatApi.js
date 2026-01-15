@@ -47,8 +47,14 @@ export const getPlatformLink = async (platform, customText = '', pdfFile = '', s
  */
 export const getAvailablePlatforms = async () => {
 	try {
+		// Get the frontend nonce for non-logged-in users
+		const frontendNonce = window.wpChatFrontend?.frontendNonce || '';
+
 		const response = await makeWPChatRequest('chatbot/available-platforms', {
 			method: 'GET',
+			params: {
+				nonce: frontendNonce // Pass nonce as query parameter for public access
+			},
 			context: 'both'
 		});
 

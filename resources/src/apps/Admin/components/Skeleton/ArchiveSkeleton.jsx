@@ -16,16 +16,16 @@ export default function ArchiveSkeleton() {
   const TableRow = () => (
     <div className='wpchat:flex wpchat:items-start wpchat:justify-between wpchat:bg-white wpchat:px-4 wpchat:py-4'>
       {/* Left side */}
-      <div className='wpchat:flex wpchat:flex-1 wpchat:space-x-3'>
+      <div className='wpchat:flex wpchat:flex-1 wpchat:gap-3'>
         <SkeletonBlock className='wpchat:mt-1 wpchat:h-4 wpchat:w-4' />
-        <div className='wpchat:flex-1 wpchat:space-y-2 wpchat:pr-2.5'>
+        <div className='wpchat:flex-1 wpchat:space-y-2 wpchat:pe-2.5'>
           <SkeletonBlock className='wpchat:h-4 wpchat:w-1/2' />
           <SkeletonBlock className='wpchat:h-3 wpchat:w-1/3' />
           <SkeletonBlock className='wpchat:h-3 wpchat:w-1/4' />
         </div>
       </div>
       {/* Action buttons */}
-      <div className='wpchat:flex wpchat:space-x-2'>
+      <div className='wpchat:flex wpchat:gap-2'>
         <SkeletonBlock className='wpchat:h-8 wpchat:w-8 wpchat:rounded-md' />
         <SkeletonBlock className='wpchat:h-8 wpchat:w-8 wpchat:rounded-md' />
         <SkeletonBlock className='wpchat:h-8 wpchat:w-8 wpchat:rounded-md' />
@@ -41,12 +41,12 @@ export default function ArchiveSkeleton() {
       {/* Table header */}
       <div className='wpchat:overflow-hidden wpchat:rounded'>
         <div className='wpchat:px-4 wpchat:py-5 wpchat:md:px-13 wpchat:md:pt-6'>
-          <div className='wpchat:flex wpchat:space-x-2 wpchat:pb-3'>
+          <div className='wpchat:flex wpchat:gap-2 wpchat:pb-3'>
             <SkeletonBlock className='wpchat:h-9 wpchat:w-28' /> {/* Bulk Actions */}
             <SkeletonBlock className='wpchat:h-9 wpchat:w-20' /> {/* Apply */}
           </div>
 
-          <div className='wpchat:flex wpchat:items-center wpchat:space-x-4 wpchat:bg-gray-50 wpchat:px-4 wpchat:py-3'>
+          <div className='wpchat:flex wpchat:items-center wpchat:gap-4 wpchat:bg-gray-50 wpchat:px-4 wpchat:py-3'>
             <SkeletonBlock className='wpchat:h-4 wpchat:w-4' />
             <SkeletonBlock className='wpchat:h-4 wpchat:w-24' />
           </div>

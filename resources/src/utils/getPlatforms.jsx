@@ -19,6 +19,6 @@ export const freePlatforms = [
   {
     slug: 'instagram',
     label: __('Instagram', 'smashballoon-wpchat-livechat-customer-support'),
-    placeholder: __('Instagram ID', 'smashballoon-wpchat-livechat-customer-support'),
+    placeholder: __('Username', 'smashballoon-wpchat-livechat-customer-support'),
   },
 ];

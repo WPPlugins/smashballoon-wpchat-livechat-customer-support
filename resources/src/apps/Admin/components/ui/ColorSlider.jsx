@@ -10,7 +10,7 @@ const trackStyles = tv({
   variants: {
     orientation: {
       horizontal: 'wpchat:h-6 wpchat:w-full',
-      vertical: 'wpchat:ml-[50%] wpchat:h-56 wpchat:w-6 wpchat:-translate-x-[50%]',
+      vertical: 'wpchat:ms-[50%] wpchat:h-56 wpchat:w-6 wpchat:-translate-x-[50%]',
     },
     isDisabled: {
       true: 'forced-colors:wpchat:bg-[GrayText] wpchat:bg-gray-300',

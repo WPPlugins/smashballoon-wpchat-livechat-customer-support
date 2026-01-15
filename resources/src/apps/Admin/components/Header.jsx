@@ -41,7 +41,7 @@ function Header({
               <nav
                 aria-label='breadcrumb'
                 role='breadcrumb'
-                className='wpchat:flex wpchat:items-center wpchat:pl-3 wpchat:text-sm wpchat:md:pl-5 wpchat:md:text-lg'
+                className='wpchat:flex wpchat:items-center wpchat:ps-3 wpchat:text-sm wpchat:md:ps-5 wpchat:md:text-lg'
               >
                 {breadcrumb.map((item, index) => (
                   <React.Fragment key={index}>
@@ -96,6 +96,17 @@ function Header({
           </>
         )}
 
+      {/* Middle Section - Variant Three */}
+        {headerVariant === 'three' && (
+          <>
+            {HeaderButtonsLeft && (
+              <div className='wpchat:flex wpchat:w-[50%] wpchat:items-center wpchat:justify-start'>
+                <HeaderButtonsLeft />
+              </div>
+            )}
+          </>
+        )}
+
         {/* Right Section */}
         <div
           className={`wpchat:flex wpchat:w-[50%] wpchat:items-center wpchat:justify-end ${
@@ -108,7 +119,7 @@ function Header({
             <Button
               variant='secondary'
               onPress={() => (window.location.href = wpChatAdmin?.mainPageUrl + '#/support')}
-              className='wpchat:ml-2'
+              className='wpchat:ms-2'
             >
               <SvgLoader name='questionMarkCircle' />
               <HideOnMobile>{__('Help', 'smashballoon-wpchat-livechat-customer-support')}</HideOnMobile>

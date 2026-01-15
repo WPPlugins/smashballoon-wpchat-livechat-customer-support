@@ -24,6 +24,7 @@ function OverviewCard() {
   const setIsPreviewMode = useChatStore((s) => s.setIsPreviewMode);
   const setDisableFaqTracking = useChatStore((s) => s.setDisableFaqTracking);
   const setDisableChatToggle = useChatStore((s) => s.setDisableChatToggle);
+  const reset = useChatStore((s) => s.reset);
 
   const { fetchSettings, settings } = useSettingsStore();
   const [isOpenSideNav, setIsOpenSideNav] = useState(false);
@@ -32,6 +33,7 @@ function OverviewCard() {
   }, [fetchSettings]);
 
   useEffect(() => {
+    reset();
     setDisableFixed(true);
     setInitialRoute('/');
     setShowChatToggle(false);
@@ -39,7 +41,7 @@ function OverviewCard() {
     setShowChat(true);
     setIsPreviewMode(true); // Set preview mode to prevent analytics logging
     setDisableFaqTracking(true); // Disable FAQ click tracking in dashboard preview
-  }, [location.pathname]); // re-run effect when path changes
+  }, []);
 
   useEffect(() => {
     setDisableFixed(true);
@@ -100,14 +102,14 @@ function OverviewCard() {
     <>
       <div
         className={cn(
-          'wpchat:mb-4 wpchat:grid wpchat:grid-cols-1 wpchat:py-1.5 wpchat:pr-1.5 wpchat:md:grid-cols-2 wpchat:shadow-md wpchat:rounded-lg wpchat:pl-1.5 wpchat:overflow-hidden',
+          'wpchat:mb-4 wpchat:grid wpchat:grid-cols-1 wpchat:py-1.5 wpchat:pe-1.5 wpchat:md:grid-cols-2 wpchat:shadow-md wpchat:rounded-lg wpchat:ps-1.5 wpchat:overflow-hidden',
           {
             'wpchat:bg-red-50': showVisibilitySettingsButton,
             'wpchat:bg-blue-50': !showVisibilitySettingsButton,
           },
         )}
       >
-        <div className='wpchat:relative wpchat:-mt-13 wpchat:h-[352px] wpchat:overflow-hidden wpchat:md:-mr-11 wpchat:-mb-2'>
+        <div className='wpchat:relative wpchat:-mt-13 wpchat:h-[352px] wpchat:overflow-hidden wpchat:md:-me-11 wpchat:-mb-2'>
           <EmbeddedFrontend className='wpchat:scale-80' />
           <div className='pointer-events-auto wpchat:absolute wpchat:inset-0 wpchat:z-10 wpchat:bg-transparent' />
         </div>
@@ -149,7 +151,7 @@ function OverviewCard() {
                   className='wpchat:md:w-auto'
                 >
                   {__('Visibility Settings', 'smashballoon-wpchat-livechat-customer-support')}
-                  <SvgLoader name='chevronRight' />
+                  <SvgLoader name='chevronRight' className='wpchat:rtl:rotate-180' />
                 </Button>
               )}
             </div>
@@ -157,10 +159,10 @@ function OverviewCard() {
         </div>
       </div>
       <SideNav isOpen={isOpenSideNav} setIsOpen={setIsOpenSideNav} showLoading={true}>
-        <h2 className='wpchat:text-gray-900 wpchat:border-gray-200 wpchat:m-0 wpchat:mb-9 wpchat:flex wpchat:items-center wpchat:gap-1.5 wpchat:border-b-1 wpchat:py-4 wpchat:pl-8 wpchat:text-lg wpchat:leading-relaxed wpchat:font-semibold'>
+        <h2 className='wpchat:text-gray-900 wpchat:border-gray-200 wpchat:m-0 wpchat:mb-9 wpchat:flex wpchat:items-center wpchat:gap-1.5 wpchat:border-b-1 wpchat:py-4 wpchat:ps-8 wpchat:text-lg wpchat:leading-relaxed wpchat:font-semibold'>
           <SvgLoader
             name='chevronLeft'
-            className='wpchat:h-[1.3em] wpchat:w-[1.3em] wpchat:cursor-pointer'
+            className='wpchat:h-[1.3em] wpchat:w-[1.3em] wpchat:cursor-pointer wpchat:rtl:rotate-180'
             onClick={() => setIsOpenSideNav(false)}
           />
           {__('Preview', 'smashballoon-wpchat-livechat-customer-support')}

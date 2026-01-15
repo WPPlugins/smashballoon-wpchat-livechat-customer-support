@@ -32,12 +32,12 @@ export default function CTA({
       {'one' === variation && (
         <div
           className={cn(
-            'wpchat:border-gray-200 wpchat:relative wpchat:rounded-xs wpchat:border wpchat:bg-white wpchat:py-5 wpchat:pr-5 wpchat:pl-22 wpchat:shadow-sm',
+            'wpchat:border-gray-200 wpchat:relative wpchat:rounded-xs wpchat:border wpchat:bg-white wpchat:py-5 wpchat:pe-5 wpchat:ps-22 wpchat:shadow-sm',
             className,
           )}
         >
           {icon && (
-            <div className='wpchat:bg-wp-blue-50 wpchat:absolute wpchat:top-5 wpchat:left-5 wpchat:flex wpchat:h-12 wpchat:w-12 wpchat:items-center wpchat:justify-center wpchat:rounded-full'>
+            <div className='wpchat:bg-wp-blue-50 wpchat:absolute wpchat:top-5 wpchat:start-5 wpchat:flex wpchat:h-12 wpchat:w-12 wpchat:items-center wpchat:justify-center wpchat:rounded-full'>
               <SvgLoader name={icon} className='wpchat:fill-wp-blue-500' />
             </div>
           )}
@@ -57,7 +57,7 @@ export default function CTA({
               className={cn('wpchat:[&_svg]:fill-gray-900 wpchat:mt-6', className)}
               onPress={onClick}
             >
-              <SvgLoader name='chevronRight' />
+              <SvgLoader name='chevronRight' className='wpchat:rtl:rotate-180' />
               {buttonText}
             </Button>
           </div>
@@ -66,7 +66,7 @@ export default function CTA({
       {'two' === variation && (
         <div
           className={cn(
-            'wpchat:border-gray-200 wpchat:hover:bg-admin-25 wpchat:relative wpchat:cursor-pointer wpchat:rounded-xl wpchat:border wpchat:bg-white wpchat:py-5 wpchat:pr-10 wpchat:pl-15 wpchat:shadow-sm',
+            'wpchat:border-gray-200 wpchat:hover:bg-admin-25 wpchat:relative wpchat:cursor-pointer wpchat:rounded-xl wpchat:border wpchat:bg-white wpchat:py-5 wpchat:pe-10 wpchat:ps-15 wpchat:shadow-sm',
             className,
           )}
           role='button'
@@ -79,7 +79,7 @@ export default function CTA({
             }
           }}
         >
-          {icon && <SvgLoader name={icon} className='wpchat:absolute wpchat:top-5 wpchat:left-5' />}
+          {icon && <SvgLoader name={icon} className='wpchat:absolute wpchat:top-5 wpchat:start-5' />}
           <div>
             {title && (
               <h3 className='wpchat:m-0 wpchat:text-sm wpchat:leading-relaxed wpchat:font-semibold wpchat:text-black'>
@@ -94,7 +94,7 @@ export default function CTA({
           </div>
           <SvgLoader
             name='chevronRight'
-            className='wpchat:absolute wpchat:top-1/2 wpchat:right-5 wpchat:-translate-y-1/2'
+            className='wpchat:absolute wpchat:top-1/2 wpchat:end-5 wpchat:-translate-y-1/2 wpchat:rtl:rotate-180'
           />
         </div>
       )}

@@ -152,7 +152,7 @@ export default function Funnel() {
             onApply={handleApply}
             options={bulkActionOptions}
           />
-          <span className='wpchat:admin-5 wpchat:text-right wpchat:text-xs wpchat:leading-relaxed'>
+          <span className='wpchat:admin-5 wpchat:text-end wpchat:text-xs wpchat:leading-relaxed'>
             {pagination?.totalFunnels + ' ' + __('Items')}
           </span>
         </div>
@@ -183,10 +183,10 @@ export default function Funnel() {
                 onAction={() => ''}
                 className={cn(
                   row._index % 2 === 0 ? 'wpchat:bg-gray-100' : 'wpchat:bg-white',
-                  'wpchat:outline-wp-light-blue-500/20 wpchat:border-b wpchat:border-solid wpchat:border-gray-200 wpchat:py-5 wpchat:pl-5 wpchat:align-top',
+                  'wpchat:outline-wp-light-blue-500/20 wpchat:border-b wpchat:border-solid wpchat:border-gray-200 wpchat:py-5 wpchat:ps-5 wpchat:align-top',
                 )}
               >
-                <Cell className='wpchat:py-5 wpchat:pl-5'>
+                <Cell className='wpchat:py-5 wpchat:ps-5'>
                   {row.name && (
                     <h5
                       className='wpchat:text-wp-blue-500 wpchat:m-0 wpchat:cursor-pointer wpchat:text-sm wpchat:font-semibold'
@@ -196,11 +196,11 @@ export default function Funnel() {
                     </h5>
                   )}
                 </Cell>
-                <Cell className='wpchat:py-5 wpchat:pl-5'>
+                <Cell className='wpchat:py-5 wpchat:ps-5'>
                   {/* Visibility tags not available in free tier */}
                 </Cell>
                 <Cell className='wpchat:flex wpchat:items-start wpchat:justify-end wpchat:py-5'>
-                  <div className='wpchat:flex wpchat:justify-end wpchat:gap-1 wpchat:pr-5 wpchat:align-middle'>
+                  <div className='wpchat:flex wpchat:justify-end wpchat:gap-1 wpchat:pe-5 wpchat:align-middle'>
                     <TooltipTrigger delay={0}>
                       <Button
                         className='wpchat:px-2.5 wpchat:py-2.5 wpchat:text-xs'

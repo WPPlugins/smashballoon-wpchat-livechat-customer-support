@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { __ } from '@wordpress/i18n';
 import SvgLoader from '@Components/SvgLoader';
+import { useRTL, rtlX } from '@Hooks/useRTL';
 
 const DEFAULT_ROWS = [
   __('Add a Whatsapp number', 'smashballoon-wpchat-livechat-customer-support'),
@@ -18,11 +19,6 @@ const containerVariants = {
   },
 };
 
-const rowVariants = {
-  hidden: { opacity: 0, x: -20 },
-  visible: { opacity: 1, x: 0 },
-};
-
 export default function SummaryCard({
   title = __('Awesome. You are all set up!', 'smashballoon-wpchat-livechat-customer-support'),
   description = __(
@@ -31,6 +27,13 @@ export default function SummaryCard({
   ),
   rows = DEFAULT_ROWS,
 }) {
+  const isRTL = useRTL();
+
+  const rowVariants = {
+    hidden: { opacity: 0, x: rtlX(-20, isRTL) },
+    visible: { opacity: 1, x: 0 },
+  };
+
   return (
     <div className='wpchat:rounded-lg wpchat:border wpchat:border-gray-200 wpchat:bg-white wpchat:shadow'>
       <div className='wpchat:p-5 wpchat:md:p-8'>

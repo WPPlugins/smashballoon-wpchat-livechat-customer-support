@@ -46,7 +46,7 @@ export const Toast = ({ message, show, onClose, type = 'success' }) => {
   const styles = getStyles();
 
   return (
-    <div className="wpchat:fixed wpchat:bottom-6 wpchat:right-6 wpchat:z-50 wpchat:max-w-md">
+    <div className="wpchat:fixed wpchat:bottom-6 wpchat:end-6 wpchat:z-50 wpchat:max-w-md">
       <AnimatePresence>
         {show && (
           <motion.div
@@ -58,7 +58,7 @@ export const Toast = ({ message, show, onClose, type = 'success' }) => {
           >
             <SvgLoader
               name={styles.icon}
-              className={`wpchat:h-5 wpchat:w-5 wpchat:flex-shrink-0 wpchat:mr-2 ${styles.iconColor}`}
+              className={`wpchat:h-5 wpchat:w-5 wpchat:flex-shrink-0 wpchat:me-2 ${styles.iconColor}`}
             />
             <span className={`wpchat:flex-1 wpchat:text-sm wpchat:font-medium ${styles.text}`}>
               {message}

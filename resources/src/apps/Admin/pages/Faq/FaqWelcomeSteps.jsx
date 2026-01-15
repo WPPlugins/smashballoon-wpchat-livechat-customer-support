@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { TextField } from '@AC/ui/TextField';
 import SvgLoader from '@Components/SvgLoader';
@@ -7,6 +7,7 @@ import TitleDescription from '@Components/TitleDescription';
 import { getImagePath } from '@Utils/getImagePath';
 import { isValidEmail } from '@Utils/validation';
 import { shouldShowVerificationState } from '@Utils/newsletterUtils';
+import { useRTL, rtlX } from '@Hooks/useRTL';
 
 /**
  * StepOne Component
@@ -234,6 +235,7 @@ function PaginationDots({ currentStep, hasAccessToken }) {
 export default function FaqWelcomeSteps({ currentStep, email, onEmailChange, showEmailError, hasAccessToken, newsletterStatus, settings }) {
   const [height, setHeight] = useState('auto');
   const containerRef = useRef(null);
+  const isRTL = useRTL();
 
   // Conditionally include steps based on hasAccessToken
   const steps = hasAccessToken
@@ -261,9 +263,9 @@ export default function FaqWelcomeSteps({ currentStep, email, onEmailChange, sho
         <AnimatePresence mode='wait'>
           <motion.div
             key={currentStep}
-            initial={{ opacity: 0, x: 10 }}
+            initial={{ opacity: 0, x: rtlX(10, isRTL) }}
             animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -10 }}
+            exit={{ opacity: 0, x: rtlX(-10, isRTL) }}
             transition={{ duration: 0.25 }}
           >
             <div ref={containerRef}>{steps[currentStep]}</div>

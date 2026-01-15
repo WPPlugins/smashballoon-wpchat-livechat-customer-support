@@ -14,7 +14,7 @@ export default function AgentSkeleton() {
     <div className='wpchat:mb-4 wpchat:rounded-lg wpchat:bg-white wpchat:p-4 wpchat:shadow-sm'>
       <div className='wpchat:flex wpchat:items-start wpchat:justify-between'>
         {/* Left side - Agent info */}
-        <div className='wpchat:flex wpchat:flex-1 wpchat:space-x-3'>
+        <div className='wpchat:flex wpchat:flex-1 wpchat:gap-3'>
           <SkeletonBlock className='wpchat:h-6 wpchat:w-6 wpchat:rounded-full' />
           <div className='wpchat:flex-1 wpchat:space-y-2'>
             <SkeletonBlock className='wpchat:h-5 wpchat:w-32' />
@@ -24,7 +24,7 @@ export default function AgentSkeleton() {
         </div>
 
         {/* Right side - Action buttons */}
-        <div className='wpchat:flex wpchat:space-x-2'>
+        <div className='wpchat:flex wpchat:gap-2'>
           <SkeletonBlock className='wpchat:h-8 wpchat:w-8 wpchat:rounded' />
           <SkeletonBlock className='wpchat:h-8 wpchat:w-8 wpchat:rounded' />
         </div>

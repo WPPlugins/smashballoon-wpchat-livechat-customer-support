@@ -11,6 +11,7 @@ import { useChatStore } from '@FDataStore/Chat/chatStore';
  */
 export default function IconPanel() {
   const setChatToggleIcon = useChatStore((s) => s.setChatToggleIcon);
+  const setShowChat = useChatStore((s) => s.setShowChat);
 
   const icons = [
     { icon: 'chatBubbleLogo', isPro: false },
@@ -23,6 +24,7 @@ export default function IconPanel() {
 
   const handleIconClick = ({ icon }) => {
     setChatToggleIcon(icon);
+    setShowChat(false);
   };
 
   return <IconGrid icons={icons} onIconClick={handleIconClick} slug="icon" />;

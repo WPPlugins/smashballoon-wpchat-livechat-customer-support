@@ -5,7 +5,7 @@ import { composeTailwindRenderProps, focusRing } from './utils';
 
 const track = tv({
   extend: focusRing,
-  base: 'wpchat:flex wpchat:h-4 wpchat:w-7 wpchat:shrink-0 wpchat:cursor-default wpchat:items-center wpchat:rounded-full wpchat:border wpchat:border-transparent wpchat:px-px wpchat:shadow-inner wpchat:transition wpchat:duration-200 wpchat:ease-in-out',
+  base: 'wpchat:relative wpchat:flex wpchat:h-4 wpchat:w-7 wpchat:shrink-0 wpchat:cursor-default wpchat:items-center wpchat:rounded-full wpchat:border wpchat:border-transparent wpchat:px-px wpchat:shadow-inner wpchat:transition wpchat:duration-200 wpchat:ease-in-out',
   variants: {
     isSelected: {
       false: 'group-pressed:wpchat:bg-gray-500 wpchat:bg-gray-400',
@@ -25,11 +25,11 @@ const track = tv({
 });
 
 const handle = tv({
-  base: 'wpchat:h-3 wpchat:w-3 wpchat:transform wpchat:rounded-full wpchat:bg-white wpchat:shadow-xs wpchat:outline wpchat:outline-1 wpchat:-outline-offset-1 wpchat:outline-transparent wpchat:transition wpchat:duration-200 wpchat:ease-in-out',
+  base: 'wpchat:absolute wpchat:top-1/2 wpchat:-translate-y-1/2 wpchat:start-px wpchat:h-3 wpchat:w-3 wpchat:rounded-full wpchat:bg-white wpchat:shadow-xs wpchat:outline wpchat:outline-1 wpchat:-outline-offset-1 wpchat:outline-transparent wpchat:transition-[inset-inline-start] wpchat:duration-200 wpchat:ease-in-out',
   variants: {
     isSelected: {
-      false: 'wpchat:translate-x-0',
-      true: 'wpchat:translate-x-[100%]',
+      false: '',
+      true: 'wpchat:start-[calc(100%-13px)]',
     },
     isDisabled: {
       true: 'forced-colors:wpchat:outline-[GrayText]',

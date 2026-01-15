@@ -35,7 +35,7 @@ function UpgradeToProDialog({
 
   return (
     <div className='wpchat:w-full wpchat:max-w-[874px] wpchat:rounded-lg wpchat:bg-white wpchat:shadow-2xl'>
-      <section className='wpchat:bg-gray-100 wpchat:grid wpchat:grid-cols-1 wpchat:gap-5 wpchat:rounded-tl-lg wpchat:rounded-tr-lg wpchat:p-4 wpchat:pb-0 wpchat:md:grid-cols-[50fr_50fr] wpchat:md:gap-3 wpchat:md:pt-6 wpchat:md:pr-13 wpchat:md:pl-10 wpchat:items-end'>
+      <section className='wpchat:bg-gray-100 wpchat:grid wpchat:grid-cols-1 wpchat:gap-5 wpchat:rounded-ss-lg wpchat:rounded-se-lg wpchat:p-4 wpchat:pb-0 wpchat:md:grid-cols-[50fr_50fr] wpchat:md:gap-3 wpchat:md:pt-6 wpchat:md:pe-13 wpchat:md:ps-10 wpchat:items-end'>
         <div className='wpchat:pb-8'>
           {title && (
             <h2 className='wpchat:text-gray-900 wpchat:mt-0 wpchat:mb-3 wpchat:text-2xl wpchat:font-semibold wpchat:md:text-3xl'>
@@ -48,10 +48,10 @@ function UpgradeToProDialog({
             </p>
           )}
           {(couponTitle || couponDescription) && (
-            <div className='wpchat:border-gray-200 wpchat:relative wpchat:max-w-[265px] wpchat:rounded-xs wpchat:border wpchat:bg-white wpchat:py-2 wpchat:pr-3 wpchat:pl-10'>
+            <div className='wpchat:border-gray-200 wpchat:relative wpchat:max-w-[265px] wpchat:rounded-xs wpchat:border wpchat:bg-white wpchat:py-2 wpchat:pe-3 wpchat:ps-10'>
               <SvgLoader
                 name='tagOutline'
-                className='wpchat:absolute wpchat:top-2.5 wpchat:left-2.5 wpchat:h-[1.6em] wpchat:w-[1.6em] wpchat:fill-wp-blue-500'
+                className='wpchat:absolute wpchat:top-2.5 wpchat:start-2.5 wpchat:h-[1.6em] wpchat:w-[1.6em] wpchat:fill-wp-blue-500'
               />
               {couponTitle && (
                 <h6 className='wpchat:text-wp-blue-500 wpchat:m-0 wpchat:text-sm wpchat:font-semibold'>
@@ -75,7 +75,7 @@ function UpgradeToProDialog({
         )}
 
         {featuresList && featuresList.length > 0 && (
-          <ul className='wpchat:grid wpchat:list-disc wpchat:gap-x-8 wpchat:gap-y-2 wpchat:pl-5 wpchat:marker:text-blue-500 wpchat:md:grid-cols-3 wpchat:grid-cols-3'>
+          <ul className='wpchat:grid wpchat:list-disc wpchat:gap-x-8 wpchat:gap-y-2 wpchat:ps-5 wpchat:marker:text-blue-500 wpchat:md:grid-cols-3 wpchat:grid-cols-3'>
             {featuresList.map((feature, index) => (
               <li
                 key={index}
@@ -106,7 +106,7 @@ function UpgradeToProDialog({
               onPress={() => (window.location.href = secondaryBtnLink)}
             >
               {secondaryBtnText}
-              <SvgLoader name='chevronRight' className='wpchat:h-[1.3em] wpchat:w-[1.3em]' />
+              <SvgLoader name='chevronRight' className='wpchat:h-[1.3em] wpchat:w-[1.3em] wpchat:rtl:rotate-180' />
             </Button>
           )}
         </div>

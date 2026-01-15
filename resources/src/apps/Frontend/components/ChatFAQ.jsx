@@ -96,6 +96,9 @@ export default function ChatFAQ() {
   // Show search if there are more than 5 FAQs
   const showSearch = totalFaqs > 5;
 
+  // Call hook at top level, not inside JSX
+  const faqListTransition = useTransitions({ onTrigger: !isLoading && displayedFaqs.length });
+
   return (
     <>
       <ChatSubSection>
@@ -106,7 +109,7 @@ export default function ChatFAQ() {
         )}
         {showSearch && (
           <div className='wpchat:relative wpchat:mx-auto wpchat:mb-3 wpchat:text-gray-600'>
-            <div className='wpchat:absolute wpchat:top-0 wpchat:left-0 wpchat:mt-3 wpchat:ml-3'>
+            <div className='wpchat:absolute wpchat:top-0 wpchat:start-0 wpchat:mt-3 wpchat:ms-3'>
               <SvgLoader
                 name='search'
                 className='wpchat:h-[1em] wpchat:w-[1em] wpchat:stroke-widget-icon-2 wpchat:block'
@@ -114,12 +117,12 @@ export default function ChatFAQ() {
             </div>
             <input
               className={cn(
-                'focus:wpchat:outline-none wpchat:h-10 wpchat:w-full wpchat:rounded-sm wpchat:bg-widget-bg-1 wpchat:pl-9 wpchat:text-sm wpchat:text-widget-text wpchat:placeholder-widget-text',
+                'focus:wpchat:outline-none wpchat:h-10 wpchat:w-full wpchat:rounded-sm wpchat:bg-widget-bg-1 wpchat:ps-9 wpchat:text-sm wpchat:text-widget-text wpchat:placeholder-widget-text',
                 searchBorder ? 'wpchat:border wpchat:border-widget-border' : 'wpchat:border-0',
               )}
               type='search'
               name='search'
-              placeholder='Search Questions'
+              placeholder={__('Search Questions', 'smashballoon-wpchat-livechat-customer-support')}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
@@ -142,7 +145,7 @@ export default function ChatFAQ() {
 
         {/* FAQ List */}
         {!isLoading && !currentError && displayedFaqs.length > 0 && (
-          <motion.div {...useTransitions({ onTrigger: !isLoading && displayedFaqs.length })}>
+          <motion.div {...faqListTransition}>
             <ul>
               {displayedFaqs.map((faq, index) => {
                 const userMsg = {
@@ -167,7 +170,7 @@ export default function ChatFAQ() {
                   <li
                     key={faq.id}
                     className={cn(
-                      'wpchat:relative wpchat:w-full wpchat:cursor-pointer wpchat:py-3 wpchat:pl-6 wpchat:text-left wpchat:text-sm wpchat:text-widget-text-1',
+                      'wpchat:relative wpchat:w-full wpchat:cursor-pointer wpchat:py-3 wpchat:ps-6 wpchat:text-start wpchat:text-sm wpchat:text-widget-text-1',
                       index !== displayedFaqs.length - 1 && 'wpchat:border-b-1 wpchat:border-widget-border',
                       'wpchat:font-cn wpchat:leading-relaxed' // CN support
                     )}
@@ -175,7 +178,7 @@ export default function ChatFAQ() {
                   >
                     <SvgLoader
                       name='chevronRight'
-                      className='wpchat:absolute wpchat:left-0 wpchat:fill-widget-icon-3 wpchat:object-center'
+                      className='wpchat:absolute wpchat:start-0 wpchat:fill-widget-icon-3 wpchat:object-center wpchat:rtl:rotate-180'
                     />
                     {faq.question}
                   </li>

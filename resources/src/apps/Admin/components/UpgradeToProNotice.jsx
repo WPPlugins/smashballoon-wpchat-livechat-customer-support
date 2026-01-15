@@ -43,12 +43,12 @@ export default function UpgradeToProNotice({ icon, title, description, btn1, btn
   return (
     <div
       className={cn(
-        'wpchat:relative wpchat:rounded-lg wpchat:border-t-2 wpchat:border-green-600 wpchat:bg-gradient-to-b wpchat:from-[#F6FFFC] wpchat:to-[#FFFFFF] wpchat:pt-7 wpchat:pr-11 wpchat:pb-9.5 wpchat:pl-27',
+        'wpchat:relative wpchat:rounded-lg wpchat:border-t-2 wpchat:border-green-600 wpchat:bg-gradient-to-b wpchat:from-[#F6FFFC] wpchat:to-[#FFFFFF] wpchat:pt-7 wpchat:pe-11 wpchat:pb-9.5 wpchat:ps-27',
         className,
       )}
     >
       {icon && (
-        <div className='wpchat:absolute wpchat:top-7 wpchat:left-9 wpchat:rounded-full wpchat:bg-white wpchat:p-2.5 wpchat:shadow-md'>
+        <div className='wpchat:absolute wpchat:top-7 wpchat:start-9 wpchat:rounded-full wpchat:bg-white wpchat:p-2.5 wpchat:shadow-md'>
           {icon}
         </div>
       )}
@@ -72,7 +72,7 @@ export default function UpgradeToProNotice({ icon, title, description, btn1, btn
               variant='tertiary'
             >
               {btn1.label || __('Upgrade', 'smashballoon-wpchat-livechat-customer-support')}
-              <SvgLoader name='chevronRight' className='wpchat:h-[1.3em] wpchat:w-[1.3em]' />
+              <SvgLoader name='chevronRight' className='wpchat:h-[1.3em] wpchat:w-[1.3em] wpchat:rtl:rotate-180' />
             </Button>
           )}
           {btn2?.link && (

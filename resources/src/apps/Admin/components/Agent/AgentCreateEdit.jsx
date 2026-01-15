@@ -153,7 +153,7 @@ export default function AgentCreateEdit({
         end_time: timingsValue.endTime,
         days_of_week: timingsValue.weeks,
       },
-      avatar: file || localAgentData?.avatar,
+      avatar: file || '',
     };
   }, [localAgentData, currentAgentName, platformValues, timingsValue, file]);
 
@@ -164,8 +164,8 @@ export default function AgentCreateEdit({
       layoutClassName='wpchat:bg-white'
       disableHelpBtn={true}
     >
-      <div className='wpchat:relative wpchat:pl-22'>
-        <div className='wpchat:absolute wpchat:top-0 wpchat:left-0'>
+      <div className='wpchat:relative wpchat:ps-22'>
+        <div className='wpchat:absolute wpchat:top-0 wpchat:start-3'>
           <Avatar file={file} fallback={avatarFallback} />
         </div>
         <TitleDescription
@@ -175,7 +175,7 @@ export default function AgentCreateEdit({
             'smashballoon-wpchat-livechat-customer-support',
           )}
         />
-        <ImageUpload onFileSelect={setFile} />
+        <ImageUpload onFileSelect={setFile} onReset={file ? () => setFile(null) : undefined}/>
       </div>
       <Separator className='wpchat:mt-8' />
       <TextField
@@ -211,7 +211,7 @@ export default function AgentCreateEdit({
             label={
               <div className='wpchat:flex'>
                 <SvgLoader name={app.slug + 'Color'} />
-                <p className='wpchat:text-gray-900 wpchat:my-0 wpchat:ml-3 wpchat:text-base'>
+                <p className='wpchat:text-gray-900 wpchat:my-0 wpchat:ms-3 wpchat:text-base'>
                   {app.label}
                 </p>
               </div>

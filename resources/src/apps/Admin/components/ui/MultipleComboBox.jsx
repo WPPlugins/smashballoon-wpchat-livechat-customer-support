@@ -16,7 +16,7 @@ const SelectedItem = ({ item, onRemove, getSelectedItemProps, index }) => {
 
   return (
     <span
-      className='wpchat:rounded-sm wpchat:border-1 wpchat:border-b-2 wpchat:border-gray-200 wpchat:bg-white wpchat:py-1 wpchat:pr-1.5 wpchat:pl-3 wpchat:text-gray-800'
+      className='wpchat:rounded-sm wpchat:border-1 wpchat:border-b-2 wpchat:border-gray-200 wpchat:bg-white wpchat:py-1 wpchat:pe-1.5 wpchat:ps-3 wpchat:text-gray-800'
       key={`selected-item-${index}`}
       {...getSelectedItemProps({
         selectedItem: item,
@@ -48,7 +48,7 @@ const ToggleButton = ({ showAll, itemCount, onToggle }) => {
     <button
       type='button'
       onClick={onToggle}
-      className='wpchat:flex wpchat:items-center wpchat:gap-1 wpchat:rounded-sm wpchat:border-1 wpchat:border-b-2 wpchat:border-gray-200 wpchat:bg-[#F9F9FA] wpchat:py-1 wpchat:pr-1.5 wpchat:pl-3 wpchat:text-sm wpchat:text-gray-800'
+      className='wpchat:flex wpchat:items-center wpchat:gap-1 wpchat:rounded-sm wpchat:border-1 wpchat:border-b-2 wpchat:border-gray-200 wpchat:bg-[#F9F9FA] wpchat:py-1 wpchat:pe-1.5 wpchat:ps-3 wpchat:text-sm wpchat:text-gray-800'
     >
       <span>
         {showAll
@@ -384,7 +384,7 @@ export function MultipleComboBox({
         )}
         <div className='wpchat:inline-flex wpchat:flex-wrap wpchat:items-center wpchat:gap-2'>
           <div
-            className='combobox-wrapper wpchat:border-wp-blue-200 wpchat:bg-wp-light-blue-50 wpchat:text-wp-blue-500 wpchat:flex wpchat:gap-0.5 wpchat:rounded-sm wpchat:border-1 wpchat:border-b-2 wpchat:py-1 wpchat:pr-1.5 wpchat:pl-1.5'
+            className='combobox-wrapper wpchat:border-wp-blue-200 wpchat:bg-wp-light-blue-50 wpchat:text-wp-blue-500 wpchat:flex wpchat:gap-0.5 wpchat:rounded-sm wpchat:border-1 wpchat:border-b-2 wpchat:py-1 wpchat:pe-1.5 wpchat:ps-1.5'
             ref={wrapperRef}
           >
             <SvgLoader

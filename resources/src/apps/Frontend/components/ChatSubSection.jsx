@@ -13,7 +13,7 @@ import React from 'react';
 export default function ChatSubSection({ children, onClick }) {
   return (
     <div
-      className='wpchat:relative wpchat:mb-3 wpchat:cursor-pointer wpchat:rounded-lg wpchat:bg-widget-card-bg wpchat:p-5 wpchat:pr-5 wpchat:text-left wpchat:shadow-md'
+      className='wpchat:relative wpchat:mb-3 wpchat:cursor-pointer wpchat:rounded-lg wpchat:bg-widget-card-bg wpchat:p-5 wpchat:pe-5 wpchat:text-start wpchat:shadow-md'
       onClick={onClick}
       {...(onClick && { role: 'button', tabIndex: 0 })}
     >

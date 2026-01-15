@@ -65,7 +65,7 @@ export default function UpgradeToPro({
             variant='tertiary'
           >
             {button1.label}
-            <SvgLoader name='chevronRight' className='wpchat:h-[1.3em] wpchat:w-[1.3em]' />
+            <SvgLoader name='chevronRight' className='wpchat:h-[1.3em] wpchat:w-[1.3em] wpchat:rtl:rotate-180' />
           </LinkButton>
 
           <LinkButton
@@ -101,7 +101,7 @@ export default function UpgradeToPro({
                 <div
                   className={cn(
                     'wpchat:inline-block wpchat:rounded-full wpchat:bg-white wpchat:p-2.5 wpchat:shadow-md',
-                    iconPosition && 'wpchat:mr-5'
+                    iconPosition && 'wpchat:me-5'
                   )}
                 >
                   {icon}

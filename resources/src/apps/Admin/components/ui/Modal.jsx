@@ -8,7 +8,7 @@ const overlayStyles = tv({
 });
 
 const modalStyles = tv({
-  base: 'wpchat:max-h-full wpchat:overflow-y-auto wpchat:bg-clip-padding wpchat:text-left wpchat:align-middle',
+  base: 'wpchat:max-h-full wpchat:overflow-y-auto wpchat:bg-clip-padding wpchat:text-start wpchat:align-middle',
 });
 
 const overlayVariants = {

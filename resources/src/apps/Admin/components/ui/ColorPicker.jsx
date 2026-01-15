@@ -31,7 +31,7 @@ export function ColorPicker({
         <span className='wpchat:text-gray-900 wpchat:text-xs wpchat:leading-relaxed'>{label}</span>
         <DialogTrigger>
           <Button className={cn('wpchat:cursor-pointer', buttonStyles)}>
-            <div className='wpchat:border-gray-200 wpchat:bg-gray-50 wpchat:flex wpchat:items-center wpchat:gap-2 wpchat:rounded-3xl wpchat:border wpchat:py-1 wpchat:pr-4 wpchat:pl-1'>
+            <div className='wpchat:border-gray-200 wpchat:bg-gray-50 wpchat:flex wpchat:items-center wpchat:gap-2 wpchat:rounded-3xl wpchat:border wpchat:py-1 wpchat:pe-4 wpchat:ps-1'>
               <ColorSwatch />
               <span className='wpchat:text-gray-800 wpchat:text-xs'>
                 {!value ? __('Inherit', 'smashballoon-wpchat-livechat-customer-support') : __('Custom', 'smashballoon-wpchat-livechat-customer-support')}

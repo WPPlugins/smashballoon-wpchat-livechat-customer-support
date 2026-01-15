@@ -58,12 +58,12 @@ export default function AgentSingleItem({
   return (
     <div
       className={twMerge(
-        'wpchat:relative wpchat:mb-2 wpchat:min-h-23 wpchat:rounded-lg wpchat:bg-white wpchat:py-5.5 wpchat:pl-24 wpchat:shadow-md',
-        isPro ? 'wpchat:pr-32' : 'wpchat:pr-21',
+        'wpchat:relative wpchat:mb-2 wpchat:min-h-23 wpchat:rounded-lg wpchat:bg-white wpchat:py-5.5 wpchat:ps-24 wpchat:shadow-md',
+        isPro ? 'wpchat:pe-32' : 'wpchat:pe-21',
         className,
       )}
     >
-      <div className='wpchat:absolute wpchat:top-5 wpchat:left-5'>
+      <div className='wpchat:absolute wpchat:top-5 wpchat:start-5'>
         <Avatar file={avatar} fallback={fallback} className='wpchat:h-13 wpchat:w-13' />
       </div>
 
@@ -97,7 +97,7 @@ export default function AgentSingleItem({
       <Button
         className={twMerge(
           'wpchat:absolute wpchat:top-2.5 wpchat:px-2 wpchat:py-1.5 wpchat:text-xs',
-          isPro ? 'wpchat:right-13' : 'wpchat:right-2.5', // Conditionally add wpchat:right-5 if isPro is true
+          isPro ? 'wpchat:end-13' : 'wpchat:end-2.5', // Conditionally add wpchat:end-5 if isPro is true
         )}
         variant='secondary'
         onPress={onClick}
@@ -110,7 +110,7 @@ export default function AgentSingleItem({
       {isPro && (
         <TooltipTrigger delay={0}>
           <Button
-            className={`${isLastAgent ? '' : '[&_svg]:fill-amber-700'} wpchat:absolute wpchat:top-2.5 wpchat:right-2.5 wpchat:px-2 wpchat:py-1.5 wpchat:text-xs ${
+            className={`${isLastAgent ? '' : '[&_svg]:fill-amber-700'} wpchat:absolute wpchat:top-2.5 wpchat:end-2.5 wpchat:px-2 wpchat:py-1.5 wpchat:text-xs ${
               isLastAgent ? 'wpchat:opacity-50' : ''
             }`}
             variant={isLastAgent ? 'secondary' : 'danger'}

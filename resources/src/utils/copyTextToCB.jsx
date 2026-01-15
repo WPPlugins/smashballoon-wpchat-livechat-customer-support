@@ -14,7 +14,7 @@ export const copyTextToCB = async (text) => {
   } catch {
     const textarea = Object.assign(document.createElement('textarea'), {
       value: text,
-      style: 'position:fixed;top:0;left:0;opacity:0;',
+      style: 'position:fixed;top:0;inset-inline-start:0;opacity:0;',
     });
 
     document.body.appendChild(textarea);

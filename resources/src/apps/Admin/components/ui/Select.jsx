@@ -10,7 +10,7 @@ import { composeTailwindRenderProps, focusRing } from './utils';
 
 const styles = tv({
   extend: focusRing,
-  base: 'wpchat:flex wpchat:min-w-[125px] wpchat:cursor-default wpchat:items-center wpchat:gap-4 wpchat:rounded-sm wpchat:border wpchat:border-black/10 wpchat:py-2 wpchat:pr-2 wpchat:pl-3 wpchat:text-start wpchat:transition',
+  base: 'wpchat:flex wpchat:min-w-[125px] wpchat:cursor-default wpchat:items-center wpchat:gap-4 wpchat:rounded-sm wpchat:border wpchat:border-black/10 wpchat:py-2 wpchat:pe-2 wpchat:ps-3 wpchat:text-start wpchat:transition',
   variants: {
     isDisabled: {
       false: '',

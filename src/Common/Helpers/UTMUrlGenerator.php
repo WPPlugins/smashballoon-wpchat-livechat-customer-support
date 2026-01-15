@@ -124,6 +124,24 @@ class UTMUrlGenerator
 	}
 	
 	/**
+	 * Generate the "Powered by WPChat" branding logo URL with UTM parameters.
+	 *
+	 * @param array $utmParams Custom UTM parameters to override defaults.
+	 * @return string The branding logo URL with UTM parameters.
+	 */
+	public static function brandingLogoUrl(array $utmParams = []): string
+	{
+		$defaults = [
+			'utm_campaign' => 'wpchat-logo',
+			'utm_source' => 'wpchat-plugin',
+			'utm_medium' => 'wpchat-widget',
+			'utm_content' => 'powered-by-wpchat'
+		];
+		
+		return self::generateUrl('/', array_merge($defaults, $utmParams));
+	}
+
+	/**
 	 * Generate a campaign-specific URL with UTM parameters.
 	 *
 	 * @param string $path The path on the marketing site.
@@ -138,7 +156,7 @@ class UTMUrlGenerator
 			'utm_campaign' => $campaign,
 			'utm_content' => $content ?: $campaign
 		];
-		
+
 		return self::generateUrl($path, array_merge($params, $additionalParams));
 	}
 	

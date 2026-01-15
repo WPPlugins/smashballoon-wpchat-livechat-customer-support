@@ -16,6 +16,19 @@ import { createChatMessage } from '@FU/createChatMessage';
 import { convertFunnelToChatMessage } from '@UtilsPro/convertFunnelToChatMessage';
 
 /**
+ * AnimatedChatBubble wraps ChatBubble with transition animation.
+ * This is a separate component to ensure hooks are called at top level.
+ */
+const AnimatedChatBubble = ({ msg, setChatMessages }) => {
+  const transition = useTransitions({ onTrigger: msg });
+  return (
+    <motion.div {...transition}>
+      <ChatBubble msg={msg} setChatMessages={setChatMessages} />
+    </motion.div>
+  );
+};
+
+/**
  * Chat component provides a user interface for messaging, including displaying messages and sending new ones.
  *
  * @component
@@ -182,7 +195,7 @@ export default function Chat() {
       <ChatHeader />
       <div
         className={cn(
-          'wpchat:relative wpchat:h-[514px] wpchat:min-h-[514px] wpchat:rounded-tl-2xl wpchat:rounded-tr-2xl wpchat:bg-white wpchat:px-4 wpchat:py-5 wpchat:text-black',
+          'wpchat:relative wpchat:h-[514px] wpchat:min-h-[514px] wpchat:rounded-ss-2xl wpchat:rounded-se-2xl wpchat:bg-white wpchat:px-4 wpchat:py-5 wpchat:text-black',
           !showChatInput && 'wpchat:pb-0', // remove bottom padding if chat input hidden
           showChatInput && 'wpchat:pb-20', // add bottom padding if chat input shown
         )}
@@ -196,17 +209,10 @@ export default function Chat() {
             )}
           >
             {/* messages */}
-            {initialMsg && initialMsg.message && (
-              <motion.div {...useTransitions({ onTrigger: initialMsg })}>
-                <ChatBubble {...initialMsg} setChatMessages={setChatMessages} />
-              </motion.div>
-            )}
             {chatMessages.map(
               (msg, index) =>
                 msg && (
-                  <motion.div key={index} {...useTransitions({ onTrigger: msg })}>
-                    <ChatBubble msg={msg} setChatMessages={setChatMessages} />
-                  </motion.div>
+                  <AnimatedChatBubble key={index} msg={msg} setChatMessages={setChatMessages} />
                 ),
             )}
             <Suspense fallback={null}>
@@ -215,7 +221,7 @@ export default function Chat() {
           </div>
         </ScrollableSection>
         {showChatInput && (
-          <div className='wpchat:absolute wpchat:bottom-0 wpchat:left-0 wpchat:w-full wpchat:px-4 wpchat:pb-4'>
+          <div className='wpchat:absolute wpchat:bottom-0 wpchat:start-0 wpchat:w-full wpchat:px-4 wpchat:pb-4'>
             <ChatInput
               inputPlaceholder={__('Type a message', 'smashballoon-wpchat-livechat-customer-support')}
               message={message}

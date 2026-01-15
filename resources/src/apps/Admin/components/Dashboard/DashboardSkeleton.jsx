@@ -16,8 +16,8 @@ export default function DashboardSkeleton() {
 
       <div className='wpchat:mx-auto wpchat:max-w-[900px] wpchat:px-4 wpchat:py-5 wpchat:md:py-14'>
         {/* Overview Card - matches OverviewCard.jsx exact structure */}
-        <div className='wpchat:mb-4 wpchat:grid wpchat:grid-cols-1 wpchat:py-1.5 wpchat:pr-1.5 wpchat:md:grid-cols-2 wpchat:shadow-md wpchat:rounded-lg wpchat:bg-blue-50'>
-          <div className='wpchat:relative wpchat:-mt-13 wpchat:h-[352px] wpchat:overflow-hidden wpchat:md:-mr-11'>
+        <div className='wpchat:mb-4 wpchat:grid wpchat:grid-cols-1 wpchat:py-1.5 wpchat:pe-1.5 wpchat:md:grid-cols-2 wpchat:shadow-md wpchat:rounded-lg wpchat:bg-blue-50'>
+          <div className='wpchat:relative wpchat:-mt-13 wpchat:h-[352px] wpchat:overflow-hidden wpchat:md:-me-11'>
           </div>
           <div className='wpchat:flex wpchat:w-full wpchat:items-center wpchat:rounded-md wpchat:bg-white wpchat:px-4 wpchat:pt-4 wpchat:pb-6 wpchat:md:px-10 wpchat:shadow-md'>
             <div className='wpchat:w-full'>
@@ -76,7 +76,7 @@ export default function DashboardSkeleton() {
             <div className='wpchat:space-y-3'>
               <SkeletonBlock className='wpchat:h-6 wpchat:w-64' />
               <SkeletonBlock className='wpchat:h-4 wpchat:w-full' />
-              <div className='wpchat:flex wpchat:space-x-3'>
+              <div className='wpchat:flex wpchat:gap-3'>
                 <SkeletonBlock className='wpchat:h-10 wpchat:w-32 wpchat:rounded' />
                 <SkeletonBlock className='wpchat:h-10 wpchat:w-24 wpchat:rounded' />
               </div>

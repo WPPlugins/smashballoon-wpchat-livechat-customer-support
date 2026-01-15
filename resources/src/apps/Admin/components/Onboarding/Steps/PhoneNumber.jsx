@@ -3,17 +3,19 @@ import PhoneInput from 'react-phone-number-input';
 import { AnimatePresence, motion } from 'motion/react';
 import { __ } from '@wordpress/i18n';
 import { useTransitions } from '@Hooks/useTransitions';
+import { useRTL } from '@Hooks/useRTL';
 import { getImagePath } from '@Utils/getImagePath';
 import OnboardingPreview from '../OnboardingPreview';
 
-const PhoneNumber = ({ 
-  value = '', 
-  onChange, 
+const PhoneNumber = ({
+  value = '',
+  onChange,
   platformLabel = 'WhatsApp',
   isValid,
-  showPreview = true 
+  showPreview = true
 }) => {
   const [hasInteracted, setHasInteracted] = useState(false);
+  const isRTL = useRTL();
   const maxChars = 13; // Adjust this based on how much space is available
   const truncatedPhone = value && value.length > maxChars ? value.slice(0, maxChars) + '…' : value;
   const transition = useTransitions({ type: 'slideUpFade' });
@@ -48,14 +50,14 @@ const PhoneNumber = ({
         >
           <AnimatePresence>
             <motion.div
-              className='wpchat:w-full wpchat:max-w-[340px] wpchat:rounded-tl-2xl wpchat:rounded-tr-2xl wpchat:border-8 wpchat:border-b-0 wpchat:border-white wpchat:shadow-md'
+              className='wpchat:w-full wpchat:max-w-[340px] wpchat:rounded-ss-2xl wpchat:rounded-se-2xl wpchat:border-8 wpchat:border-b-0 wpchat:border-white wpchat:shadow-md'
               initial={transition.initial}
               animate={transition.animate}
               exit={transition.exit}
               transition={transition.transition}
             >
               <svg
-                className='wpchat:rounded-tl-2xl wpchat:rounded-tr-2xl'
+                className='wpchat:rounded-ss-2xl wpchat:rounded-se-2xl'
                 viewBox='0 0 325 77'
                 fill='none'
                 xmlns='http://www.w3.org/2000/svg'
@@ -99,10 +101,11 @@ const PhoneNumber = ({
                     x='91'
                     y='55'
                     dominantBaseline='middle'
-                    textAnchor='left'
+                    textAnchor='start'
                     fontSize='13'
                     fontWeight='600'
                     fill='black'
+                    direction='ltr'
                   >
                     {truncatedPhone}
                   </text>

@@ -23,22 +23,22 @@ export default function SubMenuComponent({ onSelect }) {
       <Button
         variant="ghost"
         className={cn(
-          'wpchat:w-full wpchat:justify-start wpchat:px-2 wpchat:text-left'
+          'wpchat:w-full wpchat:justify-start wpchat:px-2 wpchat:text-start'
         )}
       >
         {__('To Another Block', 'smashballoon-wpchat-livechat-customer-support')}
       </Button>
 
       {isHovered && (
-        <div className="wpchat:absolute wpchat:left-full wpchat:top-0 wpchat:ml-2 wpchat:mt-0 wpchat:min-w-[200px] wpchat:z-50 wpchat:rounded-md wpchat:border wpchat:border-gray-200 wpchat:bg-white wpchat:shadow-lg">
+        <div className="wpchat:absolute wpchat:start-full wpchat:top-0 wpchat:ms-2 wpchat:mt-0 wpchat:min-w-[200px] wpchat:z-50 wpchat:rounded-md wpchat:border wpchat:border-gray-200 wpchat:bg-white wpchat:shadow-lg">
           <button
-            className="wpchat:block wpchat:w-full wpchat:px-4 wpchat:py-2 wpchat:text-sm wpchat:text-left wpchat:hover:bg-gray-100"
+            className="wpchat:block wpchat:w-full wpchat:px-4 wpchat:py-2 wpchat:text-sm wpchat:text-start wpchat:hover:bg-gray-100"
             onClick={() => onSelect?.('create-new')}
           >
             {__('Create New Block', 'smashballoon-wpchat-livechat-customer-support')}
           </button>
           <button
-            className="wpchat:block wpchat:w-full wpchat:px-4 wpchat:py-2 wpchat:text-sm wpchat:text-left wpchat:hover:bg-gray-100"
+            className="wpchat:block wpchat:w-full wpchat:px-4 wpchat:py-2 wpchat:text-sm wpchat:text-start wpchat:hover:bg-gray-100"
             onClick={() => onSelect?.('link-existing')}
           >
             {__('Link Existing Block', 'smashballoon-wpchat-livechat-customer-support')}

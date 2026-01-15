@@ -23,11 +23,11 @@ function OnboardingPreview({
       )}
     >
       {showLeftSection && (
-        <div className='wpchat:relative wpchat:flex wpchat:hidden wpchat:justify-end wpchat:pt-15 wpchat:md:block wpchat:md:pl-12'>
+        <div className='wpchat:relative wpchat:flex wpchat:hidden wpchat:justify-end wpchat:pt-15 wpchat:md:block wpchat:md:ps-12'>
           {showArrow && (
             <SvgLoader
               name='longAngledArrow'
-              className='wpchat:fill-gray-500 wpchat:absolute wpchat:top-0 wpchat:right-0'
+              className='wpchat:fill-gray-500 wpchat:absolute wpchat:top-0 wpchat:end-0 wpchat:rtl:-scale-x-100'
             />
           )}
           {(showTitle || showDescription) && (

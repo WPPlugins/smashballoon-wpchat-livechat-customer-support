@@ -1,12 +1,11 @@
 === WPChat - Livechat Customer Support Suite ===
-Contributors: smashballoon, am, smub, benjaminprojas
+Contributors: smub, smashballoon, am, benjaminprojas
 Tags: whatsapp, chat, live chat, customer support, whatsapp business
-Author: Smash Balloon
 Author URI: https://wpchat.com
 Requires at least: 5.8
 Requires PHP: 8.0
 Tested up to: 6.9
-Stable tag: 1.1.1
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -261,6 +260,15 @@ Currently, WPChat is focused on providing the best, most powerful WhatsApp integ
 The Pro version unlocks a huge suite of advanced features for WhatsApp, and it will also give you first access to future integrations with other platforms as soon as they become available.
 
 == Changelog ==
+
+= 1.2.0 =
+- New: Full RTL (right-to-left) language support is here, making WPChat feel native and intuitive for Arabic, Hebrew, and other RTL languages.
+- New: The frontend chat bubble now includes a native Arabic translation when WordPress is set to Arabic, delivering a more localized and intuitive experience for Arabic-speaking visitors.
+- New: Added a profile picture reset option for chat agents, so you can quickly revert to the default image with one click.
+- New: The chat bubble now features a more familiar and visible close ("×") button, making it easier for visitors to quickly dismiss the chat when needed.
+- New: A "Create New FAQ" button has been added to the add/edit FAQ screen, allowing you to create multiple FAQs without navigating back to the main FAQ page.
+- Tweak: Chat links now open in a new tab.
+- Fix: Additional minor bug fixes and stability improvements.
 
 = 1.1.1 =
 - Tweak: The plugin is now more compatible with older themes.

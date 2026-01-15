@@ -213,7 +213,7 @@ export default function Faq() {
             onApply={handleApply}
             options={bulkActionOptions}
           />
-          <span className='wpchat:admin-5 wpchat:text-right wpchat:text-xs wpchat:leading-relaxed'>
+          <span className='wpchat:admin-5 wpchat:text-end wpchat:text-xs wpchat:leading-relaxed'>
             {pagination?.totalFaqs + ' ' + __('Items')}
           </span>
         </div>
@@ -238,10 +238,10 @@ export default function Faq() {
                 onAction={() => ''}
                 className={cn(
                   row._index % 2 === 0 ? 'wpchat:bg-gray-100' : 'wpchat:bg-white',
-                  'wpchat:outline-wp-light-blue-500/20 wpchat:border-b wpchat:border-solid wpchat:border-gray-200 wpchat:py-5 wpchat:pl-5 wpchat:align-top',
+                  'wpchat:outline-wp-light-blue-500/20 wpchat:border-b wpchat:border-solid wpchat:border-gray-200 wpchat:py-5 wpchat:ps-5 wpchat:align-top',
                 )}
               >
-                <Cell className={cn('wpchat:py-5 wpchat:pl-5')}>
+                <Cell className={cn('wpchat:py-5 wpchat:ps-5')}>
                   {row.question && (
                     <h5
                       className='wpchat:text-wp-blue-500 wpchat:m-0 wpchat:cursor-pointer wpchat:text-sm wpchat:font-semibold'
@@ -261,7 +261,7 @@ export default function Faq() {
                 >
                   <div
                     className={cn(
-                      'wpchat:flex wpchat:justify-end wpchat:gap-1 wpchat:pr-5 wpchat:align-middle',
+                      'wpchat:flex wpchat:justify-end wpchat:gap-1 wpchat:pe-5 wpchat:align-middle',
                     )}
                   >
                     <TooltipTrigger delay={0}>
@@ -376,10 +376,10 @@ export default function Faq() {
         </div>
       </div>
       <SideNav isOpen={isOpenSideNav} setIsOpen={setIsOpenSideNav} showLoading={true}>
-        <h2 className='wpchat:m-0 wpchat:mb-9 wpchat:flex wpchat:items-center wpchat:gap-1.5 wpchat:border-b-1 wpchat:border-gray-200 wpchat:py-4 wpchat:pl-8 wpchat:text-lg wpchat:leading-relaxed wpchat:font-semibold wpchat:text-gray-900'>
+        <h2 className='wpchat:m-0 wpchat:mb-9 wpchat:flex wpchat:items-center wpchat:gap-1.5 wpchat:border-b-1 wpchat:border-gray-200 wpchat:py-4 wpchat:ps-8 wpchat:text-lg wpchat:leading-relaxed wpchat:font-semibold wpchat:text-gray-900'>
           <SvgLoader
             name='chevronLeft'
-            className='wpchat:h-[1.3em] wpchat:w-[1.3em] wpchat:cursor-pointer'
+            className='wpchat:h-[1.3em] wpchat:w-[1.3em] wpchat:cursor-pointer wpchat:rtl:rotate-180'
             onClick={() => setIsOpenSideNav(false)}
           />
           {__('Preview', 'smashballoon-wpchat-livechat-customer-support')}

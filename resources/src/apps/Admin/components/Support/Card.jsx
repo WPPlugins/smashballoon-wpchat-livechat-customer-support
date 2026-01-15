@@ -36,14 +36,14 @@ function Card({ heading, description, icon, articleList, linkText, linkHref }) {
             <li key={link} className='wpchat:relative'>
               <a
                 href={link}
-                className={`wpchat:border-gray-200 wpchat:block wpchat:truncate wpchat:py-3 wpchat:pr-4 ${
+                className={`wpchat:border-gray-200 wpchat:block wpchat:truncate wpchat:py-3 wpchat:pe-4 ${
                   isLast ? '' : 'wpchat:border-b'
                 }`}
               >
                 {title}
                 <SvgLoader
                   name='chevronRight'
-                  className='wpchat:fill-gray-500 wpchat:absolute wpchat:top-1/2 wpchat:right-0 wpchat:h-4 wpchat:w-4 wpchat:-translate-y-1/2'
+                  className='wpchat:fill-gray-500 wpchat:absolute wpchat:top-1/2 wpchat:end-0 wpchat:h-4 wpchat:w-4 wpchat:-translate-y-1/2 wpchat:rtl:rotate-180'
                 />
               </a>
             </li>

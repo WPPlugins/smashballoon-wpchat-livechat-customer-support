@@ -1,4 +1,5 @@
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
+import { createInterpolateElement } from '@wordpress/element';
 import RedirectMsg from '@FC/RedirectMsg';
 import { getPlatformLink } from '@FDataStore/Chat/chatApi';
 import { useChatStore } from '@FDataStore/Chat/chatStore';
@@ -61,6 +62,30 @@ export function getInitialMessages(navigateToErrorPage, openLink, availablePlatf
       setTimeout(() => {
         if (agentData?.link) {
           openLink(agentData.link);
+
+          // Add fallback message after redirection
+          const fallbackMsg = {
+            message: (
+              <div>
+                {createInterpolateElement(
+                  sprintf(
+                    __('Did not redirect? <a>Click here</a> to go to %s manually.', 'smashballoon-wpchat-livechat-customer-support'),
+                    getPlatformNameBySlug(platform)
+                  ),
+                  {
+                    a: <a
+                      href={agentData.link}
+                      target='_blank'
+                      rel='noopener noreferrer'
+                      className='wpchat:text-widget-accent-1 wpchat:underline'
+                    />
+                  }
+                )}
+              </div>
+            ),
+            messageType: 'receive',
+          };
+          setChatMessages((prev) => [...prev, fallbackMsg]);
         } else {
           navigateToErrorPage(errorMessage);
         }

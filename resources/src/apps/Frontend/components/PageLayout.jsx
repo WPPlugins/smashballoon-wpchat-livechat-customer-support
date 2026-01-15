@@ -30,12 +30,17 @@ export default PageLayout;
  *
  * @returns {JSX.Element} The rendered PageTransition component with animations.
  */
-const PageTransition = ({ children, keyProp }) => (
-  <motion.div
-    key={keyProp} // Unique key for each view
-    {...useTransitions()}
-    className='wpchat:absolute wpchat:inset-0' // Stack views on top of each other
-  >
-    {children}
-  </motion.div>
-);
+const PageTransition = ({ children, keyProp }) => {
+  // Call hook at top level, not inside JSX
+  const transition = useTransitions();
+
+  return (
+    <motion.div
+      key={keyProp} // Unique key for each view
+      {...transition}
+      className='wpchat:absolute wpchat:inset-0' // Stack views on top of each other
+    >
+      {children}
+    </motion.div>
+  );
+};

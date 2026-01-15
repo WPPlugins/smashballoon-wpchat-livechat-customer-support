@@ -6,7 +6,7 @@ import { getImagePath } from '@Utils/getImagePath';
 
 export default function UpgradePromoSection() {
   return (
-    <div className='wpchat:grid wpchat:grid-cols-1 wpchat:gap-8 wpchat:md:p-2.5 wpchat:p-5 wpchat:md:pl-10 wpchat:md:grid-cols-2 wpchat:justify-center wpchat:items-center'>
+    <div className='wpchat:grid wpchat:grid-cols-1 wpchat:gap-8 wpchat:md:p-2.5 wpchat:p-5 wpchat:md:ps-10 wpchat:md:grid-cols-2 wpchat:justify-center wpchat:items-center'>
       <div>
         <h4 className='wpchat:m-0 wpchat:text-lg wpchat:font-semibold wpchat:text-gray-900 wpchat:leading-[30px]'>
           {__('Upgrade more agents, funnels, themes and more', 'smashballoon-wpchat-livechat-customer-support')}
@@ -24,7 +24,7 @@ export default function UpgradePromoSection() {
             onClick={() => window.open(window.wpChatAdmin?.upgradeUrl || '#', '_blank')}
           >
             {__('Upgrade to WPChat Pro', 'smashballoon-wpchat-livechat-customer-support')}
-            <SvgLoader name='chevronRight' className='wpchat:h-[1.2em] wpchat:w-[1.2em]' />
+            <SvgLoader name='chevronRight' className='wpchat:h-[1.2em] wpchat:w-[1.2em] wpchat:rtl:rotate-180' />
           </Button>
         </div>
         <div className='wpchat:mt-3 wpchat:inline-flex wpchat:items-start wpchat:gap-3 wpchat:rounded wpchat:bg-amber-100 wpchat:px-3 wpchat:py-2 wpchat:w-full'>
@@ -42,7 +42,7 @@ export default function UpgradePromoSection() {
           alt='Chatbot Preview'
           className='wpchat:max-h-full wpchat:object-contain'
         />
-        <div className='wpchat:pointer-events-none wpchat:absolute wpchat:bottom-0 wpchat:left-0 wpchat:right-0 wpchat:h-12 wpchat:bg-gradient-to-b wpchat:from-transparent wpchat:to-[var(--wpchat-color-wp-blue-500)] wpchat:blur' />
+        <div className='wpchat:pointer-events-none wpchat:absolute wpchat:bottom-0 wpchat:start-0 wpchat:end-0 wpchat:h-12 wpchat:bg-gradient-to-b wpchat:from-transparent wpchat:to-[var(--wpchat-color-wp-blue-500)] wpchat:blur' />
       </div>
     </div>
   );

@@ -1,5 +1,8 @@
+import { useRTL, rtlX } from './useRTL';
+
 /**
  * Custom hook that returns animation configurations for different transition effects.
+ * Automatically adjusts horizontal (x) animations for RTL layouts.
  *
  * @function
  * @param {Object} [options={}] - Configuration options for the transition.
@@ -10,11 +13,13 @@
  * @returns {Object} The selected transition configuration for Framer Motion.
  */
 export const useTransitions = ({ onTrigger = true, type = 'slideUpFade' } = {}) => {
+  const isRTL = useRTL();
+
   const transitionConfig = {
     slideUpFade: {
       initial: { y: 20, opacity: 0, display: 'none' },
-      animate: onTrigger 
-        ? { y: 0, opacity: 1, display: 'block' } 
+      animate: onTrigger
+        ? { y: 0, opacity: 1, display: 'block' }
         : { y: 20, opacity: 0, display: 'none' },
       exit: { y: -20, opacity: 0, display: 'none' },
       transition: {
@@ -35,8 +40,8 @@ export const useTransitions = ({ onTrigger = true, type = 'slideUpFade' } = {}) 
     },
     fadeIn: {
       initial: { opacity: 0, display: 'none' },
-      animate: onTrigger 
-        ? { opacity: 1, display: 'block' } 
+      animate: onTrigger
+        ? { opacity: 1, display: 'block' }
         : { opacity: 0, display: 'none' },
       exit: { opacity: 0, display: 'none' },
       transition: {
@@ -54,9 +59,9 @@ export const useTransitions = ({ onTrigger = true, type = 'slideUpFade' } = {}) 
       },
     },
     slideLeft: {
-      initial: { x: 100, opacity: 0 },
+      initial: { x: rtlX(100, isRTL), opacity: 0 },
       animate: { x: 0, opacity: 1 },
-      exit: { x: -100, opacity: 0 },
+      exit: { x: rtlX(-100, isRTL), opacity: 0 },
       transition: {
         duration: 0.5,
         ease: 'easeInOut',

@@ -227,6 +227,19 @@ export const upgradeConfigs = {
       imageAlt: __('Assistant Avatar Upsell', 'smashballoon-wpchat-livechat-customer-support'),
     },
   },
+  analytics: {
+    heading: 'access detailed analytics',
+    featureName: 'Analytic',
+    pluralName: 'Analytics',
+    description: __(
+      'See what’s working with advanced analytics — and unlock Smart Search, unlimited agents, and FAQs.',
+      'smashballoon-wpchat-livechat-customer-support',
+    ),
+    image: {
+      imageName: 'upsells/analytics-upsell.png',
+      imageAlt: __('Analytic modal upsell', 'smashballoon-wpchat-livechat-customer-support'),
+    },
+  },
 
   // Add more as needed...
 };

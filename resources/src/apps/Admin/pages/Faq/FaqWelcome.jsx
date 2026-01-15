@@ -141,7 +141,7 @@ export default function FaqWelcome() {
           </Button>
           <Button variant='primary' onPress={handleNext}>
             {__('Next', 'smashballoon-wpchat-livechat-customer-support')}
-            <SvgLoader name='chevronRight' />
+            <SvgLoader name='chevronRight' className='wpchat:rtl:rotate-180' />
           </Button>
         </div>
       );
@@ -162,7 +162,7 @@ export default function FaqWelcome() {
             {isLastStep
               ? __('Get Started', 'smashballoon-wpchat-livechat-customer-support')
               : __('Next', 'smashballoon-wpchat-livechat-customer-support')}
-            {!isLastStep && <SvgLoader name='chevronRight' />}
+            {!isLastStep && <SvgLoader name='chevronRight' className='wpchat:rtl:rotate-180' />}
           </Button>
         </div>
       );
@@ -236,7 +236,7 @@ export default function FaqWelcome() {
               alt='faq'
               className='wpchat:w-full wpchat:max-w-full'
             />
-            <div className='wpchat:mb-7 wpchat:w-full wpchat:pt-7 wpchat:md:ml-14 wpchat:md:max-w-[295px]'>
+            <div className='wpchat:mb-7 wpchat:w-full wpchat:pt-7 wpchat:md:ms-14 wpchat:md:max-w-[295px]'>
               <h3 className='wpchat:mt-0 wpchat:mb-1 wpchat:text-lg wpchat:leading-relaxed wpchat:font-semibold wpchat:text-gray-900'>
                 {__(
                   'Quickly answer your frequent questions in the chatbot',
@@ -274,7 +274,7 @@ export default function FaqWelcome() {
                   <div className='wpchat:relative wpchat:mb-5 wpchat:h-10 wpchat:w-10 wpchat:rounded-full wpchat:shadow-md wpchat:bg-white'>
                     <SvgLoader
                       name={icon}
-                      className='wpchat:absolute wpchat:top-2.5 wpchat:right-2.5 wpchat:h-[1.6em] wpchat:w-[1.6em] wpchat:fill-gray-900'
+                      className='wpchat:absolute wpchat:top-2.5 wpchat:end-2.5 wpchat:h-[1.6em] wpchat:w-[1.6em] wpchat:fill-gray-900'
                     />
                   </div>
                   <div>

@@ -73,6 +73,7 @@ const initialState = {
   reorder: false, // Flag to control reordering (disabled in frontend/preview, enabled in customizer)
   availablePlatforms: null, // Cached list of platforms with agent coverage
   platformsLoading: true, // Loading state for platforms
+  isRTL: false, // RTL direction flag for Shadow DOM
 };
 
 export const useChatStore = create((set) => ({
@@ -147,6 +148,7 @@ export const useChatStore = create((set) => ({
   setReorder: (flag) => set({ reorder: flag }),
   setAvailablePlatforms: (platforms) => set({ availablePlatforms: platforms }),
   setPlatformsLoading: (loading) => set({ platformsLoading: loading }),
+  setIsRTL: (flag) => set({ isRTL: flag }),
 
   /**
    * Fetch and set available platforms.

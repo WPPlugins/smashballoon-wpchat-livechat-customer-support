@@ -14,6 +14,7 @@ export const iconLoaders = {
   checkCircleSolid: () => import('@Assets/svg/check-circle-solid.svg?react'),
   chevronUp: () => import('@Assets/svg/chevron-up.svg?react'),
   chevronDown: () => import('@Assets/svg/chevron-down.svg?react'),
+  closeRounded: () => import('@Assets/svg/close-rounded.svg?react'),
   chevronLeft: () => import('@Assets/svg/chevron-left.svg?react'),
   chevronRight: () => import('@Assets/svg/chevron-right.svg?react'),
   chronic: () => import('@Assets/svg/chronic.svg?react'),
@@ -74,7 +75,7 @@ export const iconLoaders = {
   stacks: () => import('@Assets/svg/stacks.svg?react'),
   supportAgent: () => import('@Assets/svg/support-agent.svg?react'),
   tagOutline: () => import('@Assets/svg/tag-outline.svg?react'),
-
+  chatBubbleChevronDown: () => import('@Assets/svg/chat-btn/chat-bubble-chevron-down.svg?react'),
   chatBubbleEyes: () => import('@Assets/svg/chat-btn/chat-bubble-eyes.svg?react'),
   send: () => import('@Assets/svg/send/send.svg?react'),
   sendFillCircle: () => import('@Assets/svg/send/send-fill-circle.svg?react'),
@@ -140,4 +141,10 @@ export const iconLoaders = {
   brandingLogoAlt: () => import('@Assets/svg/branding/branding-logo-alt.svg?react'),
   hamburger: () => import('@Assets/svg/hamburger.svg?react'),
   shieldCheck: () => import('@Assets/svg/shield-check.svg?react'),
+  circleCheck: () => import('@Assets/svg/circle-check.svg?react'),
+  analytics: () => import('@Assets/svg/analytics.svg?react'),
+  dualChat: () => import('@Assets/svg/dual-chat.svg?react'),
+  searchCircle: () => import('@Assets/svg/search-circle.svg?react'),
+  pointerClick: () => import('@Assets/svg/pointer-click.svg?react'),
+  rateReview: () => import('@Assets/svg/rate-review.svg?react'),
 };

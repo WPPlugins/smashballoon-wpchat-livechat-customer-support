@@ -1,1 +1,0 @@
-import{d as r,j as i}from"./wp-chat-chunk-QMGIS6GS.js";import{c as n}from"./wp-chat-index.js";function p(c){const t=r.c(4),{className:o}=c,a=o===void 0?"":o;let s;t[0]!==a?(s=n("wpchat:animate-pulse wpchat:rounded wpchat:bg-gray-200",a),t[0]=a,t[1]=s):s=t[1];let e;return t[2]!==s?(e=i.jsx("div",{className:s,"aria-hidden":"true"}),t[2]=s,t[3]=e):e=t[3],e}export{p as S};

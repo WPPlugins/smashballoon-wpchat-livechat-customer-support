@@ -51,7 +51,7 @@ const OnboardingNavigation = ({ currentStep, setCurrentStep, onSave, isValid }) 
               className='wpchat:justify-center wpchat:h-[48px] wpchat:px-4 wpchat:border-0 wpchat:text-base'
             >
               {buttonConfig.text}
-              <SvgLoader name='chevronRight' className='wpchat:h-[1.3em] wpchat:w-[1.3em]' />
+              <SvgLoader name='chevronRight' className='wpchat:h-[1.3em] wpchat:w-[1.3em] wpchat:rtl:rotate-180' />
             </Button>
           );
         })()
@@ -59,13 +59,13 @@ const OnboardingNavigation = ({ currentStep, setCurrentStep, onSave, isValid }) 
         <>
          {!isFirstStep(currentStep) && (
             <Button onPress={handleBack} variant='secondary' className='wpchat:h-[48px] wpchat:px-4 wpchat:border-0 wpchat:text-base'>
-              <SvgLoader name='chevronLeft' className='wpchat:h-[1.3em] wpchat:w-[1.3em]' />
+              <SvgLoader name='chevronLeft' className='wpchat:h-[1.3em] wpchat:w-[1.3em] wpchat:rtl:rotate-180' />
               {__('Back', 'smashballoon-wpchat-livechat-customer-support')}
             </Button>
           )}
           <Button onPress={handleNext} variant='primary' isDisabled={!isValid} className='wpchat:h-[48px] wpchat:px-4 wpchat:border-0 wpchat:text-base'>
             {__('Next', 'smashballoon-wpchat-livechat-customer-support')}
-            <SvgLoader name='chevronRight' className='wpchat:h-[1.3em] wpchat:w-[1.3em]' />
+            <SvgLoader name='chevronRight' className='wpchat:h-[1.3em] wpchat:w-[1.3em] wpchat:rtl:rotate-180' />
           </Button>
         </>
       )}

@@ -3,7 +3,6 @@ import { __ } from '@wordpress/i18n';
 import { Button } from '@AC/ui/Button';
 import { TextField } from '@AC/ui/TextField';
 import SvgLoader from '@Components/SvgLoader';
-import { cn } from '@Utils/cn';
 import { isPro } from '@Utils/isPro';
 import UpgradeProgress from '../../UpgradeProgress';
 

@@ -35,7 +35,7 @@ export default function HeadingAndContent({
       {(headingLeft || headingRight) && (
         <div
           className={cn(
-            'wpchat:px-6 wpchat:py-3.5 wpchat:rounded-tl-lg wpchat:rounded-tr-lg wpchat:border-b wpchat:border-gray-200 wpchat:bg-white wpchat:flex wpchat:items-center wpchat:justify-between',
+            'wpchat:px-6 wpchat:py-3.5 wpchat:rounded-ss-lg wpchat:rounded-se-lg wpchat:border-b wpchat:border-gray-200 wpchat:bg-white wpchat:flex wpchat:items-center wpchat:justify-between',
             headingParentClassName
           )}
         >
@@ -47,7 +47,7 @@ export default function HeadingAndContent({
       {children && (
         <div
           className={cn(
-            'wpchat:bg-white wpchat:p-5 wpchat:rounded-bl-lg wpchat:rounded-br-lg',
+            'wpchat:bg-white wpchat:p-5 wpchat:rounded-es-lg wpchat:rounded-ee-lg',
             childrenClassName
           )}
         >

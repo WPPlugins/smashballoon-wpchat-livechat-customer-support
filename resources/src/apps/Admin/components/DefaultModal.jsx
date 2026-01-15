@@ -32,6 +32,7 @@ import { cn } from '@Utils/cn';
  * @param {boolean} [props.disableCancelButton=false] - If true, hides the cancel button.
  * @param {boolean} [props.hideHeader=false] - If true, hides the modal header.
  * @param {string} [props.bodyClassName] - Additional class names for the modal body container.
+ * @param {string} [props.variant='default'] - Style variant: 'default' for standard modal with header/footer borders, 'simple' for minimal compact style.
  *
  * @returns {JSX.Element} The rendered DefaultModal component.
  */
@@ -46,7 +47,27 @@ function DefaultModal({
   disableCancelButton = false,
   hideHeader = false,
   bodyClassName,
+  variant = 'default',
 }) {
+  if (variant === 'simple') {
+    return (
+      <div className='wpchat:mx-auto wpchat:w-full wpchat:rounded-lg wpchat:bg-white wpchat:p-6 wpchat:shadow-2xl wpchat:md:w-[460px]'>
+        <h5 className='wpchat:m-0 wpchat:mb-2 wpchat:text-lg wpchat:font-semibold wpchat:text-gray-900'>
+          {title}
+        </h5>
+        <div className={cn('wpchat:mb-8 wpchat:text-gray-700 wpchat:text-sm', bodyClassName)}>{children}</div>
+        <div className='wpchat:flex wpchat:justify-end wpchat:gap-2'>
+          {!disableCancelButton && (
+            <Button onPress={() => setIsOpen(false)} variant={cancelButtonVariant}>
+              {cancelButtonText}
+            </Button>
+          )}
+          {button}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className='wpchat:mx-auto wpchat:w-full wpchat:rounded-lg wpchat:bg-white wpchat:shadow-2xl wpchat:md:w-[532px]'>
       {/* Header */}

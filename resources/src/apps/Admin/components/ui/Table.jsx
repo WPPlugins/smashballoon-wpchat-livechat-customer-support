@@ -75,7 +75,7 @@ export function TableHeader(props) {
         <AriaColumn
           width={36}
           minWidth={36}
-          className='wpchat:cursor-default wpchat:py-2.5 wpchat:pr-4 wpchat:pl-5 wpchat:text-start'
+          className='wpchat:cursor-default wpchat:py-2.5 wpchat:pe-4 wpchat:ps-5 wpchat:text-start'
         >
           {selectionMode === 'multiple' && <Checkbox slot='selection' />}
         </AriaColumn>
@@ -96,12 +96,12 @@ export function Row({ id, columns, children, className, ...otherProps }) {
   return (
     <AriaRow id={id} {...otherProps} className={cn(rowStyles, className)}>
       {allowsDragging && (
-        <Cell className='wpchat:pl-5'>
+        <Cell className='wpchat:ps-5'>
           <Button slot='drag'>≡</Button>
         </Cell>
       )}
       {selectionBehavior === 'toggle' && (
-        <Cell className='wpchat:py-5 wpchat:pl-5'>
+        <Cell className='wpchat:py-5 wpchat:ps-5'>
           <Checkbox slot='selection' />
         </Cell>
       )}

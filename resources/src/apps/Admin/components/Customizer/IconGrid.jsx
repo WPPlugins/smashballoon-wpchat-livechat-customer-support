@@ -86,7 +86,7 @@ export default function IconGrid({
                   <>
                     {/* Edit button */}
                     <button
-                      className='wpchat:absolute wpchat:top-1 wpchat:right-1 wpchat:cursor-pointer wpchat:rounded-lg wpchat:border wpchat:border-gray-200 wpchat:p-2 wpchat:shadow-sm'
+                      className='wpchat:absolute wpchat:top-1 wpchat:end-1 wpchat:cursor-pointer wpchat:rounded-lg wpchat:border wpchat:border-gray-200 wpchat:p-2 wpchat:shadow-sm'
                       onClick={(event) => {
                         event.stopPropagation();
                         onEditClick?.();
@@ -98,7 +98,7 @@ export default function IconGrid({
 
                     {/* Delete button */}
                     <button
-                      className='wpchat:absolute wpchat:top-11 wpchat:right-1 wpchat:block wpchat:cursor-pointer wpchat:rounded-lg wpchat:border wpchat:border-gray-200 wpchat:p-2 wpchat:shadow-sm wpchat:transition-all wpchat:duration-200 wpchat:ease-in-out wpchat:md:invisible wpchat:md:opacity-0 wpchat:group-hover:md:visible wpchat:group-hover:md:opacity-100'
+                      className='wpchat:absolute wpchat:top-11 wpchat:end-1 wpchat:block wpchat:cursor-pointer wpchat:rounded-lg wpchat:border wpchat:border-gray-200 wpchat:p-2 wpchat:shadow-sm wpchat:transition-all wpchat:duration-200 wpchat:ease-in-out wpchat:md:invisible wpchat:md:opacity-0 wpchat:group-hover:md:visible wpchat:group-hover:md:opacity-100'
                       onClick={(event) => {
                         event.stopPropagation();
                         // reset custom
@@ -147,7 +147,7 @@ export default function IconGrid({
 
               {/* Show Pro badge only if icon is Pro and user is NOT Pro */}
               {item?.isPro && !isPro && (
-                <SvgLoader name='lockedBadge' className='wpchat:absolute wpchat:top-1.5 wpchat:right-1.5' />
+                <SvgLoader name='lockedBadge' className='wpchat:absolute wpchat:top-1.5 wpchat:end-1.5' />
               )}
 
               {item.title && (

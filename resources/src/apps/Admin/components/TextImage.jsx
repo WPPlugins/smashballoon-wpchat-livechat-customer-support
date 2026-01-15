@@ -30,7 +30,7 @@ export default function TextImage({
     <div
       className={cn(
         'wpchat:bg-gray-100 wpchat:text-gray-900 wpchat:w-6 wpchat:h-6 wpchat:rounded-full wpchat:flex wpchat:items-center wpchat:justify-center wpchat:text-xs wpchat:font-semibold',
-        { 'wpchat:absolute wpchat:top-7 wpchat:left-7': !stackedLayout }
+        { 'wpchat:absolute wpchat:top-7 wpchat:start-7': !stackedLayout }
       )}
     >
       {number}
@@ -40,7 +40,7 @@ export default function TextImage({
   const leftSectionClass = cn(
     {
       'wpchat:w-full wpchat:md:w-1/2 wpchat:flex wpchat:flex-col wpchat:gap-5': stackedLayout,
-      'wpchat:relative wpchat:w-full wpchat:py-7 wpchat:pr-2 wpchat:pl-18 wpchat:md:w-1/2': !stackedLayout,
+      'wpchat:relative wpchat:w-full wpchat:py-7 wpchat:pe-2 wpchat:ps-18 wpchat:md:w-1/2': !stackedLayout,
     }
   );
 

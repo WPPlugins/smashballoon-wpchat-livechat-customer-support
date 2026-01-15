@@ -6,22 +6,22 @@ import { cn } from '@Utils/cn';
 const chatInputVariations = {
   primary: {
     input:
-      'wpchat:h-[50px] wpchat:w-full wpchat:rounded-xl wpchat:border wpchat:border-solid wpchat:border-widget-border-1 wpchat:pr-12 wpchat:pl-5',
+      'wpchat:h-[50px] wpchat:w-full wpchat:rounded-xl wpchat:border wpchat:border-solid wpchat:border-widget-border-1 wpchat:pe-12 wpchat:ps-5',
     button:
-      'wpchat:absolute wpchat:top-1/2 wpchat:right-[20px] wpchat:w-[1.3em] wpchat:h-[1.3em] wpchat:-translate-y-1/2 ',
+      'wpchat:absolute wpchat:top-1/2 wpchat:end-[20px] wpchat:w-[1.3em] wpchat:h-[1.3em] wpchat:-translate-y-1/2 ',
     icon: 'wpchat:stroke-widget-accent-2',
   },
   secondary: {
     input:
-      'wpchat:h-[60px] wpchat:rounded-[56px] wpchat:border-none wpchat:pl-5 wpchat:pr-12 wpchat:w-[calc(100%-68px)]',
-    button: 'wpchat:absolute wpchat:right-0 wpchat:w-[3.7em] wpchat:h-[3.7em]',
+      'wpchat:h-[60px] wpchat:rounded-[56px] wpchat:border-none wpchat:ps-5 wpchat:pe-12 wpchat:w-[calc(100%-68px)]',
+    button: 'wpchat:absolute wpchat:end-0 wpchat:w-[3.7em] wpchat:h-[3.7em]',
     icon: 'wpchat:fill-widget-accent-2',
   },
   tertiary: {
     input:
-      'wpchat:h-[50px] wpchat:w-full wpchat:rounded-xl wpchat:border wpchat:border-solid wpchat:border-widget-border-1 wpchat:pr-12 wpchat:pl-5',
+      'wpchat:h-[50px] wpchat:w-full wpchat:rounded-xl wpchat:border wpchat:border-solid wpchat:border-widget-border-1 wpchat:pe-12 wpchat:ps-5',
     button:
-      'wpchat:absolute wpchat:top-1/2 wpchat:right-[15px] wpchat:h-[20px] wpchat:w-[20px] wpchat:-translate-y-1/2 wpchat:w-[1.7em] wpchat:h-[1.7em] ',
+      'wpchat:absolute wpchat:top-1/2 wpchat:end-[15px] wpchat:h-[20px] wpchat:w-[20px] wpchat:-translate-y-1/2 wpchat:w-[1.7em] wpchat:h-[1.7em] ',
     icon: 'wpchat:fill-widget-accent-2',
   },
 };

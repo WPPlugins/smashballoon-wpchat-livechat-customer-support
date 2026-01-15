@@ -67,7 +67,7 @@ export default function FunnelWelcome() {
           src={getImagePath('funnel-welcome.png')}
           alt={__('funnels', 'smashballoon-wpchat-livechat-customer-support')}
         />
-        <div className='wpchat:mb-7 wpchat:w-full wpchat:pt-7 wpchat:md:ml-10 wpchat:md:max-w-[295px]'>
+        <div className='wpchat:mb-7 wpchat:w-full wpchat:pt-7 wpchat:md:ms-10 wpchat:md:max-w-[295px]'>
           {funnelNotPro && <SvgLoader name='lockedBadgeText' className="wpchat:mb-1"/>}
           <h3 className='wpchat:mt-0 wpchat:mb-1 wpchat:text-lg wpchat:leading-relaxed wpchat:font-semibold wpchat:text-gray-900'>
             {__('Convert your users with your funnel', 'smashballoon-wpchat-livechat-customer-support')}
@@ -98,7 +98,7 @@ export default function FunnelWelcome() {
 
             {!funnelNotPro && <SvgLoader name='plus' className='wpchat:h-[1.3em] wpchat:w-[1.3em]' />}
             {funnelNotPro ? __('Upgrade', 'smashballoon-wpchat-livechat-customer-support') : __('New Funnel', 'smashballoon-wpchat-livechat-customer-support')}
-            {funnelNotPro && <SvgLoader name='chevronRight' className='wpchat:h-[1.3em] wpchat:w-[1.3em]' />}
+            {funnelNotPro && <SvgLoader name='chevronRight' className='wpchat:h-[1.3em] wpchat:w-[1.3em] wpchat:rtl:rotate-180' />}
           </Button>
         </div>
       </div>
@@ -109,7 +109,7 @@ export default function FunnelWelcome() {
             <div className='wpchat:relative wpchat:mb-5 wpchat:h-10 wpchat:w-10 wpchat:rounded-full wpchat:shadow-md'>
               <SvgLoader
                 name={icon}
-                className='wpchat:absolute wpchat:top-2.5 wpchat:right-2.5 wpchat:h-[1.6em] wpchat:w-[1.6em] wpchat:fill-gray-900'
+                className='wpchat:absolute wpchat:top-2.5 wpchat:end-2.5 wpchat:h-[1.6em] wpchat:w-[1.6em] wpchat:fill-gray-900'
               />
             </div>
             <h5 className='wpchat:mt-0 wpchat:mb-0.5 wpchat:text-sm wpchat:leading-relaxed wpchat:font-semibold wpchat:text-gray-900'>

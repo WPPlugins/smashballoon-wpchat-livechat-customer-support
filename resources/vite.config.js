@@ -122,12 +122,17 @@ export default defineConfig(() => {
         '@HooksPro': path.resolve(__dirname, './src/pro/hooks'),
         '@Assets': path.resolve(__dirname, './src/assets'),
         '@DataStore': path.resolve(__dirname, './src/apps/Admin/data'),
-        '@FDataStore': path.resolve(__dirname, './src/apps/Frontend/data'), 
+        '@FDataStore': path.resolve(__dirname, './src/apps/Frontend/data'),
         '@DataStorePro': path.resolve(__dirname, './src/pro/apps/Admin/data'),
         '@FDataStorePro': path.resolve(__dirname, './src/pro/apps/Frontend/data'),
         '@': path.resolve(__dirname, './src'),
         '@node': path.resolve(__dirname, './node_modules'),
+        '@wordpress/i18n': path.resolve(__dirname, './src/utils/wp-i18n-shim.js'),
       },
+    },
+    optimizeDeps: {
+      // Prevent Vite from pre-bundling @wordpress/i18n since we use a shim
+      exclude: ['@wordpress/i18n'],
     },
     build: {
       watch: isWatch
@@ -142,17 +147,18 @@ export default defineConfig(() => {
       emptyOutDir: true,
       sourcemap: false,
       minify: isMinify ? false : 'esbuild', // Disable minification if `--minify=false` flag is passed
+      manifest: false,
       rollupOptions: {
         input: {
           frontend: path.resolve(__dirname, './src/apps/Frontend/index.jsx'),
           admin: path.resolve(__dirname, './src/apps/Admin/index.jsx'),
         },
         output: {
-          entryFileNames: 'js/wp-chat-[name].js',
-          chunkFileNames: 'js/wp-chat-[name].js',
+          entryFileNames: 'js/wp-chat-[name]-[hash].js',
+          chunkFileNames: 'js/wp-chat-[name]-[hash].js',
           assetFileNames: 'assets/wp-chat-[name].[ext]',
           dir: '../public',
-          format: 'es',
+          format: 'es'
         },
         onLog(level, log, handler) {
           if (log.code === 'MODULE_LEVEL_DIRECTIVE') {

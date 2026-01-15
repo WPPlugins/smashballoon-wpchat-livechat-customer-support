@@ -24,7 +24,7 @@ function HeaderLayout({ children }) {
       <div
         className={cn(
           'wpchat:max-[783px]:pt-0',
-          shouldShowBanner ? 'wpchat:pt-24 wpchat:min-[783px]:pt-25' : 'wpchat:pt-14 wpchat:min-[783px]:pt-16',
+          shouldShowBanner ? 'wpchat:pt-24 wpchat:min-[783px]:pt-[97px]' : 'wpchat:pt-14 wpchat:min-[783px]:pt-16',
         )}
       />
 
@@ -39,14 +39,14 @@ function HeaderLayout({ children }) {
             <span>{__('You Are using WPChat Lite. Unlock more features when you upgrade', 'smashballoon-wpchat-livechat-customer-support')}</span>
             <a
               href={window.wpChatAdmin?.urls?.upgrade || 'https://wpchat.com/pricing'}
-              className='wpchat:ml-2 wpchat:font-semibold wpchat:underline wpchat:hover:text-white wpchat:text-white' 
+              className='wpchat:ms-2 wpchat:font-semibold wpchat:underline wpchat:hover:text-white wpchat:text-white' 
               target='_blank'
             >
               {__('Upgrade', 'smashballoon-wpchat-livechat-customer-support')}
             </a>
             <SvgLoader 
               name="close" 
-              className="wpchat:absolute wpchat:right-0 wpchat:top-1/2 wpchat:-translate-y-1/2 wpchat:fill-white wpchat:w-[1.2em] wpchat:h-[1.2em] wpchat:cursor-pointer"
+              className="wpchat:absolute wpchat:end-0 wpchat:top-1/2 wpchat:-translate-y-1/2 wpchat:fill-white wpchat:w-[1.2em] wpchat:h-[1.2em] wpchat:cursor-pointer"
               onClick={handleCloseBanner}
             />
           </div>

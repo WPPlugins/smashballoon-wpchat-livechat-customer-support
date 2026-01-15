@@ -51,8 +51,8 @@ function ChatBubble({ msg, setChatMessages }) {
   };
 
   return (
-    <div className='wpchat:relative wpchat:min-h-[48px] wpchat:w-full wpchat:pr-3 wpchat:pb-5 wpchat:pl-[60px]'>
-      <div className='wpchat:absolute wpchat:top-0 wpchat:left-0 wpchat:h-[48px] wpchat:w-[48px]'>
+    <div className='wpchat:relative wpchat:min-h-[48px] wpchat:w-full wpchat:pe-3 wpchat:pb-5 wpchat:ps-[60px]'>
+      <div className='wpchat:absolute wpchat:top-0 wpchat:start-0 wpchat:h-[48px] wpchat:w-[48px]'>
         {messageType === 'receive' &&
           (isImage ? (
             <img
@@ -65,7 +65,7 @@ function ChatBubble({ msg, setChatMessages }) {
           ))}
       </div>
 
-      <div className='wpchat:flex wpchat:items-center wpchat:gap-2 wpchat:pl-3'>
+      <div className='wpchat:flex wpchat:items-center wpchat:gap-2 wpchat:ps-3'>
         {name && (
           <span className='wpchat:text-sm wpchat:font-semibold wpchat:text-widget-bubble-username'>
             {name}
@@ -103,7 +103,7 @@ function ChatBubble({ msg, setChatMessages }) {
               <span className='wpchat:text-widget-accent-1 wpchat:mt-2 wpchat:flex wpchat:items-center wpchat:justify-center wpchat:rounded-md wpchat:bg-white wpchat:px-2 wpchat:py-1 wpchat:text-xs wpchat:font-semibold'>
                 <SvgLoader
                   name='shieldCheck'
-                  className='wpchat:mr-1 wpchat:h-[1.6em] wpchat:w-[1.6em]'
+                  className='wpchat:me-1 wpchat:h-[1.6em] wpchat:w-[1.6em]'
                 />
                 {__('Verified quote', 'smashballoon-wpchat-livechat-customer-support')}
               </span>
@@ -118,7 +118,7 @@ function ChatBubble({ msg, setChatMessages }) {
             label ? (
               <button
                 key={index}
-                className='wpchat:mr-1 wpchat:mb-1.5 wpchat:cursor-pointer wpchat:rounded-2xl wpchat:border wpchat:border-solid wpchat:bg-transparent wpchat:px-5 wpchat:py-1 wpchat:text-base wpchat:text-widget-accent-1 wpchat:hover:border-transparent wpchat:hover:bg-widget-accent-1 wpchat:hover:text-white'
+                className='wpchat:me-1 wpchat:mb-1.5 wpchat:cursor-pointer wpchat:rounded-2xl wpchat:border wpchat:border-solid wpchat:bg-transparent wpchat:px-5 wpchat:py-1 wpchat:text-base wpchat:text-widget-accent-1 wpchat:hover:border-transparent wpchat:hover:bg-widget-accent-1 wpchat:hover:text-white'
                 onClick={() => handleClick({ label, onClick })}
               >
                 {label}

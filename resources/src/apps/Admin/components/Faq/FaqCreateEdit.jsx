@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { forwardRef, useEffect, useImperativeHandle, useState } from 'react';
 import { useLocation } from 'react-router';
 import { __ } from '@wordpress/i18n';
 import EmbeddedFrontend from '@AC/EmbeddedFrontend';
@@ -19,20 +19,20 @@ const ANSWER_MAX_LENGTH = 600;
  *
  * @param {Object} props - The component props.
  * @param {string | null} props.id - The ID of the FAQ to edit; if null, the component is in "create" mode.
- * @param {React.ReactNode} props.breadcrumb - Breadcrumb navigation element to display at the top.
  * @param {React.ReactNode} props.HeaderButtons - Optional header action buttons (e.g., Save, Cancel).
+ * @param {React.ReactNode} props.HeaderButtonsLeft - Optional header action buttons to display on the left side.
  * @param {Object} [props.initialData] - Initial FAQ data for the form.
- * @param {Function} [props.onDataChange] - Callback function when form data changes.
+ * @param {Function} [props.onValidationChange] - Callback function when form validation state changes.
  *
  * @returns {JSX.Element} The rendered FaqCreateEdit component.
  */
-export default function FaqCreateEdit({
+const FaqCreateEdit = forwardRef(function FaqCreateEdit({
   id,
-  breadcrumb,
   HeaderButtons,
+  HeaderButtonsLeft,
   initialData,
-  onDataChange,
-}) {
+  onValidationChange,
+}, ref) {
   const location = useLocation();
   const [currentQuestion, setCurrentQuestion] = useState(initialData?.question || '');
   const [currentAnswer, setCurrentAnswer] = useState(initialData?.answer || '');
@@ -53,6 +53,18 @@ export default function FaqCreateEdit({
   const setIsPreviewMode = useChatStore((s) => s.setIsPreviewMode);
   const reset = useChatStore((state) => state.reset);
 
+  // Expose methods to parent via ref
+  useImperativeHandle(ref, () => ({
+    getData: () => ({
+      question: currentQuestion,
+      answer: currentAnswer,
+      image: file,
+    }),
+    isValid: () => {
+      return currentQuestion.trim() !== '' && currentAnswer.trim() !== '';
+    },
+  }));
+
   // Load initial data
   useEffect(() => {
     if (!id || mode === 'create') {
@@ -66,7 +78,6 @@ export default function FaqCreateEdit({
         setCurrentQuestion(data.question);
         setCurrentAnswer(data.answer);
         setFile(data.image);
-        onDataChange?.(data);
         setIsInitialized(true);
       } catch (err) {
         console.error('Failed to load FAQ:', err);
@@ -76,24 +87,25 @@ export default function FaqCreateEdit({
     fetchData();
   }, [id, mode, loadFaq]);
 
+ /** Initialize chat UI and FAQ preview */
   useEffect(() => {
-    if (location.pathname.includes('/faqs/create') || location.pathname.includes('/faqs/edit')) {
-      reset();
-    }
-  }, [location.pathname]);
+    setInitialRoute('/chat');
+    setDisableFixed(true);
+    setShowChat(true);
+    setShowChatToggle(false);
+    setDisableNavigation(true);
+    setRootClassName('wpchat:flex wpchat:justify-center');
+    setIsPreviewMode(true); // Set preview mode to prevent analytics logging
+    return () => reset();
+  }, []);
 
-  // Handle form data changes
+  // Notify parent of validation state changes
   useEffect(() => {
     if (!isInitialized) return;
 
-    const formData = {
-      ...initialData,
-      question: currentQuestion,
-      answer: currentAnswer,
-      image: file,
-    };
-    onDataChange?.(formData);
-  }, [currentQuestion, currentAnswer, file, onDataChange, isInitialized]);
+    const isValid = currentQuestion.trim() !== '' && currentAnswer.trim() !== '';
+    onValidationChange?.(isValid);
+  }, [currentQuestion, currentAnswer, isInitialized, onValidationChange]);
 
   // Update preview when inputs change
   useEffect(() => {
@@ -121,24 +133,15 @@ export default function FaqCreateEdit({
     setChatMessages(() => [userMsg, receivedMsg]);
   }, [currentQuestion, currentAnswer, file, isInitialized]);
 
-  // Initialize chat settings
-  useEffect(() => {
-    setInitialRoute('/chat');
-    setDisableFixed(true);
-    setShowChat(true);
-    setShowChatToggle(false);
-    setDisableNavigation(true);
-    setRootClassName('wpchat:flex wpchat:justify-center');
-    setIsPreviewMode(true); // Set preview mode to prevent analytics logging
-  }, []);
-
   return (
     <PageLayout
-      breadcrumb={breadcrumb && breadcrumb}
+      disableLogo={true}
+      HeaderButtonsLeft={HeaderButtonsLeft}
       HeaderButtons={HeaderButtons && HeaderButtons}
       layoutClassName='wpchat:bg-white'
       className='wpchat:max-w-full wpchat:p-0 wpchat:md:p-0'
       disableHelpBtn={true}
+      headerVariant='three'
     >
       <div className='wpchat:grid wpchat:md:grid-cols-2'>
         <div className='wpchat:px-4 wpchat:py-5 wpchat:md:px-10 wpchat:md:pt-8'>
@@ -186,7 +189,7 @@ export default function FaqCreateEdit({
             />
           </div>
         </div>
-        <div className='wpchat:border wpchat:border-l wpchat:border-gray-200 wpchat:bg-gray-50'>
+        <div className='wpchat:border wpchat:border-s wpchat:border-gray-200 wpchat:bg-gray-50 wpchat:md:sticky wpchat:md:top-[98px] wpchat:md:min-h-[calc(100vh-98px)] wpchat:md:overflow-auto'>
           <TitleDescription
             title={__('Preview', 'smashballoon-wpchat-livechat-customer-support')}
             description={__(
@@ -197,9 +200,11 @@ export default function FaqCreateEdit({
             titleClassName='wpchat:text-lg'
             descriptionClassName='wpchat:text-gray-500 wpchat:mb-1'
           />
-          <EmbeddedFrontend className='wpchat:pl-3' />
+          <EmbeddedFrontend className='wpchat:ps-3' />
         </div>
       </div>
     </PageLayout>
   );
-}
+});
+
+export default FaqCreateEdit;

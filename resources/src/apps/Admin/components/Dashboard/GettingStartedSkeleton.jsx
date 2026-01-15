@@ -24,7 +24,7 @@ export default function GettingStartedSkeleton() {
 
         {/* Video section */}
         <div className='wpchat:relative wpchat:mx-auto wpchat:mb-15 wpchat:max-w-[565px] wpchat:md:mb-15'>
-          <div className='wpchat:absolute wpchat:top-[-30px] wpchat:right-[-90px] wpchat:hidden wpchat:md:block'>
+          <div className='wpchat:absolute wpchat:top-[-30px] wpchat:end-[-90px] wpchat:hidden wpchat:md:block'>
             <SkeletonBlock className='wpchat:h-12 wpchat:w-12 wpchat:rounded' />
           </div>
           <SkeletonBlock className='wpchat:h-72 wpchat:w-full wpchat:rounded' />

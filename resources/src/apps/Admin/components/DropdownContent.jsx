@@ -41,7 +41,7 @@ const DropdownContent = ({ isOpen, onClose, children, className }) => {
           exit={{ opacity: 0, y: -6 }}
           transition={{ duration: 0.2 }}
           className={cn(
-            'wpchat:absolute wpchat:top-full wpchat:left-0 wpchat:z-99 wpchat:mt-2 wpchat:rounded-sm wpchat:border wpchat:border-gray-200 wpchat:bg-gray-50 wpchat:shadow-md',
+            'wpchat:absolute wpchat:top-full wpchat:start-0 wpchat:z-99 wpchat:mt-2 wpchat:rounded-sm wpchat:border wpchat:border-gray-200 wpchat:bg-gray-50 wpchat:shadow-md',
             className,
           )}
         >

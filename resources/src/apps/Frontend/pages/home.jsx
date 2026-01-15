@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Reorder } from 'motion/react';
+import { __ } from '@wordpress/i18n';
 import SvgLoader from '@Components/SvgLoader';
 import ChatFAQ from '@FC/ChatFAQ';
 import ChatSubSection from '@FC/ChatSubSection';
@@ -106,7 +107,11 @@ export default function Home() {
   const botMsg = getInitialMessages(showError, (url) => {
     // Set flag to prevent funnel abandonment logging during platform redirect
     window.wpChatPlatformRedirecting = true;
-    window.location.href = url;
+    window.open(url, '_blank', 'noopener,noreferrer');
+    // Reset after short delay to resume abandonment tracking
+    setTimeout(() => {
+      window.wpChatPlatformRedirecting = false;
+    }, 3000);
   }, availablePlatforms);
 
   const handleChatSectionClick = () => {
@@ -155,7 +160,7 @@ export default function Home() {
         )}
         <SvgLoader
           name='chevronRight'
-          className='wpchat:absolute wpchat:top-1/2 wpchat:right-[12px] wpchat:h-[32px] wpchat:w-[32px] wpchat:-translate-y-1/2 wpchat:cursor-pointer wpchat:fill-widget-icon-1'
+          className='wpchat:absolute wpchat:top-1/2 wpchat:end-[12px] wpchat:h-[32px] wpchat:w-[32px] wpchat:-translate-y-1/2 wpchat:cursor-pointer wpchat:fill-widget-icon-1 wpchat:rtl:rotate-180'
         />
       </ChatSubSection>
     );
@@ -167,9 +172,18 @@ export default function Home() {
   const renderTalkToAi = () => <>talk to ai</>;
 
   const renderWpChatBranding = () => {
+    const brandingUrl = getLocalizeVariables('brandingLogoUrl') || 'https://wpchat.com/?utm_campaign=wpchat-logo&utm_source=wpchat-plugin&utm_medium=wpchat-widget&utm_content=powered-by-wpchat';
+
     return (
-      <div className='wpchat:flex wpchat:items-center wpchat:justify-center wpchat:px-2.5 wpchat:absolute wpchat:bottom-0 wpchat:left-0 wpchat:bg-widget-bg-1 wpchat:w-full wpchat:border-t wpchat:border-widget-border wpchat:backdrop-blur'>
-        <SvgLoader name={wpChatBranding} />
+      <div className='wpchat:flex wpchat:items-center wpchat:justify-center wpchat:px-2.5 wpchat:absolute wpchat:bottom-0 wpchat:start-0 wpchat:bg-widget-bg-1 wpchat:w-full wpchat:border-t wpchat:border-widget-border wpchat:backdrop-blur'>
+        <a
+          href={brandingUrl}
+          target='_blank'
+          rel='noopener noreferrer'
+          aria-label={__('Powered by WPChat - Visit wpchat.com', 'smashballoon-wpchat-livechat-customer-support')}
+        >
+          <SvgLoader name={wpChatBranding} />
+        </a>
       </div>
     );
   };

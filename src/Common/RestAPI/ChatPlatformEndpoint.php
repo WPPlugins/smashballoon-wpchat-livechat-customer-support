@@ -6,7 +6,7 @@ use SmashBalloon\WPChat\Common\Platforms\PlatformFactory;
 use SmashBalloon\WPChat\Common\Services\Database\AgentRoutingService;
 use SmashBalloon\WPChat\Common\Services\SettingsService;
 use SmashBalloon\WPChat\Common\Contracts\ChatPlatformInterface;
-use SmashBalloon\WPChat\Pro\Contracts\AnalyticsServiceInterface;
+use SmashBalloon\WPChat\Common\Contracts\AnalyticsServiceInterface;
 use WP_REST_Request;
 use WP_REST_Response;
 use WP_Error;
@@ -60,7 +60,7 @@ class ChatPlatformEndpoint extends RestEndpoint
 	 * @param PlatformFactory                $platformFactory     The platform factory.
 	 * @param AgentRoutingService            $agentRoutingService The agent routing service.
 	 * @param SettingsService                $settingsService     The settings service.
-	 * @param AnalyticsServiceInterface|null $analyticsService   The analytics service (Pro only).
+	 * @param AnalyticsServiceInterface|null $analyticsService   The analytics service.
 	 */
 	public function __construct(
 		PlatformFactory $platformFactory,

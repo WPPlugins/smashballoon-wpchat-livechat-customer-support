@@ -124,6 +124,27 @@ class SingletonContainer
 			autowire(GateService::class)
 		);
 
+		// Configure Analytics Services
+		// Pro version will override these to include funnel analytics
+		self::$instance->set(
+			\SmashBalloon\WPChat\Common\Contracts\AnalyticsServiceInterface::class,
+			autowire(\SmashBalloon\WPChat\Common\Services\Analytics\AnalyticsService::class)
+		);
+
+		self::$instance->set(
+			\SmashBalloon\WPChat\Common\Contracts\AnalyticsAggregationServiceInterface::class,
+			autowire(\SmashBalloon\WPChat\Common\Services\Analytics\AnalyticsAggregationService::class)
+		);
+
+		// Configure ChatPlatformEndpoint to inject AnalyticsService
+		// This configuration is the same for both Pro and Free versions
+		self::$instance->set(
+			\SmashBalloon\WPChat\Common\RestAPI\ChatPlatformEndpoint::class,
+			autowire(\SmashBalloon\WPChat\Common\RestAPI\ChatPlatformEndpoint::class)
+				->constructorParameter('settingsService', \SmashBalloon\WPChat\Vendor\DI\get(\SmashBalloon\WPChat\Common\Services\SettingsService::class))
+				->constructorParameter('analyticsService', \SmashBalloon\WPChat\Vendor\DI\get(\SmashBalloon\WPChat\Common\Contracts\AnalyticsServiceInterface::class))
+		);
+
 		// Configure CLIService with service dependencies injection (development only)
 		if (class_exists(CLIService::class)) {
 			self::$instance->set(
@@ -185,24 +206,6 @@ class SingletonContainer
 			);
 
 			self::$instance->set(
-				\SmashBalloon\WPChat\Pro\Contracts\AnalyticsServiceInterface::class,
-				autowire(\SmashBalloon\WPChat\Pro\Services\Analytics\AnalyticsService::class)
-			);
-
-			self::$instance->set(
-				\SmashBalloon\WPChat\Pro\Contracts\AnalyticsAggregationServiceInterface::class,
-				autowire(\SmashBalloon\WPChat\Pro\Services\Analytics\AnalyticsAggregationService::class)
-			);
-
-			// Override ChatPlatformEndpoint to inject AnalyticsService in Pro version
-			self::$instance->set(
-				\SmashBalloon\WPChat\Common\RestAPI\ChatPlatformEndpoint::class,
-				autowire(\SmashBalloon\WPChat\Common\RestAPI\ChatPlatformEndpoint::class)
-					->constructorParameter('settingsService', \SmashBalloon\WPChat\Vendor\DI\get(\SmashBalloon\WPChat\Common\Services\SettingsService::class))
-					->constructorParameter('analyticsService', \SmashBalloon\WPChat\Vendor\DI\get(\SmashBalloon\WPChat\Pro\Contracts\AnalyticsServiceInterface::class))
-			);
-
-			self::$instance->set(
 				\SmashBalloon\WPChat\Pro\Contracts\FunnelsRepositoryInterface::class,
 				autowire(\SmashBalloon\WPChat\Pro\Repositories\FunnelsRepository::class)
 			);
@@ -210,6 +213,23 @@ class SingletonContainer
 			self::$instance->set(
 				\SmashBalloon\WPChat\Pro\Contracts\FunnelsServiceInterface::class,
 				autowire(\SmashBalloon\WPChat\Pro\Services\Database\FunnelsService::class)
+			);
+
+			// Configure FunnelAnalyticsRepository for Pro version
+			self::$instance->set(
+				\SmashBalloon\WPChat\Pro\Repositories\FunnelAnalyticsRepository::class,
+				autowire(\SmashBalloon\WPChat\Pro\Repositories\FunnelAnalyticsRepository::class)
+			);
+
+			// Override Analytics Services with Pro versions that include funnel analytics
+			self::$instance->set(
+				\SmashBalloon\WPChat\Common\Contracts\AnalyticsServiceInterface::class,
+				autowire(\SmashBalloon\WPChat\Pro\Services\Analytics\AnalyticsService::class)
+			);
+
+			self::$instance->set(
+				\SmashBalloon\WPChat\Common\Contracts\AnalyticsAggregationServiceInterface::class,
+				autowire(\SmashBalloon\WPChat\Pro\Services\Analytics\AnalyticsAggregationService::class)
 			);
 		} else {
 			// Free version needs the common MigratorService

@@ -70,7 +70,7 @@ function SystemInfo({ className }) {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.2 }}
-                className='wpchat:pointer-events-none wpchat:absolute wpchat:right-0 wpchat:bottom-0 wpchat:left-0 wpchat:h-12 wpchat:bg-gradient-to-t wpchat:from-white wpchat:to-transparent'
+                className='wpchat:pointer-events-none wpchat:absolute wpchat:end-0 wpchat:bottom-0 wpchat:start-0 wpchat:h-12 wpchat:bg-gradient-to-t wpchat:from-white wpchat:to-transparent'
               />
             )}
           </AnimatePresence>

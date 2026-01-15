@@ -1,5 +1,6 @@
 import React from 'react';
 import * as ScrollArea from '@radix-ui/react-scroll-area';
+import { useRTL } from '@Hooks/useRTL';
 
 /**
  * ScrollableSection component provides a scrollable container for its children.
@@ -11,8 +12,10 @@ import * as ScrollArea from '@radix-ui/react-scroll-area';
  * @returns {JSX.Element} The rendered ScrollableSection component.
  */
 export default function ScrollableSection({ children }) {
+  const isRTL = useRTL();
+
   return (
-    <ScrollArea.Root className='wpchat:h-full wpchat:overflow-hidden'>
+    <ScrollArea.Root dir={isRTL ? 'rtl' : 'ltr'} className='wpchat:h-full wpchat:overflow-hidden'>
       <ScrollArea.Viewport className='wpchat-viewport wpchat:h-full wpchat:w-full'>
         <section className='wpchat:flex wpchat:flex-col wpchat:space-y-4'>{children}</section>
       </ScrollArea.Viewport>

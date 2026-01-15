@@ -12,6 +12,7 @@ import { useMenuStore } from '@DataStore/Customizer/menuStore';
 import { useChatStore } from '@FDataStore/Chat/chatStore';
 import { cn } from '@Utils/cn';
 import { isPro } from '@Utils/isPro';
+import { useRTL } from '@Hooks/useRTL';
 
 /**
  * DrillMenu component displays a hierarchical drill-down menu interface.
@@ -27,6 +28,7 @@ export const DrillMenu = ({ data, className }) => {
   const location = useLocation();
   const { stack, push, pop, direction, reset } = useMenuStore();
   const current = stack[stack.length - 1] || { title: '', children: data };
+  const isRTL = useRTL();
 
   const [items, setItems] = useState(current.children || []);
   const [isUpgradeDialogOpen, setIsUpgradeDialogOpen] = useState(false);
@@ -145,7 +147,7 @@ export const DrillMenu = ({ data, className }) => {
     <div
       key={key}
       className={cn(
-        'wpchat:px-4 wpchat:py-2 wpchat:pt-8 wpchat:pb-2 wpchat:pl-5 wpchat:text-xs wpchat:font-semibold wpchat:text-gray-700 wpchat:uppercase',
+        'wpchat:px-4 wpchat:py-2 wpchat:pt-8 wpchat:pb-2 wpchat:ps-5 wpchat:text-xs wpchat:font-semibold wpchat:text-gray-700 wpchat:uppercase',
         item.borderBottom && 'wpchat:border-border wpchat:border-b wpchat:border-gray-300',
       )}
     >
@@ -165,7 +167,7 @@ export const DrillMenu = ({ data, className }) => {
           )}
         >
           {item.title}
-          {isMenuLocked && <SvgLoader name='lockedBadgeText' className="wpchat:ml-1.5" />}
+          {isMenuLocked && <SvgLoader name='lockedBadgeText' className="wpchat:ms-1.5" />}
         </span>
       </>
     );
@@ -179,7 +181,7 @@ export const DrillMenu = ({ data, className }) => {
       <Reorder.Item
         key={key}
         value={item}
-        className='wpchat:mb-0 wpchat:relative wpchat:flex wpchat:cursor-move wpchat:items-center wpchat:justify-between wpchat:py-2.5 wpchat:pr-3 wpchat:pl-5 wpchat:hover:bg-gray-50'
+        className='wpchat:mb-0 wpchat:relative wpchat:flex wpchat:cursor-move wpchat:items-center wpchat:justify-between wpchat:py-2.5 wpchat:pe-3 wpchat:ps-5 wpchat:hover:bg-gray-50'
         onDragStart={(event) => {
           if (isDragLocked) {
             event.preventDefault();
@@ -219,7 +221,7 @@ export const DrillMenu = ({ data, className }) => {
           }
         }}
       >
-        <div className='wpchat:pr-2.5'>
+        <div className='wpchat:pe-2.5'>
           <SvgLoader name='drag' className='wpchat:h-3 wpchat:w-1.5' />
         </div>
         <button
@@ -247,7 +249,7 @@ export const DrillMenu = ({ data, className }) => {
             />
           )}
         </button>
-        <div className='wpchat:flex wpchat:flex-1 wpchat:items-center wpchat:gap-2 wpchat:pl-3'>
+        <div className='wpchat:flex wpchat:flex-1 wpchat:items-center wpchat:gap-2 wpchat:ps-3'>
           {renderIconLabel(item)}
         </div>
         <div className='wpchat:flex wpchat:items-center wpchat:gap-3'>
@@ -264,7 +266,7 @@ export const DrillMenu = ({ data, className }) => {
               }}
               className='wpchat:cursor-pointer'
             >
-              <SvgLoader name='chevronRight' />
+              <SvgLoader name='chevronRight' className='wpchat:rtl:rotate-180' />
             </button>
           )}
         </div>
@@ -278,10 +280,10 @@ export const DrillMenu = ({ data, className }) => {
       <div
         key={key}
          className={cn(
-          'wpchat:relative wpchat:flex wpchat:w-full wpchat:items-center wpchat:justify-between wpchat:py-2.5 wpchat:text-left wpchat:hover:bg-gray-50',
-          item?.draggable !== false 
-            ? 'wpchat:px-5 wpchat:cursor-pointer' 
-            : 'wpchat:px-9 wpchat:pr-3'
+          'wpchat:relative wpchat:flex wpchat:w-full wpchat:items-center wpchat:justify-between wpchat:py-2.5 wpchat:text-start wpchat:hover:bg-gray-50',
+          item?.draggable !== false
+            ? 'wpchat:px-5 wpchat:cursor-pointer'
+            : 'wpchat:px-9 wpchat:pe-3'
         )}
         onClick={() => {
           if (isMenuLocked) {
@@ -296,7 +298,7 @@ export const DrillMenu = ({ data, className }) => {
         {item?.sortable && (
           <>
           {item?.draggable !== false &&  (
-              <div className='wpchat:pr-2.5'>
+              <div className='wpchat:pe-2.5'>
               <SvgLoader name='drag' className='wpchat:h-3 wpchat:w-1.5' />
             </div>
           )}
@@ -333,14 +335,14 @@ export const DrillMenu = ({ data, className }) => {
         <div
           className={cn(
             'wpchat:flex wpchat:items-center',
-            item?.sortable ? 'wpchat:flex-1 wpchat:gap-2 wpchat:pl-3' : 'wpchat:gap-3',
+            item?.sortable ? 'wpchat:flex-1 wpchat:gap-2 wpchat:ps-3' : 'wpchat:gap-3',
           )}
         >
           {renderIconLabel(item)}
         </div>
         {item?.sortable && (item?.children || item?.component) && (
           <>
-            <SvgLoader name='chevronRight' />
+            <SvgLoader name='chevronRight' className='wpchat:rtl:rotate-180' />
           </>
         )}
       </div>
@@ -350,22 +352,27 @@ export const DrillMenu = ({ data, className }) => {
   const renderLink = (item, key) => (
     <div
       key={key}
-      className='wpchat:w-full wpchat:px-4 wpchat:py-3 wpchat:text-left wpchat:hover:bg-gray-50'
+      className='wpchat:w-full wpchat:px-4 wpchat:py-3 wpchat:text-start wpchat:hover:bg-gray-50'
     >
       <button
         onClick={item.onClick}
-        className='text-left wpchat:flex wpchat:w-full wpchat:items-center wpchat:gap-2'
+        className='text-start wpchat:flex wpchat:w-full wpchat:items-center wpchat:gap-2'
       >
         {renderIconLabel(item)}
       </button>
     </div>
   );
 
+  // RTL-aware slide directions
+  const getSlideX = (ltrValue) => isRTL ? (ltrValue === '100%' ? '-100%' : '100%') : ltrValue;
+
   const variants = {
     initial: (dir) => ({
       // Always slide from left on initial mount or when reopening menu
       // Otherwise maintain drill behavior for navigation
-      x: isInitialMount ? '-100%' : (dir === 'forward' ? '100%' : '-100%'),
+      x: isInitialMount
+        ? getSlideX('-100%')
+        : (dir === 'forward' ? getSlideX('100%') : getSlideX('-100%')),
       opacity: 0.5,
     }),
     animate: {
@@ -379,7 +386,7 @@ export const DrillMenu = ({ data, className }) => {
       },
     },
     exit: (dir) => ({
-      x: dir === 'forward' ? '-100%' : '100%',
+      x: dir === 'forward' ? getSlideX('-100%') : getSlideX('100%'),
       opacity: 0.5,
       transition: {
         duration: 0.4,
@@ -404,7 +411,7 @@ export const DrillMenu = ({ data, className }) => {
           animate='animate'
           exit='exit'
           transition={{ duration: 0.3, ease: 'easeInOut' }}
-          className='wpchat:absolute wpchat:top-0 wpchat:left-0 wpchat:h-full wpchat:w-full wpchat:overflow-y-auto wpchat:bg-white wpchat:pt-4'
+          className='wpchat:absolute wpchat:top-0 wpchat:start-0 wpchat:h-full wpchat:w-full wpchat:overflow-y-auto wpchat:bg-white wpchat:pt-4'
         >
           {stack.length > 0 && (
             <div className='wpchat:border-b wpchat:border-gray-200 wpchat:px-5 wpchat:pt-6 wpchat:pb-8'>
@@ -414,7 +421,7 @@ export const DrillMenu = ({ data, className }) => {
               >
                 <SvgLoader
                   name='chevronLeft'
-                  className='wpchat:h-[1.2em] wpchat:w-[1.2em] wpchat:pr-0.5'
+                  className='wpchat:h-[1.2em] wpchat:w-[1.2em] wpchat:pe-0.5 wpchat:rtl:rotate-180'
                 />
                 {__('Back', 'smashballoon-wpchat-livechat-customer-support')}
               </button>

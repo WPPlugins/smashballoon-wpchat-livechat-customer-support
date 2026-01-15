@@ -60,7 +60,7 @@ function VisibilityTabs({ value, onChange }) {
               id={id}
               className={twMerge(
                 clsx(
-                  'wpchat:border-gray-200 wpchat:relative wpchat:cursor-pointer wpchat:rounded-lg wpchat:border wpchat:bg-white wpchat:py-5 wpchat:pr-5 wpchat:pl-13 wpchat:shadow-md',
+                  'wpchat:border-gray-200 wpchat:relative wpchat:cursor-pointer wpchat:rounded-lg wpchat:border wpchat:bg-white wpchat:py-5 wpchat:pe-5 wpchat:ps-13 wpchat:shadow-md',
                   {
                     'wpchat:border-wp-light-blue-500': id === tab,
                   },
@@ -70,7 +70,7 @@ function VisibilityTabs({ value, onChange }) {
               <span
                 className={twMerge(
                   clsx(
-                    'wpchat:border-gray-500 wpchat:absolute wpchat:top-6 wpchat:left-5 wpchat:h-4 wpchat:w-4 wpchat:rounded-full wpchat:border',
+                    'wpchat:border-gray-500 wpchat:absolute wpchat:top-6 wpchat:start-5 wpchat:h-4 wpchat:w-4 wpchat:rounded-full wpchat:border',
                     {
                       'wpchat:border-wp-light-blue-500 wpchat:border-5': id === tab,
                     },
