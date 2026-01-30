@@ -140,6 +140,16 @@ const useFaqsStore = create((set, get) => ({
 
   getSearchError: () => {
     return get().searchError;
+  },
+
+  // Reset cache to force reload - used by Admin store when FAQs are modified
+  resetCache: () => {
+    set({
+      initialLoadComplete: false,
+      faqs: [],
+      totalFaqs: 0,
+      currentPage: 1
+    });
   }
 }));
 

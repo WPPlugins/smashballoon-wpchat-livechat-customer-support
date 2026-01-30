@@ -20,9 +20,9 @@ export default function PlatformCoverageWarning({ enabledPlatforms }) {
       return;
     }
 
-    // Get list of enabled platform slugs
+    // Get list of enabled platform slugs (handle new format: { enabled: boolean, value: string })
     const enabledPlatformSlugs = Object.keys(enabledPlatforms).filter(
-      (platform) => enabledPlatforms[platform] === true
+      (platform) => enabledPlatforms[platform]?.enabled === true
     );
 
     if (enabledPlatformSlugs.length === 0) {

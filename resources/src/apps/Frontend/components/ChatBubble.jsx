@@ -1,8 +1,38 @@
 import React from 'react';
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
+import { createInterpolateElement } from '@wordpress/element';
 import SvgLoader from '@Components/SvgLoader';
+import RedirectMsg from '@FC/RedirectMsg';
 import { useChatStore } from '@FDataStore/Chat/chatStore';
 import { getCurrentTime } from '@Utils/getCurrentTime';
+
+/**
+ * FallbackLink component for "Did not redirect?" message.
+ * Reconstructed from stored data.
+ */
+function FallbackLink({ platformName, link }) {
+  return (
+    <div>
+      {createInterpolateElement(
+        sprintf(
+          /* translators: %s: platform name (e.g., "WhatsApp", "Messenger") */
+          __('Did not redirect? <a>Click here</a> to go to %s manually.', 'smashballoon-wpchat-livechat-customer-support'),
+          platformName
+        ),
+        {
+          a: (
+            <a
+              href={link}
+              target='_blank'
+              rel='noopener noreferrer'
+              className='wpchat:text-widget-accent-1 wpchat:underline'
+            />
+          ),
+        }
+      )}
+    </div>
+  );
+}
 
 /**
  * ChatBubble component represents an individual chat message bubble.
@@ -20,10 +50,21 @@ function ChatBubble({ msg, setChatMessages }) {
   if (!msg) return null;
 
   // Ensure showMsgOption is always defined
-  const { message, optionsList, messageType, images, verifiedQuote } = msg;
+  const { message, optionsList, messageType, images, verifiedQuote, displayTime: storedDisplayTime, type, data } = msg;
   const showOptions = msg.showMsgOption ?? true;
 
   const name = messageType === 'receive' ? chatbotName : __('You', 'smashballoon-wpchat-livechat-customer-support');
+
+  // Use stored displayTime if available, otherwise fall back to current time
+  const displayTime = storedDisplayTime || getCurrentTime();
+
+  // Determine the message content based on type
+  let messageContent = message;
+  if (type === 'redirect' && data) {
+    messageContent = <RedirectMsg {...data} />;
+  } else if (type === 'fallback_link' && data) {
+    messageContent = <FallbackLink {...data} />;
+  }
   const isImage =
     /\.(png|jpe?g|gif|webp|bmp|ico)$/i.test(chatbotAvatar) ||
     /^data:image\/(png|jpe?g|gif|webp|bmp|ico);base64,/.test(chatbotAvatar);
@@ -71,14 +112,14 @@ function ChatBubble({ msg, setChatMessages }) {
             {name}
           </span>
         )}
-        {getCurrentTime && (
+        {displayTime && (
           <span className='wpchat:text-1 wpchat:text-sm wpchat:text-widget-bubble-time'>
-            {getCurrentTime()}
+            {displayTime}
           </span>
         )}
       </div>
 
-      {message && (
+      {(message || type) && (
         <div
           className={`wpchat:rounded-2xl wpchat:px-3 wpchat:py-2 wpchat:text-base wpchat:break-words wpchat:whitespace-pre-line ${
             messageType === 'receive'
@@ -86,7 +127,7 @@ function ChatBubble({ msg, setChatMessages }) {
               : 'wpchat:bg-widget-send-bg wpchat:text-widget-send-text'
           }`}
         >
-          {message}
+          {messageContent}
           {images?.map(
             (image, index) =>
               image?.trim() && (

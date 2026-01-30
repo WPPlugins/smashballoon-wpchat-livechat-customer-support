@@ -73,6 +73,7 @@ const initialState = {
   reorder: false, // Flag to control reordering (disabled in frontend/preview, enabled in customizer)
   availablePlatforms: null, // Cached list of platforms with agent coverage
   platformsLoading: true, // Loading state for platforms
+  widgetHeight: null, // Dynamic widget height calculated by child components
   isRTL: false, // RTL direction flag for Shadow DOM
 };
 
@@ -148,6 +149,7 @@ export const useChatStore = create((set) => ({
   setReorder: (flag) => set({ reorder: flag }),
   setAvailablePlatforms: (platforms) => set({ availablePlatforms: platforms }),
   setPlatformsLoading: (loading) => set({ platformsLoading: loading }),
+  setWidgetHeight: (height) => set({ widgetHeight: height }),
   setIsRTL: (flag) => set({ isRTL: flag }),
 
   /**
@@ -180,7 +182,8 @@ export const useChatStore = create((set) => ({
       // Fall back to showing platforms from settings
       const settings = useSettingsStore.getState().settings;
       const enabledPlatforms = settings?.agentSettings?.platforms || {};
-      const fallbackPlatforms = Object.keys(enabledPlatforms).filter(p => enabledPlatforms[p]);
+      // Handle new format: { enabled: boolean, value: string }
+      const fallbackPlatforms = Object.keys(enabledPlatforms).filter(p => enabledPlatforms[p]?.enabled);
       const platforms = fallbackPlatforms.length > 0 ? fallbackPlatforms : ['whatsapp'];
 
       set({ availablePlatforms: platforms, platformsLoading: false });

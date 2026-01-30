@@ -8,7 +8,6 @@ use SmashBalloon\WPChat\Vendor\DI\Definition\Definition;
  * Reads DI definitions from a file returning a PHP array.
  *
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
- * @internal
  */
 class DefinitionFile extends DefinitionArray
 {
@@ -21,12 +20,12 @@ class DefinitionFile extends DefinitionArray
         // Lazy-loading to improve performances
         parent::__construct([], $autowiring);
     }
-    public function getDefinition(string $name) : ?Definition
+    public function getDefinition(string $name): ?Definition
     {
         $this->initialize();
         return parent::getDefinition($name);
     }
-    public function getDefinitions() : array
+    public function getDefinitions(): array
     {
         $this->initialize();
         return parent::getDefinitions();
@@ -34,13 +33,13 @@ class DefinitionFile extends DefinitionArray
     /**
      * Lazy-loading of the definitions.
      */
-    private function initialize() : void
+    private function initialize(): void
     {
         if ($this->initialized === \true) {
             return;
         }
-        $definitions = (require $this->file);
-        if (!\is_array($definitions)) {
+        $definitions = require $this->file;
+        if (!is_array($definitions)) {
             throw new \Exception("File {$this->file} should return an array of definitions");
         }
         $this->addDefinitions($definitions);

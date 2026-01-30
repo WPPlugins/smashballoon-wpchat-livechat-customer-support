@@ -1,12 +1,12 @@
 import React from 'react';
 import { twMerge } from 'tailwind-merge';
 
-const Step = ({ title, description, children, bodyClassName = '', contentClassName = '', containerClassName = '' }) => {
+const Step = ({ title, description, children, bodyClassName = '', contentClassName = '', containerClassName = '', titleClassName = '' }) => {
   return (
     <div className={twMerge('wpchat:w-full wpchat:rounded-lg wpchat:bg-white wpchat:shadow-lg wpchat:border wpchat:border-gray-100', containerClassName)}>
       <div className={twMerge('wpchat:px-6 wpchat:pt-5', bodyClassName)}>
         {(title || description) && (
-          <div className='wpchat:mb-8'>
+          <div className={twMerge('wpchat:mb-8', titleClassName)}>
             {title && (
               <h1 className='wpchat:my-0 wpchat:text-lg wpchat:leading-[160%] wpchat:font-semibold wpchat:text-gray-900'>
                 {title}

@@ -27,13 +27,7 @@ export default function Dashboard() {
         <ProLicenseNotice />
         <OverviewCard />
         <FeatureCards />
-          <Suspense
-            fallback={
-              <div>
-                {__('Loading Analytics Dashboard...', 'smashballoon-wpchat-livechat-customer-support')}
-              </div>
-            }
-          >
+          <Suspense>
             <AnalyticsDashboard />
           </Suspense>
       </PageLayout>

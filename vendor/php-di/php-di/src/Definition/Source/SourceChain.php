@@ -9,7 +9,6 @@ use SmashBalloon\WPChat\Vendor\DI\Definition\ExtendsPreviousDefinition;
  * Manages a chain of other definition sources.
  *
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
- * @internal
  */
 class SourceChain implements DefinitionSource, MutableDefinitionSource
 {
@@ -24,9 +23,9 @@ class SourceChain implements DefinitionSource, MutableDefinitionSource
      * @param int $startIndex Use this parameter to start looking from a specific
      *                        point in the source chain.
      */
-    public function getDefinition(string $name, int $startIndex = 0) : ?Definition
+    public function getDefinition(string $name, int $startIndex = 0): ?Definition
     {
-        $count = \count($this->sources);
+        $count = count($this->sources);
         for ($i = $startIndex; $i < $count; ++$i) {
             $source = $this->sources[$i];
             $definition = $source->getDefinition($name);
@@ -39,15 +38,15 @@ class SourceChain implements DefinitionSource, MutableDefinitionSource
         }
         return null;
     }
-    public function getDefinitions() : array
+    public function getDefinitions(): array
     {
-        $allDefinitions = \array_merge(...\array_map(fn($source) => $source->getDefinitions(), $this->sources));
+        $allDefinitions = array_merge(...array_map(fn($source) => $source->getDefinitions(), $this->sources));
         /** @var string[] $allNames */
-        $allNames = \array_keys($allDefinitions);
-        $allValues = \array_filter(\array_map(fn($name) => $this->getDefinition($name), $allNames));
-        return \array_combine($allNames, $allValues);
+        $allNames = array_keys($allDefinitions);
+        $allValues = array_filter(array_map(fn($name) => $this->getDefinition($name), $allNames));
+        return array_combine($allNames, $allValues);
     }
-    public function addDefinition(Definition $definition) : void
+    public function addDefinition(Definition $definition): void
     {
         if (!$this->mutableSource) {
             throw new \LogicException("The container's definition source has not been initialized correctly");
@@ -64,9 +63,9 @@ class SourceChain implements DefinitionSource, MutableDefinitionSource
             $definition->setExtendedDefinition($subDefinition);
         }
     }
-    public function setMutableDefinitionSource(MutableDefinitionSource $mutableSource) : void
+    public function setMutableDefinitionSource(MutableDefinitionSource $mutableSource): void
     {
         $this->mutableSource = $mutableSource;
-        \array_unshift($this->sources, $mutableSource);
+        array_unshift($this->sources, $mutableSource);
     }
 }

@@ -11,7 +11,6 @@ use SmashBalloon\WPChat\Vendor\DI\Definition\ObjectDefinition\PropertyInjection;
  * Helps defining how to create an instance of a class.
  *
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
- * @internal
  */
 class CreateDefinitionHelper implements DefinitionHelper
 {
@@ -47,7 +46,7 @@ class CreateDefinitionHelper implements DefinitionHelper
      *
      * @return $this
      */
-    public function lazy() : self
+    public function lazy(): self
     {
         $this->lazy = \true;
         return $this;
@@ -62,7 +61,7 @@ class CreateDefinitionHelper implements DefinitionHelper
      *
      * @return $this
      */
-    public function constructor(mixed ...$parameters) : self
+    public function constructor(mixed ...$parameters): self
     {
         $this->constructor = $parameters;
         return $this;
@@ -75,7 +74,7 @@ class CreateDefinitionHelper implements DefinitionHelper
      *
      * @return $this
      */
-    public function property(string $property, mixed $value) : self
+    public function property(string $property, mixed $value): self
     {
         $this->properties[$property] = $value;
         return $this;
@@ -94,7 +93,7 @@ class CreateDefinitionHelper implements DefinitionHelper
      *
      * @return $this
      */
-    public function method(string $method, mixed ...$parameters) : self
+    public function method(string $method, mixed ...$parameters): self
     {
         if (!isset($this->methods[$method])) {
             $this->methods[$method] = [];
@@ -102,7 +101,7 @@ class CreateDefinitionHelper implements DefinitionHelper
         $this->methods[$method][] = $parameters;
         return $this;
     }
-    public function getDefinition(string $entryName) : ObjectDefinition
+    public function getDefinition(string $entryName): ObjectDefinition
     {
         $class = $this::DEFINITION_CLASS;
         /** @var ObjectDefinition $definition */
@@ -138,17 +137,17 @@ class CreateDefinitionHelper implements DefinitionHelper
      *
      * @throws InvalidDefinition
      */
-    private function fixParameters(ObjectDefinition $definition, string $method, array $parameters) : array
+    private function fixParameters(ObjectDefinition $definition, string $method, array $parameters): array
     {
         $fixedParameters = [];
         foreach ($parameters as $index => $parameter) {
             // Parameter indexed by the parameter name, we reindex it with its position
-            if (\is_string($index)) {
+            if (is_string($index)) {
                 $callable = [$definition->getClassName(), $method];
                 try {
                     $reflectionParameter = new \ReflectionParameter($callable, $index);
                 } catch (\ReflectionException $e) {
-                    throw InvalidDefinition::create($definition, \sprintf("Parameter with name '%s' could not be found. %s.", $index, $e->getMessage()));
+                    throw InvalidDefinition::create($definition, sprintf("Parameter with name '%s' could not be found. %s.", $index, $e->getMessage()));
                 }
                 $index = $reflectionParameter->getPosition();
             }

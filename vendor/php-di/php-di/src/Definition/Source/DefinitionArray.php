@@ -8,7 +8,6 @@ use SmashBalloon\WPChat\Vendor\DI\Definition\Definition;
  * Reads DI definitions from a PHP array.
  *
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
- * @internal
  */
 class DefinitionArray implements DefinitionSource, MutableDefinitionSource
 {
@@ -33,7 +32,7 @@ class DefinitionArray implements DefinitionSource, MutableDefinitionSource
     /**
      * @param array $definitions DI definitions in a PHP array indexed by the definition name.
      */
-    public function addDefinitions(array $definitions) : void
+    public function addDefinitions(array $definitions): void
     {
         if (isset($definitions[0])) {
             throw new \Exception('The PHP-DI definition is not indexed by an entry name in the definition array');
@@ -44,16 +43,16 @@ class DefinitionArray implements DefinitionSource, MutableDefinitionSource
         // Clear cache
         $this->wildcardDefinitions = null;
     }
-    public function addDefinition(Definition $definition) : void
+    public function addDefinition(Definition $definition): void
     {
         $this->definitions[$definition->getName()] = $definition;
         // Clear cache
         $this->wildcardDefinitions = null;
     }
-    public function getDefinition(string $name) : ?Definition
+    public function getDefinition(string $name): ?Definition
     {
         // Look for the definition by name
-        if (\array_key_exists($name, $this->definitions)) {
+        if (array_key_exists($name, $this->definitions)) {
             $definition = $this->definitions[$name];
             return $this->normalizer->normalizeRootDefinition($definition, $name);
         }
@@ -61,7 +60,7 @@ class DefinitionArray implements DefinitionSource, MutableDefinitionSource
         if ($this->wildcardDefinitions === null) {
             $this->wildcardDefinitions = [];
             foreach ($this->definitions as $key => $definition) {
-                if (\str_contains($key, self::WILDCARD)) {
+                if (str_contains($key, self::WILDCARD)) {
                     $this->wildcardDefinitions[$key] = $definition;
                 }
             }
@@ -69,21 +68,21 @@ class DefinitionArray implements DefinitionSource, MutableDefinitionSource
         // Look in wildcards definitions
         foreach ($this->wildcardDefinitions as $key => $definition) {
             // Turn the pattern into a regex
-            $key = \preg_quote($key, '#');
-            $key = '#^' . \str_replace('\\' . self::WILDCARD, self::WILDCARD_PATTERN, $key) . '#';
-            if (\preg_match($key, $name, $matches) === 1) {
-                \array_shift($matches);
+            $key = preg_quote($key, '#');
+            $key = '#^' . str_replace('\\' . self::WILDCARD, self::WILDCARD_PATTERN, $key) . '#';
+            if (preg_match($key, $name, $matches) === 1) {
+                array_shift($matches);
                 return $this->normalizer->normalizeRootDefinition($definition, $name, $matches);
             }
         }
         return null;
     }
-    public function getDefinitions() : array
+    public function getDefinitions(): array
     {
         // Return all definitions except wildcard definitions
         $definitions = [];
         foreach ($this->definitions as $key => $definition) {
-            if (!\str_contains($key, self::WILDCARD)) {
+            if (!str_contains($key, self::WILDCARD)) {
                 $definitions[$key] = $definition;
             }
         }

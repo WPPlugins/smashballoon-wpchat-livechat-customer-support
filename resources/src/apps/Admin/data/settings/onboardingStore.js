@@ -5,7 +5,12 @@ import { isPro } from '@Utils/isPro';
 
 const useOnboardingStore = create((set, get) => ({
   // Simple draft state
-  whatsAppPhoneNumber: '',
+  agentPlatforms: {
+    whatsapp: { enabled: false, value: '' },
+    instagram: { enabled: false, value: '' },
+    telegram: { enabled: false, value: '' },
+    messenger: { enabled: false, value: '' }
+  },
   selectedTheme: null,
   visibilitySettings: {
     mode: 'include',
@@ -56,8 +61,15 @@ const useOnboardingStore = create((set, get) => ({
     try {
       const settings = await get().fetchSettings();
       if (settings) {
+        const agentPlatforms = settings.agentSettings?.platforms || {
+          whatsapp: { enabled: false, value: '' },
+          instagram: { enabled: false, value: '' },
+          telegram: { enabled: false, value: '' },
+          messenger: { enabled: false, value: '' }
+        };
+
         set({
-          whatsAppPhoneNumber: settings.whatsAppPhoneNumber || '',
+          agentPlatforms,
           selectedTheme: settings.customizerSettings?.theme || null,
           visibilitySettings: settings.visibilitySettings || get().visibilitySettings,
           // Get license key from license store
@@ -76,8 +88,18 @@ const useOnboardingStore = create((set, get) => ({
     const state = get();
     // Merge with existing customizerSettings to preserve other values
     const existingCustomizerSettings = state.settings?.customizerSettings || {};
+    const existingAgentSettings = state.settings?.agentSettings || {};
+
+    // Merge agent platforms into agentSettings.platforms
+    // Deep merge to preserve platforms not in onboarding flow (e.g., Pro platforms)
+    const existingPlatforms = existingAgentSettings.platforms || {};
+    const updatedAgentPlatforms = { ...existingPlatforms, ...state.agentPlatforms };
+
     return {
-      whatsAppPhoneNumber: state.whatsAppPhoneNumber,
+      agentSettings: {
+        ...existingAgentSettings,
+        platforms: updatedAgentPlatforms
+      },
       customizerSettings: {
         ...existingCustomizerSettings,
         theme: state.selectedTheme

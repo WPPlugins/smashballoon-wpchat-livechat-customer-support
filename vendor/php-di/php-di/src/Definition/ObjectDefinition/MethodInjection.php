@@ -8,7 +8,6 @@ use SmashBalloon\WPChat\Vendor\DI\Definition\Definition;
  * Describe an injection in an object method.
  *
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
- * @internal
  */
 class MethodInjection implements Definition
 {
@@ -18,47 +17,47 @@ class MethodInjection implements Definition
     public function __construct(private string $methodName, private array $parameters = [])
     {
     }
-    public static function constructor(array $parameters = []) : self
+    public static function constructor(array $parameters = []): self
     {
         return new self('__construct', $parameters);
     }
-    public function getMethodName() : string
+    public function getMethodName(): string
     {
         return $this->methodName;
     }
     /**
      * @return mixed[]
      */
-    public function getParameters() : array
+    public function getParameters(): array
     {
         return $this->parameters;
     }
     /**
      * Replace the parameters of the definition by a new array of parameters.
      */
-    public function replaceParameters(array $parameters) : void
+    public function replaceParameters(array $parameters): void
     {
         $this->parameters = $parameters;
     }
-    public function merge(self $definition) : void
+    public function merge(self $definition): void
     {
         // In case of conflicts, the current definition prevails.
         $this->parameters += $definition->parameters;
     }
-    public function getName() : string
+    public function getName(): string
     {
         return '';
     }
-    public function setName(string $name) : void
+    public function setName(string $name): void
     {
         // The name does not matter for method injections
     }
-    public function replaceNestedDefinitions(callable $replacer) : void
+    public function replaceNestedDefinitions(callable $replacer): void
     {
-        $this->parameters = \array_map($replacer, $this->parameters);
+        $this->parameters = array_map($replacer, $this->parameters);
     }
-    public function __toString() : string
+    public function __toString(): string
     {
-        return \sprintf('method(%s)', $this->methodName);
+        return sprintf('method(%s)', $this->methodName);
     }
 }

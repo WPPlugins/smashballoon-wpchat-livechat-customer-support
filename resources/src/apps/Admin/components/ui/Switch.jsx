@@ -1,6 +1,9 @@
-import React from 'react';
-import { Switch as AriaSwitch } from 'react-aria-components';
+import { __ } from '@wordpress/i18n';
+import { Switch as AriaSwitch, TooltipTrigger, Button as RACButton } from 'react-aria-components';
 import { tv } from 'tailwind-variants';
+import SvgLoader from '@Components/SvgLoader';
+import { cn } from '@Utils/cn';
+import { Tooltip } from './Tooltip';
 import { composeTailwindRenderProps, focusRing } from './utils';
 
 const track = tv({
@@ -37,23 +40,90 @@ const handle = tv({
   },
 });
 
-export function Switch({ children, ...props }) {
+function SwitchTrack({ renderProps, tooltip, tooltipPlacement = 'top', onToggle, isDisabled }) {
+  const trackElement = (
+    <div className={cn(track(renderProps), 'wpchat:mt-0.5', isDisabled && 'wpchat:cursor-not-allowed')}>
+      <span className={handle(renderProps)} />
+    </div>
+  );
+
+  if (!tooltip) return trackElement;
+
+  return (
+    <TooltipTrigger delay={0}>
+      <RACButton
+        aria-label={__('Toggle switch', 'smashballoon-wpchat-livechat-customer-support')}
+        className={cn("wpchat:bg-transparent wpchat:border-none wpchat:p-0 wpchat:outline-none", isDisabled && "wpchat:cursor-not-allowed")}
+        onPress={() => !isDisabled && onToggle(!renderProps.isSelected)}
+        excludeFromTabOrder={isDisabled}
+      >
+        {trackElement}
+      </RACButton>
+      <Tooltip placement={tooltipPlacement}>{tooltip}</Tooltip>
+    </TooltipTrigger>
+  );
+}
+
+export function Switch({ children, iconName, iconNameOn, iconClassName, align = 'right', tooltip, tooltipPlacement, onChange, isDisabled, ...props }) {
+  const isRightAligned = align === 'right';
+
+  const renderContent = (renderProps) => {
+    const currentIconName = iconNameOn && renderProps.isSelected ? iconNameOn : iconName;
+    const icon = currentIconName && (
+      <SvgLoader
+        name={currentIconName}
+        className={cn(
+          'wpchat:shrink-0 wpchat:mt-0.5',
+          isRightAligned ? 'wpchat:h-[1.4em] wpchat:w-[1.4em]' : 'wpchat:h-[1.5em] wpchat:w-[1.5em]',
+          iconClassName
+        )}
+      />
+    );
+
+    const label = (
+      <span className={cn('wpchat:flex wpchat:gap-3', isRightAligned ? 'wpchat:items-start' : 'wpchat:items-center')}>
+        {icon}
+        {children}
+      </span>
+    );
+
+    const trackComponent = (
+      <SwitchTrack
+        renderProps={renderProps}
+        tooltip={tooltip}
+        tooltipPlacement={tooltipPlacement}
+        onToggle={onChange}
+        isDisabled={isDisabled}
+      />
+    );
+
+    return isRightAligned ? (
+      <>
+        {label}
+        {trackComponent}
+      </>
+    ) : (
+      <>
+        {trackComponent}
+        {label}
+      </>
+    );
+  };
+
   return (
     <AriaSwitch
       {...props}
+      onChange={onChange}
+      isDisabled={isDisabled}
       className={composeTailwindRenderProps(
         props.className,
-        'wpchat:group disabled:wpchat:text-gray-300 forced-colors:wpchat:disabled wpchat:flex wpchat:items-center wpchat:gap-5 wpchat:text-sm wpchat:text-gray-800 wpchat:transition',
+        cn(
+          'wpchat:group disabled:wpchat:text-gray-300 forced-colors:wpchat:disabled wpchat:flex wpchat:gap-5 wpchat:text-sm wpchat:text-gray-800 wpchat:transition',
+          isRightAligned && 'wpchat:justify-between'
+        ),
       )}
     >
-      {(renderProps) => (
-        <>
-          {children}
-          <div className={track(renderProps)}>
-            <span className={handle(renderProps)} />
-          </div>
-        </>
-      )}
+      {renderContent}
     </AriaSwitch>
   );
 }

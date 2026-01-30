@@ -55,9 +55,7 @@ class SettingsService implements ServiceProviderInterface
 	 */
 	public function getAllSettings(): array
 	{
-		// Additional business logic could go here (e.g., merging with defaults).
 		$defaults = [
-			'whatsAppPhoneNumber' => '',
 			'onboardingStatus' => false,
 			'proUpsellStatus' => false,
 			'preserveSettings' => false,
@@ -66,13 +64,13 @@ class SettingsService implements ServiceProviderInterface
 			'agentSettings' => [
 				'timings' => false,
 				'platforms' => [
-					'whatsapp' => true,
-					'telegram' => true,
-					'instagram' => true,
-					'messenger' => true,
-					'phone' => false,
-					'message' => false,
-					'facetime' => false,
+					'whatsapp' => ['enabled' => true, 'value' => ''],
+					'telegram' => ['enabled' => true, 'value' => ''],
+					'instagram' => ['enabled' => true, 'value' => ''],
+					'messenger' => ['enabled' => true, 'value' => ''],
+					'phone' => ['enabled' => false, 'value' => ''],
+					'message' => ['enabled' => false, 'value' => ''],
+					'facetime' => ['enabled' => false, 'value' => ''],
 				],
 				'offHoursRule' => 'disable',
 				'selectedOffHoursAgent' => '',
@@ -114,7 +112,75 @@ class SettingsService implements ServiceProviderInterface
 			],
 		];
 		$stored_settings = $this->repository->getSettings();
-		return wp_parse_args($stored_settings, $defaults);
+		$merged_settings = wp_parse_args($stored_settings, $defaults);
+
+		// Normalize platforms to new format - idempotent, runs on every read
+		// TODO: Remove this migration code in version 3.0.0
+		$merged_settings = $this->normalizePlatformsStructure($merged_settings, $stored_settings);
+
+		return $merged_settings;
+	}
+
+	/**
+	 * Normalizes platforms to new format if needed.
+	 *
+	 * Handles migration from:
+	 * - Old format: { whatsapp: true } + whatsAppPhoneNumber field
+	 * - New format: { whatsapp: { enabled: true, value: '+123' } }
+	 *
+	 * TODO: Remove in v3.0.0 after all users have migrated.
+	 *
+	 * @param array $settings The merged settings array.
+	 * @param array $stored   The raw stored settings (to check for legacy whatsAppPhoneNumber).
+	 * @return array Normalized settings.
+	 */
+	private function normalizePlatformsStructure(array $settings, array $stored): array
+	{
+		if (!isset($settings['agentSettings']['platforms'])) {
+			return $settings;
+		}
+
+		$legacyWhatsApp = isset($stored['whatsAppPhoneNumber']) ? $stored['whatsAppPhoneNumber'] : '';
+		$platforms = $settings['agentSettings']['platforms'];
+
+		// Quick check: skip if already normalized and no legacy data
+		if (!$legacyWhatsApp && $this->isPlatformsNormalized($platforms)) {
+			return $settings;
+		}
+
+		// Normalize each platform
+		$normalized = [];
+		foreach ($platforms as $id => $platform) {
+			if (is_array($platform) && isset($platform['enabled'])) {
+				$normalized[$id] = $platform;
+			} elseif (is_bool($platform)) {
+				$normalized[$id] = [
+					'enabled' => $platform,
+					'value' => ($id === 'whatsapp' && $legacyWhatsApp) ? $legacyWhatsApp : ''
+				];
+			} else {
+				$normalized[$id] = ['enabled' => false, 'value' => ''];
+			}
+		}
+
+		$settings['agentSettings']['platforms'] = $normalized;
+		return $settings;
+	}
+
+	/**
+	 * Checks if all platforms are already in normalized format.
+	 *
+	 * @param array $platforms The platforms array to check.
+	 * @return bool True if all platforms are normalized.
+	 */
+	private function isPlatformsNormalized(array $platforms): bool
+	{
+		foreach ($platforms as $platform) {
+			if (!is_array($platform) || !isset($platform['enabled'])) {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	/**
@@ -177,19 +243,33 @@ class SettingsService implements ServiceProviderInterface
 		$existingAgents = $this->agentsService->getAllAgents();
 		if (empty($existingAgents)) {
 			$siteName = get_bloginfo('name');
-			$whatsAppNumber = isset($settings['whatsAppPhoneNumber']) ? $settings['whatsAppPhoneNumber'] : '';
 
-			$defaultAgent = [
-				'name' => $siteName,
-				'platforms' => wp_json_encode(['whatsapp' => $whatsAppNumber]),
-				'status' => 1,
-				'avatar' => '',
-			];
+			// Build platforms array from agentSettings.platforms.
+			$platforms = [];
 
-			$agentId = $this->agentsService->addAgent($defaultAgent);
-			if (!$agentId) {
-				// Log the error but don't fail the settings save operation
-				Logger::error('Failed to create default agent during settings save');
+			if (isset($settings['agentSettings']['platforms']) && is_array($settings['agentSettings']['platforms'])) {
+				foreach ($settings['agentSettings']['platforms'] as $platformId => $platform) {
+					// Assume new format: ['enabled' => true, 'value' => '+123']
+					if (isset($platform['enabled']) && $platform['enabled'] && !empty($platform['value'])) {
+						$platforms[$platformId] = $platform['value'];
+					}
+				}
+			}
+
+			// Only create agent if we have at least one platform
+			if (!empty($platforms)) {
+				$defaultAgent = [
+					'name' => $siteName,
+					'platforms' => wp_json_encode($platforms),
+					'status' => 1,
+					'avatar' => '',
+				];
+
+				$agentId = $this->agentsService->addAgent($defaultAgent);
+				if (!$agentId) {
+					// Log the error but don't fail the settings save operation
+					Logger::error('Failed to create default agent during settings save');
+				}
 			}
 		}
 	}

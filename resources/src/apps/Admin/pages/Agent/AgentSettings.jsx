@@ -55,10 +55,19 @@ export default function AgentSettings() {
   };
 
   const togglePlatform = (slug) => {
-    setEnabledPlatforms((prev) => ({
-      ...prev,
-      [slug]: !prev[slug],
-    }));
+    setEnabledPlatforms((prev) => {
+      const currentPlatform = prev[slug];
+      // Handle new format: { enabled: boolean, value: string }
+      const isCurrentlyEnabled = currentPlatform?.enabled || false;
+
+      return {
+        ...prev,
+        [slug]: {
+          enabled: !isCurrentlyEnabled,
+          value: currentPlatform?.value || ''
+        }
+      };
+    });
     setHasChanges(true);
   };
 
@@ -92,8 +101,10 @@ export default function AgentSettings() {
   };
 
   const handleSaveSettings = () => {
-    // Validate that at least one platform is enabled
-    const enabledCount = Object.values(enabledPlatforms).filter(Boolean).length;
+    // Validate that at least one platform is enabled (handle new format: { enabled: boolean, value: string })
+    const enabledCount = Object.values(enabledPlatforms).filter(
+      platform => platform?.enabled === true
+    ).length;
 
     if (enabledCount === 0) {
       setAlert({
@@ -262,7 +273,7 @@ export default function AgentSettings() {
         <div key={app.slug}>
           <Switch
             className='wpchat:flex wpchat:justify-between'
-            isSelected={enabledPlatforms?.[app.slug] || false}
+            isSelected={enabledPlatforms?.[app.slug]?.enabled || false}
             onChange={() => togglePlatform(app.slug)}
           >
             <span className='wpchat:flex wpchat:justify-between'>

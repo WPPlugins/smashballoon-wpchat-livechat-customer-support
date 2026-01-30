@@ -6,9 +6,9 @@ import TitleDescription from '@Components/TitleDescription';
 import { getAvatarFallback } from '@Utils/getAvatarFallback';
 import { cn } from '@Utils/cn';
 
-export default function RedirectMsg({ name, phone_number, platformName, avatar }) {
+export default function RedirectMsg({ name, phone_number, platformName, avatar, showLoader: showLoaderProp }) {
   const avatarFallback = getAvatarFallback(name);
-  const [showLoader, setShowLoader] = useState(true);
+  const [showLoader, setShowLoader] = useState(showLoaderProp ?? true);
 
   useEffect(() => {
     // Hide loader after 3 seconds (when the fallback message appears)

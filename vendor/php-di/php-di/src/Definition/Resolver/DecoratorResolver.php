@@ -14,7 +14,6 @@ use SmashBalloon\WPChat\Vendor\Psr\Container\ContainerInterface;
  *
  * @since 5.0
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
- * @internal
  */
 class DecoratorResolver implements DefinitionResolver
 {
@@ -34,23 +33,23 @@ class DecoratorResolver implements DefinitionResolver
      *
      * @param DecoratorDefinition $definition
      */
-    public function resolve(Definition $definition, array $parameters = []) : mixed
+    public function resolve(Definition $definition, array $parameters = []): mixed
     {
         $callable = $definition->getCallable();
-        if (!\is_callable($callable)) {
-            throw new InvalidDefinition(\sprintf('The decorator "%s" is not callable', $definition->getName()));
+        if (!is_callable($callable)) {
+            throw new InvalidDefinition(sprintf('The decorator "%s" is not callable', $definition->getName()));
         }
         $decoratedDefinition = $definition->getDecoratedDefinition();
         if (!$decoratedDefinition instanceof Definition) {
             if (!$definition->getName()) {
                 throw new InvalidDefinition('Decorators cannot be nested in another definition');
             }
-            throw new InvalidDefinition(\sprintf('Entry "%s" decorates nothing: no previous definition with the same name was found', $definition->getName()));
+            throw new InvalidDefinition(sprintf('Entry "%s" decorates nothing: no previous definition with the same name was found', $definition->getName()));
         }
         $decorated = $this->definitionResolver->resolve($decoratedDefinition, $parameters);
         return $callable($decorated, $this->container);
     }
-    public function isResolvable(Definition $definition, array $parameters = []) : bool
+    public function isResolvable(Definition $definition, array $parameters = []): bool
     {
         return \true;
     }

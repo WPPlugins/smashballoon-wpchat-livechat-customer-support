@@ -8,7 +8,6 @@ use SmashBalloon\WPChat\Vendor\Invoker\Exception\NotCallableException;
 use SmashBalloon\WPChat\Vendor\Invoker\Exception\NotEnoughParametersException;
 /**
  * Invoke a callable.
- * @internal
  */
 interface InvokerInterface
 {

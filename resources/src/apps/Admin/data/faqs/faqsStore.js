@@ -9,6 +9,7 @@ import {
   updateFaq,
 } from './faqsApi';
 import { fetchSettings, saveSettings } from '@DataStore/settings/settingsApi';
+import useFrontendFaqsStore from '@FDataStore/faqs/faqsStore';
 
 const useFaqsStore = create((set, get) => ({
   faqs: [],
@@ -111,6 +112,7 @@ const useFaqsStore = create((set, get) => ({
       const faqId = await createFaq(faqData);
       if (faqId) {
         get().clearCache();
+        useFrontendFaqsStore.getState().resetCache();
         await useFaqsStore.getState().loadFaqs();
         return faqId; // Return the created FAQ ID
       }
@@ -128,6 +130,7 @@ const useFaqsStore = create((set, get) => ({
       const success = await updateFaq(id, faqData);
       if (success) {
         get().clearCache();
+        useFrontendFaqsStore.getState().resetCache();
         await useFaqsStore.getState().loadFaqs();
       }
     } catch (error) {
@@ -143,6 +146,7 @@ const useFaqsStore = create((set, get) => ({
       const success = await deleteFaq(id);
       if (success) {
         get().clearCache();
+        useFrontendFaqsStore.getState().resetCache();
         await useFaqsStore.getState().loadFaqs();
       }
     } catch (error) {
@@ -158,6 +162,7 @@ const useFaqsStore = create((set, get) => ({
       const success = await cloneFaq(id);
       if (success) {
         get().clearCache();
+        useFrontendFaqsStore.getState().resetCache();
         const currentPage = get().pagination.currentPage;
         await useFaqsStore.getState().loadFaqs(currentPage);
       }
@@ -174,6 +179,7 @@ const useFaqsStore = create((set, get) => ({
       const success = await bulkDeleteFaqs(ids);
       if (success) {
         get().clearCache();
+        useFrontendFaqsStore.getState().resetCache();
         await useFaqsStore.getState().loadFaqs();
       }
     } catch (error) {

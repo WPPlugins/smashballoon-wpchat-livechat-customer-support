@@ -13,7 +13,6 @@ use SmashBalloon\WPChat\Vendor\DI\DependencyException;
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
  *
  * @template T of Definition
- * @internal
  */
 interface DefinitionResolver
 {
@@ -28,7 +27,7 @@ interface DefinitionResolver
      * @throws InvalidDefinition If the definition cannot be resolved.
      * @throws DependencyException
      */
-    public function resolve(Definition $definition, array $parameters = []) : mixed;
+    public function resolve(Definition $definition, array $parameters = []): mixed;
     /**
      * Check if a definition can be resolved.
      *
@@ -36,5 +35,5 @@ interface DefinitionResolver
      * @psalm-param T $definition
      * @param array      $parameters Optional parameters to use to build the entry.
      */
-    public function isResolvable(Definition $definition, array $parameters = []) : bool;
+    public function isResolvable(Definition $definition, array $parameters = []): bool;
 }

@@ -32,7 +32,6 @@ use SmashBalloon\WPChat\Vendor\Psr\Container\ContainerInterface;
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
  *
  * @psalm-template ContainerClass of Container
- * @internal
  */
 class ContainerBuilder
 {
@@ -85,7 +84,7 @@ class ContainerBuilder
      */
     public function build()
     {
-        $sources = \array_reverse($this->definitionSources);
+        $sources = array_reverse($this->definitionSources);
         if ($this->useAttributes) {
             $autowiring = new AttributeBasedAutowiring();
             $sources[] = $autowiring;
@@ -95,12 +94,12 @@ class ContainerBuilder
         } else {
             $autowiring = new NoAutowiring();
         }
-        $sources = \array_map(function ($definitions) use($autowiring) {
-            if (\is_string($definitions)) {
+        $sources = array_map(function ($definitions) use ($autowiring) {
+            if (is_string($definitions)) {
                 // File
                 return new DefinitionFile($definitions, $autowiring);
             }
-            if (\is_array($definitions)) {
+            if (is_array($definitions)) {
                 return new DefinitionArray($definitions, $autowiring);
             }
             return $definitions;
@@ -123,7 +122,7 @@ class ContainerBuilder
             $compiledContainerFile = $compiler->compile($source, $this->compileToDirectory, $containerClass, $this->containerParentClass, $this->useAutowiring);
             // Only load the file if it hasn't been already loaded
             // (the container can be created multiple times in the same process)
-            if (!\class_exists($containerClass, \false)) {
+            if (!class_exists($containerClass, \false)) {
                 require $compiledContainerFile;
             }
         }
@@ -150,7 +149,7 @@ class ContainerBuilder
      *
      * @psalm-return self<T>
      */
-    public function enableCompilation(string $directory, string $containerClass = 'CompiledContainer', string $containerParentClass = CompiledContainer::class) : self
+    public function enableCompilation(string $directory, string $containerClass = 'CompiledContainer', string $containerParentClass = CompiledContainer::class): self
     {
         $this->ensureNotLocked();
         $this->compileToDirectory = $directory;
@@ -165,7 +164,7 @@ class ContainerBuilder
      *
      * @return $this
      */
-    public function useAutowiring(bool $bool) : self
+    public function useAutowiring(bool $bool): self
     {
         $this->ensureNotLocked();
         $this->useAutowiring = $bool;
@@ -178,7 +177,7 @@ class ContainerBuilder
      *
      * @return $this
      */
-    public function useAttributes(bool $bool) : self
+    public function useAttributes(bool $bool): self
     {
         $this->ensureNotLocked();
         $this->useAttributes = $bool;
@@ -197,7 +196,7 @@ class ContainerBuilder
      * @return $this
      * @throws InvalidArgumentException when writeToFile is set to true and the proxy directory is null
      */
-    public function writeProxiesToFile(bool $writeToFile, ?string $proxyDirectory = null) : self
+    public function writeProxiesToFile(bool $writeToFile, ?string $proxyDirectory = null): self
     {
         $this->ensureNotLocked();
         if ($writeToFile && $proxyDirectory === null) {
@@ -212,7 +211,7 @@ class ContainerBuilder
      *
      * @return $this
      */
-    public function wrapContainer(ContainerInterface $otherContainer) : self
+    public function wrapContainer(ContainerInterface $otherContainer): self
     {
         $this->ensureNotLocked();
         $this->wrapperContainer = $otherContainer;
@@ -226,7 +225,7 @@ class ContainerBuilder
      *                                                      or a DefinitionSource object.
      * @return $this
      */
-    public function addDefinitions(string|array|DefinitionSource ...$definitions) : self
+    public function addDefinitions(string|array|DefinitionSource ...$definitions): self
     {
         $this->ensureNotLocked();
         foreach ($definitions as $definition) {
@@ -254,7 +253,7 @@ class ContainerBuilder
      * @param string $cacheNamespace use unique namespace per container when sharing a single APC memory pool to prevent cache collisions
      * @return $this
      */
-    public function enableDefinitionCache(string $cacheNamespace = '') : self
+    public function enableDefinitionCache(string $cacheNamespace = ''): self
     {
         $this->ensureNotLocked();
         $this->sourceCache = \true;
@@ -264,11 +263,11 @@ class ContainerBuilder
     /**
      * Are we building a compiled container?
      */
-    public function isCompilationEnabled() : bool
+    public function isCompilationEnabled(): bool
     {
         return (bool) $this->compileToDirectory;
     }
-    private function ensureNotLocked() : void
+    private function ensureNotLocked(): void
     {
         if ($this->locked) {
             throw new \LogicException('The ContainerBuilder cannot be modified after the container has been built');

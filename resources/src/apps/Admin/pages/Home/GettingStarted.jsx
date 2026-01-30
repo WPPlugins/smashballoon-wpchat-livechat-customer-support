@@ -74,7 +74,7 @@ function GettingStarted() {
           number={__('1', 'smashballoon-wpchat-livechat-customer-support')}
           title={__('Add your WhatsApp Number', 'smashballoon-wpchat-livechat-customer-support')}
           description={__(
-            'Add a WhatsApp number you would like to forward your customers to. We also support Facetime, Skype etc.',
+            'Add a WhatsApp number you would like to forward your customers to. We also support Telegram, Instagram, and more.',
             'smashballoon-wpchat-livechat-customer-support',
           )}
           imageName='asset-1.png'
@@ -84,7 +84,7 @@ function GettingStarted() {
           number={__('2', 'smashballoon-wpchat-livechat-customer-support')}
           title={__('Select a theme ', 'smashballoon-wpchat-livechat-customer-support')}
           description={__(
-            'Select a theme that compliments your eclectic brand.',
+            'Select a theme that compliments your own brand.',
             'smashballoon-wpchat-livechat-customer-support',
           )}
           imageName='asset-2.png'

@@ -238,7 +238,7 @@ export default function Faq() {
                 onAction={() => ''}
                 className={cn(
                   row._index % 2 === 0 ? 'wpchat:bg-gray-100' : 'wpchat:bg-white',
-                  'wpchat:outline-wp-light-blue-500/20 wpchat:border-b wpchat:border-solid wpchat:border-gray-200 wpchat:py-5 wpchat:ps-5 wpchat:align-top',
+                  'wpchat:outline-wp-light-blue-500-20 wpchat:border-b wpchat:border-solid wpchat:border-gray-200 wpchat:py-5 wpchat:ps-5 wpchat:align-top',
                 )}
               >
                 <Cell className={cn('wpchat:py-5 wpchat:ps-5')}>

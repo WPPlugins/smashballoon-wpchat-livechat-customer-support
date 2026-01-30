@@ -100,7 +100,8 @@ class WhatsApp implements ChatPlatformInterface
 	public function validateCredentials(): bool
 	{
 		$settings = $this->settingsService->getAllSettings();
-		$phoneNumber = $settings['whatsAppPhoneNumber'] ?? '';
+
+		$phoneNumber = $settings['agentSettings']['platforms']['whatsapp']['value'] ?? '';
 
 		// Basic validation: Check if phone number exists and matches pattern.
 		if (empty($phoneNumber)) {

@@ -23,7 +23,6 @@ use SmashBalloon\WPChat\Vendor\Psr\Container\ContainerInterface;
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
  *
  * @psalm-suppress MissingTemplateParam
- * @internal
  */
 class ResolverDispatcher implements DefinitionResolver
 {
@@ -45,7 +44,7 @@ class ResolverDispatcher implements DefinitionResolver
      * @return mixed Value obtained from the definition.
      * @throws InvalidDefinition If the definition cannot be resolved.
      */
-    public function resolve(Definition $definition, array $parameters = []) : mixed
+    public function resolve(Definition $definition, array $parameters = []): mixed
     {
         // Special case, tested early for speed
         if ($definition instanceof SelfResolvingDefinition) {
@@ -54,7 +53,7 @@ class ResolverDispatcher implements DefinitionResolver
         $definitionResolver = $this->getDefinitionResolver($definition);
         return $definitionResolver->resolve($definition, $parameters);
     }
-    public function isResolvable(Definition $definition, array $parameters = []) : bool
+    public function isResolvable(Definition $definition, array $parameters = []): bool
     {
         // Special case, tested early for speed
         if ($definition instanceof SelfResolvingDefinition) {
@@ -68,7 +67,7 @@ class ResolverDispatcher implements DefinitionResolver
      *
      * @throws \RuntimeException No definition resolver was found for this type of definition.
      */
-    private function getDefinitionResolver(Definition $definition) : DefinitionResolver
+    private function getDefinitionResolver(Definition $definition): DefinitionResolver
     {
         switch (\true) {
             case $definition instanceof ObjectDefinition:

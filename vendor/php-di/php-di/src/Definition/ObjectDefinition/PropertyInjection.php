@@ -7,7 +7,6 @@ namespace SmashBalloon\WPChat\Vendor\DI\Definition\ObjectDefinition;
  * Describe an injection in a class property.
  *
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
- * @internal
  */
 class PropertyInjection
 {
@@ -32,22 +31,22 @@ class PropertyInjection
         $this->value = $value;
         $this->className = $className;
     }
-    public function getPropertyName() : string
+    public function getPropertyName(): string
     {
         return $this->propertyName;
     }
     /**
      * @return mixed Value that should be injected in the property
      */
-    public function getValue() : mixed
+    public function getValue(): mixed
     {
         return $this->value;
     }
-    public function getClassName() : ?string
+    public function getClassName(): ?string
     {
         return $this->className;
     }
-    public function replaceNestedDefinition(callable $replacer) : void
+    public function replaceNestedDefinition(callable $replacer): void
     {
         $this->value = $replacer($this->value);
     }

@@ -122,17 +122,17 @@ class ChatPlatformEndpoint extends RestEndpoint
 			// Get settings to filter by enabled platforms
 			$settings = $this->settingsService->getAllSettings();
 			$enabledPlatforms = $settings['agentSettings']['platforms'] ?? [
-				'whatsapp' => true,
-				'telegram' => true,
-				'instagram' => true,
-				'messenger' => true,
+				'whatsapp' => ['enabled' => true, 'value' => ''],
+				'telegram' => ['enabled' => true, 'value' => ''],
+				'instagram' => ['enabled' => true, 'value' => ''],
+				'messenger' => ['enabled' => true, 'value' => ''],
 			];
 
 			// Filter to only include platforms that are both:
-			// 1. Enabled in global settings
+			// 1. Enabled in global settings (new format: ['enabled' => bool, 'value' => string])
 			// 2. Configured on at least one agent
 			$availablePlatforms = array_filter($agentPlatforms, function($platform) use ($enabledPlatforms) {
-				return isset($enabledPlatforms[$platform]) && $enabledPlatforms[$platform] === true; // Use strict comparison to ensure only platforms explicitly enabled with boolean true are included.
+				return isset($enabledPlatforms[$platform]['enabled']) && $enabledPlatforms[$platform]['enabled'] === true;
 			});
 
 			return rest_ensure_response([

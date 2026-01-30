@@ -1,11 +1,15 @@
-import React, { Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router';
 import { motion } from 'motion/react';
 import { __ } from '@wordpress/i18n';
 import ChatBubble from '@FC/ChatBubble';
 import ChatHeader from '@FC/ChatHeader';
 import ChatInput from '@FC/ChatInput';
+import ChatConversationIntro from '@FC/ChatConversationIntro';
+import ChatDateSeparator from '@FC/ChatDateSeparator';
+import ChatNewMessagesSeparator from '@FC/ChatNewMessagesSeparator';
 import ScrollableSection from '@FC/ScrollableSection';
+import SvgLoader from '@Components/SvgLoader';
 import TypingIndicator from '@FC/TypingIndicator';
 import { useChatStore } from '@FDataStore/Chat/chatStore';
 import { useTransitions } from '@Hooks/useTransitions';
@@ -14,6 +18,14 @@ import { logMessageSend, logFunnelView } from '@FDataStore/Chat/analyticsApi';
 import { fetchFunnel } from '@FDataStorePro/funnels/funnelsApi';
 import { createChatMessage } from '@FU/createChatMessage';
 import { convertFunnelToChatMessage } from '@UtilsPro/convertFunnelToChatMessage';
+import {
+  clearExpiredData,
+  initSession,
+  saveConversation,
+  hasOldConversations,
+  getOldConversations,
+  getOldConversationsDisplayDate,
+} from '@FU/conversationStorage';
 
 /**
  * AnimatedChatBubble wraps ChatBubble with transition animation.
@@ -44,12 +56,74 @@ export default function Chat() {
   const location = useLocation();
   const routerData = location?.state;
 
+  // Conversation history state
+  const [showOldMessagesButton, setShowOldMessagesButton] = useState(false);
+  const [oldMessages, setOldMessages] = useState([]);
+  const [oldMessagesDisplayDate, setOldMessagesDisplayDate] = useState(null);
+  const scrollPositionRef = useRef(null);
+  const isPreviewMode = useChatStore((s) => s.isPreviewMode);
+
+  // Check if user has interacted (sent a message via typing, option click, or FAQ selection)
+  const hasUserInteracted = chatMessages.some((m) => m.messageType === 'send');
+
   // Zustand store values
   const response = useChatStore((s) => s.response);
   const replaceMode = useChatStore((s) => s.replaceMode);
   const showChatInput = useChatStore((s) => s.showChatInput);
   const chatbotName = useChatStore((s) => s.chatbotName);
+  const setWidgetHeight = useChatStore((s) => s.setWidgetHeight);
   const initialMsg = routerData?.msg;
+
+  // Set fixed widget height for chat page
+  useEffect(() => {
+    setWidgetHeight(580);
+  }, [setWidgetHeight]);
+
+  // On mount: clear expired data, archive previous messages, check for old conversations
+  useEffect(() => {
+    if (isPreviewMode) return;
+    clearExpiredData();
+    initSession(); // Move current to archive immediately
+    if (hasOldConversations()) {
+      setShowOldMessagesButton(true);
+    }
+  }, [isPreviewMode]);
+
+  // Save messages to localStorage whenever they change (frontend only, after user interaction)
+  useEffect(() => {
+    if (!isPreviewMode && hasUserInteracted && chatMessages.length > 0) {
+      saveConversation(chatMessages);
+    }
+  }, [chatMessages, isPreviewMode, hasUserInteracted]);
+
+  // Keep scroll position after old messages are loaded (stay viewing current messages)
+  useLayoutEffect(() => {
+    if (scrollPositionRef.current && scrollContainerRef.current) {
+      const { scrollHeight: oldScrollHeight, scrollTop: oldScrollTop } = scrollPositionRef.current;
+      scrollPositionRef.current = null;
+      const container = scrollContainerRef.current;
+
+      let rafId1;
+      let rafId2;
+
+      // Double rAF - wait for 2 frames to ensure DOM is fully rendered
+      rafId1 = requestAnimationFrame(() => {
+        rafId2 = requestAnimationFrame(() => {
+          if (container) {
+            const newScrollHeight = container.scrollHeight;
+            container.scrollTop = newScrollHeight - oldScrollHeight + oldScrollTop;
+            container.style.visibility = 'visible';
+          }
+        });
+      });
+
+      return () => {
+        cancelAnimationFrame(rafId1);
+        if (rafId2) cancelAnimationFrame(rafId2);
+      };
+    }
+  }, [oldMessages]);
+
   const initialResponse = response || routerData?.response;
   const initialReplaceMode = replaceMode || routerData?.replaceMode;
 
@@ -57,7 +131,7 @@ export default function Chat() {
   useEffect(() => {
     const processFunnel = async () => {
       const { funnelId, funnelData, mode } = routerData || {};
-      
+
       if (!funnelId && !funnelData) return;
 
       try {
@@ -78,9 +152,10 @@ export default function Chat() {
           );
           
           // Set funnel ID and initial block order in store
-          const { setChatFunnelId, setChatFunnelLastBlockOrder } = useChatStore.getState();
+          const { setChatFunnelId, setChatFunnelLastBlockOrder, setDisableNavigation } = useChatStore.getState();
           setChatFunnelId(funnelId);
           setChatFunnelLastBlockOrder(firstBlock?.block_order || 1);
+          setDisableNavigation(true); // Prevent user from navigating back when funnel is active
           
           logFunnelView(funnelId, currentFunnel.name || '', {
             source: 'chat_opened',
@@ -160,10 +235,10 @@ export default function Chat() {
       };
 
       setChatMessages((prev) => [...prev, { ...msg }]);
-      
+
       // Log message send event
       logMessageSend(message);
-      
+
       setMessage('');
       setLoading(true);
 
@@ -190,6 +265,32 @@ export default function Chat() {
     [handleSendMessage],
   );
 
+  // Handler for loading old conversations
+  const handleLoadOldMessages = useCallback(() => {
+    // Load only from archive (old messages from previous sessions)
+    const archived = getOldConversations() || [];
+    const displayDate = getOldConversationsDisplayDate();
+
+    // Hide button regardless
+    setShowOldMessagesButton(false);
+
+    // Only proceed with scroll handling if there are messages
+    if (archived.length === 0 || !scrollContainerRef.current) return;
+
+    const container = scrollContainerRef.current;
+    const oldScrollHeight = container.scrollHeight;
+    const oldScrollTop = container.scrollTop;
+
+    // Hide container to prevent visible glitch
+    container.style.visibility = 'hidden';
+
+    // Store for later adjustment after animations
+    scrollPositionRef.current = { scrollHeight: oldScrollHeight, scrollTop: oldScrollTop };
+
+    setOldMessages(archived);
+    setOldMessagesDisplayDate(displayDate);
+  }, []);
+
   return (
     <div className='wpchat:rounded-2xl'>
       <ChatHeader />
@@ -208,7 +309,41 @@ export default function Chat() {
               showChatInput ? 'wpchat:h-[410px]' : 'wpchat:h-[493px]',
             )}
           >
-            {/* messages */}
+            {/* View older messages button */}
+            {showOldMessagesButton && (
+              <div className='wpchat:flex wpchat:justify-center wpchat:mb-6.5'>
+                <button
+                  onClick={handleLoadOldMessages}
+                  className="wpchat:group wpchat:flex wpchat:cursor-pointer wpchat:items-center wpchat:mt-0 wpchat:px-3 wpchat:py-1 wpchat:rounded-2xl wpchat:border wpchat:border-solid wpchat:border-widget-border-accent wpchat:bg-transparent wpchat:text-sm wpchat:text-widget-accent-1 wpchat:font-semibold wpchat:shadow-md wpchat:shadow-widget-shadow-accent wpchat:transition-all wpchat:hover:border-widget-border-accent-2 wpchat:hover:scale-102 wpchat:active:scale-98"
+                >
+                  <SvgLoader
+                    name="history"
+                    className="wpchat:h-4 wpchat:w-4 wpchat:fill-widget-accent-1 wpchat:me-2"
+                  />
+                  {__('View older messages', 'smashballoon-wpchat-livechat-customer-support')}
+                </button>
+              </div>
+            )}
+
+            {/* Old messages from previous session */}
+            {oldMessages.length > 0 && (
+              <>
+                <ChatConversationIntro />
+                <ChatDateSeparator displayDate={oldMessagesDisplayDate} />
+                {oldMessages.map((msg, index) =>
+                  msg ? (
+                    <AnimatedChatBubble
+                      key={`old-${index}`}
+                      msg={msg}
+                      setChatMessages={setChatMessages}
+                    />
+                  ) : null,
+                )}
+                <ChatNewMessagesSeparator />
+              </>
+            )}
+
+            {/* Current session messages */}
             {chatMessages.map(
               (msg, index) =>
                 msg && (

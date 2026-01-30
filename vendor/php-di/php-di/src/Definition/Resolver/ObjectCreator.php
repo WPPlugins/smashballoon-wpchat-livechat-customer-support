@@ -20,7 +20,6 @@ use ReflectionProperty;
  *
  * @since 4.0
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
- * @internal
  */
 class ObjectCreator implements DefinitionResolver
 {
@@ -40,7 +39,7 @@ class ObjectCreator implements DefinitionResolver
      *
      * @param ObjectDefinition $definition
      */
-    public function resolve(Definition $definition, array $parameters = []) : ?object
+    public function resolve(Definition $definition, array $parameters = []): ?object
     {
         // Lazy?
         if ($definition->isLazy()) {
@@ -54,18 +53,18 @@ class ObjectCreator implements DefinitionResolver
      *
      * @param ObjectDefinition $definition
      */
-    public function isResolvable(Definition $definition, array $parameters = []) : bool
+    public function isResolvable(Definition $definition, array $parameters = []): bool
     {
         return $definition->isInstantiable();
     }
     /**
      * Returns a proxy instance.
      */
-    private function createProxy(ObjectDefinition $definition, array $parameters) : object
+    private function createProxy(ObjectDefinition $definition, array $parameters): object
     {
         /** @var class-string $className */
         $className = $definition->getClassName();
-        return $this->proxyFactory->createProxy($className, function () use($definition, $parameters) {
+        return $this->proxyFactory->createProxy($className, function () use ($definition, $parameters) {
             return $this->createInstance($definition, $parameters);
         });
     }
@@ -77,15 +76,15 @@ class ObjectCreator implements DefinitionResolver
      * @throws DependencyException
      * @throws InvalidDefinition
      */
-    private function createInstance(ObjectDefinition $definition, array $parameters) : object
+    private function createInstance(ObjectDefinition $definition, array $parameters): object
     {
         // Check that the class is instantiable
         if (!$definition->isInstantiable()) {
             // Check that the class exists
             if (!$definition->classExists()) {
-                throw InvalidDefinition::create($definition, \sprintf('Entry "%s" cannot be resolved: the class doesn\'t exist', $definition->getName()));
+                throw InvalidDefinition::create($definition, sprintf('Entry "%s" cannot be resolved: the class doesn\'t exist', $definition->getName()));
             }
-            throw InvalidDefinition::create($definition, \sprintf('Entry "%s" cannot be resolved: the class is not instantiable', $definition->getName()));
+            throw InvalidDefinition::create($definition, sprintf('Entry "%s" cannot be resolved: the class is not instantiable', $definition->getName()));
         }
         /** @psalm-var class-string $classname */
         $classname = $definition->getClassName();
@@ -97,13 +96,13 @@ class ObjectCreator implements DefinitionResolver
             $object = new $classname(...$args);
             $this->injectMethodsAndProperties($object, $definition);
         } catch (NotFoundExceptionInterface $e) {
-            throw new DependencyException(\sprintf('Error while injecting dependencies into %s: %s', $classReflection->getName(), $e->getMessage()), 0, $e);
+            throw new DependencyException(sprintf('Error while injecting dependencies into %s: %s', $classReflection->getName(), $e->getMessage()), 0, $e);
         } catch (InvalidDefinition $e) {
-            throw InvalidDefinition::create($definition, \sprintf('Entry "%s" cannot be resolved: %s', $definition->getName(), $e->getMessage()));
+            throw InvalidDefinition::create($definition, sprintf('Entry "%s" cannot be resolved: %s', $definition->getName(), $e->getMessage()));
         }
         return $object;
     }
-    protected function injectMethodsAndProperties(object $object, ObjectDefinition $objectDefinition) : void
+    protected function injectMethodsAndProperties(object $object, ObjectDefinition $objectDefinition): void
     {
         // Property injections
         foreach ($objectDefinition->getPropertyInjections() as $propertyInjection) {
@@ -124,7 +123,7 @@ class ObjectCreator implements DefinitionResolver
      *
      * @throws DependencyException
      */
-    private function injectProperty(object $object, PropertyInjection $propertyInjection) : void
+    private function injectProperty(object $object, PropertyInjection $propertyInjection): void
     {
         $propertyName = $propertyInjection->getPropertyName();
         $value = $propertyInjection->getValue();
@@ -134,12 +133,12 @@ class ObjectCreator implements DefinitionResolver
             } catch (DependencyException $e) {
                 throw $e;
             } catch (Exception $e) {
-                throw new DependencyException(\sprintf('Error while injecting in %s::%s. %s', $object::class, $propertyName, $e->getMessage()), 0, $e);
+                throw new DependencyException(sprintf('Error while injecting in %s::%s. %s', $object::class, $propertyName, $e->getMessage()), 0, $e);
             }
         }
         self::setPrivatePropertyValue($propertyInjection->getClassName(), $object, $propertyName, $value);
     }
-    public static function setPrivatePropertyValue(?string $className, $object, string $propertyName, mixed $propertyValue) : void
+    public static function setPrivatePropertyValue(?string $className, $object, string $propertyName, mixed $propertyValue): void
     {
         $className = $className ?: $object::class;
         $property = new ReflectionProperty($className, $propertyName);

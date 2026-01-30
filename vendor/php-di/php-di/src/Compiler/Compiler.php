@@ -29,7 +29,6 @@ use function unlink;
  * Compiles the container into PHP code much more optimized for performances.
  *
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
- * @internal
  */
 class Compiler
 {
@@ -71,7 +70,7 @@ class Compiler
     public function __construct(private ProxyFactoryInterface $proxyFactory)
     {
     }
-    public function getProxyFactory() : ProxyFactoryInterface
+    public function getProxyFactory(): ProxyFactoryInterface
     {
         return $this->proxyFactory;
     }
@@ -80,16 +79,16 @@ class Compiler
      *
      * @return string The compiled container file name.
      */
-    public function compile(DefinitionSource $definitionSource, string $directory, string $className, string $parentClassName, bool $autowiringEnabled) : string
+    public function compile(DefinitionSource $definitionSource, string $directory, string $className, string $parentClassName, bool $autowiringEnabled): string
     {
-        $fileName = \rtrim($directory, '/') . '/' . $className . '.php';
-        if (\file_exists($fileName)) {
+        $fileName = rtrim($directory, '/') . '/' . $className . '.php';
+        if (file_exists($fileName)) {
             // The container is already compiled
             return $fileName;
         }
         $this->autowiringEnabled = $autowiringEnabled;
         // Validate that a valid class name was provided
-        $validClassName = \preg_match('/^[a-zA-Z_][a-zA-Z0-9_]*$/', $className);
+        $validClassName = preg_match('/^[a-zA-Z_][a-zA-Z0-9_]*$/', $className);
         if (!$validClassName) {
             throw new InvalidArgumentException("The container cannot be compiled: `{$className}` is not a valid PHP class name");
         }
@@ -127,15 +126,15 @@ class Compiler
         }
         $this->containerClass = $className;
         $this->containerParentClass = $parentClassName;
-        \ob_start();
+        ob_start();
         require __DIR__ . '/Template.php';
-        $fileContent = \ob_get_clean();
+        $fileContent = ob_get_clean();
         $fileContent = "<?php\n" . $fileContent;
         $this->createCompilationDirectory(dirname($fileName));
         $this->writeFileAtomic($fileName, $fileContent);
         return $fileName;
     }
-    private function writeFileAtomic(string $fileName, string $content) : void
+    private function writeFileAtomic(string $fileName, string $content): void
     {
         $tmpFile = @tempnam(dirname($fileName), 'swap-compile');
         if ($tmpFile === \false) {
@@ -159,7 +158,7 @@ class Compiler
      * @throws DependencyException
      * @throws InvalidDefinition
      */
-    private function compileDefinition(string $entryName, Definition $definition) : string
+    private function compileDefinition(string $entryName, Definition $definition): string
     {
         // Generate a unique method name
         $methodName = 'get' . ++$this->methodMappingCounter;
@@ -180,7 +179,7 @@ class Compiler
             case $definition instanceof StringDefinition:
                 $entryName = $this->compileValue($definition->getName());
                 $expression = $this->compileValue($definition->getExpression());
-                $code = 'return \\DI\\Definition\\StringDefinition::resolveExpression(' . $entryName . ', ' . $expression . ', $this->delegateContainer);';
+                $code = 'return \DI\Definition\StringDefinition::resolveExpression(' . $entryName . ', ' . $expression . ', $this->delegateContainer);';
                 break;
             case $definition instanceof EnvironmentVariableDefinition:
                 $variableName = $this->compileValue($definition->getVariableName());
@@ -220,7 +219,7 @@ PHP;
             case $definition instanceof FactoryDefinition:
                 $value = $definition->getCallable();
                 // Custom error message to help debugging
-                $isInvokableClass = \is_string($value) && \class_exists($value) && \method_exists($value, '__invoke');
+                $isInvokableClass = is_string($value) && class_exists($value) && method_exists($value, '__invoke');
                 if ($isInvokableClass && !$this->autowiringEnabled) {
                     throw new InvalidDefinition(sprintf('Entry "%s" cannot be compiled. Invokable classes cannot be automatically resolved if autowiring is disabled on the container, you need to enable autowiring or define the entry manually.', $entryName));
                 }
@@ -228,7 +227,7 @@ PHP;
                 if (!empty($definition->getParameters())) {
                     $definitionParameters = ', ' . $this->compileValue($definition->getParameters());
                 }
-                $code = sprintf('return $this->resolveFactory(%s, %s%s);', $this->compileValue($value), \var_export($entryName, \true), $definitionParameters);
+                $code = sprintf('return $this->resolveFactory(%s, %s%s);', $this->compileValue($value), var_export($entryName, \true), $definitionParameters);
                 break;
             default:
                 // This case should not happen (so it cannot be tested)
@@ -237,7 +236,7 @@ PHP;
         $this->methods[$methodName] = $code;
         return $methodName;
     }
-    public function compileValue(mixed $value) : string
+    public function compileValue(mixed $value): string
     {
         // Check that the value can be compiled
         $errorMessage = $this->isCompilable($value);
@@ -252,33 +251,33 @@ PHP;
             // The value is now a method call to that method (which returns the value)
             return "\$this->{$methodName}()";
         }
-        if (\is_array($value)) {
-            $value = \array_map(function ($value, $key) {
+        if (is_array($value)) {
+            $value = array_map(function ($value, $key) {
                 $compiledValue = $this->compileValue($value);
-                $key = \var_export($key, \true);
+                $key = var_export($key, \true);
                 return "            {$key} => {$compiledValue},\n";
-            }, $value, \array_keys($value));
-            $value = \implode('', $value);
+            }, $value, array_keys($value));
+            $value = implode('', $value);
             return "[\n{$value}        ]";
         }
         if ($value instanceof \Closure) {
             return $this->compileClosure($value);
         }
-        return \var_export($value, \true);
+        return var_export($value, \true);
     }
-    private function createCompilationDirectory(string $directory) : void
+    private function createCompilationDirectory(string $directory): void
     {
-        if (!\is_dir($directory) && !@\mkdir($directory, 0777, \true) && !\is_dir($directory)) {
+        if (!is_dir($directory) && !@mkdir($directory, 0777, \true) && !is_dir($directory)) {
             throw new InvalidArgumentException(sprintf('Compilation directory does not exist and cannot be created: %s.', $directory));
         }
-        if (!\is_writable($directory)) {
+        if (!is_writable($directory)) {
             throw new InvalidArgumentException(sprintf('Compilation directory is not writable: %s.', $directory));
         }
     }
     /**
      * @return string|true If true is returned that means that the value is compilable.
      */
-    private function isCompilable($value) : string|bool
+    private function isCompilable($value): string|bool
     {
         if ($value instanceof ValueDefinition) {
             return $this->isCompilable($value->getValue());
@@ -297,10 +296,10 @@ PHP;
         if (\PHP_VERSION_ID >= 80100 && $value instanceof \UnitEnum) {
             return \true;
         }
-        if (\is_object($value)) {
+        if (is_object($value)) {
             return 'An object was found but objects cannot be compiled';
         }
-        if (\is_resource($value)) {
+        if (is_resource($value)) {
             return 'A resource was found but resources cannot be compiled';
         }
         return \true;
@@ -308,7 +307,7 @@ PHP;
     /**
      * @throws InvalidDefinition
      */
-    private function compileClosure(\Closure $closure) : string
+    private function compileClosure(\Closure $closure): string
     {
         $reflector = new ReflectionClosure($closure);
         if ($reflector->getUseVariables()) {
@@ -320,6 +319,6 @@ PHP;
         // Force all closures to be static (add the `static` keyword), i.e. they can't use
         // $this, which makes sense since their code is copied into another class.
         $code = ($reflector->isStatic() ? '' : 'static ') . $reflector->getCode();
-        return \trim($code, "\t\n\r;");
+        return trim($code, "\t\n\r;");
     }
 }

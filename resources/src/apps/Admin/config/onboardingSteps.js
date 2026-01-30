@@ -1,6 +1,6 @@
 import { __ } from '@wordpress/i18n';
 import SelectTheme from '@AC/Onboarding/Steps/SelectTheme';
-import PhoneNumber from '@AC/Onboarding/Steps/PhoneNumber';
+import SupportChannels from '@AC/Onboarding/Steps/SupportChannels';
 import VisibilityTabs from '@AC/Visibility/VisibilityTabs';
 import ConfigureFeatures from '@AC/Onboarding/Steps/ConfigureFeatures';
 import FinalStep from '@AC/Onboarding/Steps/FinalStep';
@@ -9,11 +9,11 @@ import { isPro } from '@Utils/isPro';
 
 const allSteps = [
   {
-    id: 'phone',
-    title: __('Enter a phone number', 'smashballoon-wpchat-livechat-customer-support'),
-    description: __('Users will be redirected to this number in WhatsApp', 'smashballoon-wpchat-livechat-customer-support'),
-    component: PhoneNumber,
-    fieldName: 'whatsAppPhoneNumber',
+    id: 'channels',
+    title: __('Add your support channels', 'smashballoon-wpchat-livechat-customer-support'),
+    description: __('Add at least one channel. You can always add more later.', 'smashballoon-wpchat-livechat-customer-support'),
+    component: SupportChannels,
+    fieldName: 'agentPlatforms',
   },
   {
     id: 'theme',

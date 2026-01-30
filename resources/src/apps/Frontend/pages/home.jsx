@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState, useRef } from 'react';
 import { useNavigate } from 'react-router';
 import { Reorder } from 'motion/react';
 import { __ } from '@wordpress/i18n';
@@ -9,6 +9,8 @@ import { getInitialMessages } from '@FC/getInitialMessages';
 import { logCTANavigation, logNavigation } from '@FDataStore/Chat/analyticsApi';
 import { useChatStore } from '@FDataStore/Chat/chatStore';
 import { createChatMessage } from '@FU/createChatMessage';
+import { useWidgetHeight } from '@FU/useWidgetHeight';
+import { useIsEditingPanel } from '@FU/useIsEditingPanel';
 import {
   formatOffHoursMessage,
   getOffHoursData,
@@ -17,6 +19,11 @@ import {
 import { cn } from '@Utils/cn';
 import { getLocalizeVariables } from '@Utils/getLocalizeVariables';
 import useSettingsStore from '@DataStore/settings/settingsStore';
+import useFaqsStore from '@FDataStore/faqs/faqsStore';
+
+// Extra height added to content to account for widget UI elements (header/footer spacing)
+const WIDGET_HEIGHT_BUFFER = 70;
+const WIDGET_MAX_HEIGHT = 580;
 
 // import your fetch function here
 /**
@@ -43,6 +50,19 @@ export default function Home() {
   const wpChatBranding = useChatStore((s) => s.wpChatBranding);
   const reorder = useChatStore((s) => s.reorder);
   const settings = useSettingsStore((s) => s.settings);
+  const totalFaqs = useFaqsStore((s) => s.totalFaqs);
+  const initialLoadComplete = useFaqsStore((s) => s.initialLoadComplete);
+  const loadInitialFaqs = useFaqsStore((s) => s.loadInitialFaqs);
+  const route = useChatStore((s) => s.route);
+  const setWidgetHeight = useChatStore((s) => s.setWidgetHeight);
+  const isEditingFaqPanel = useIsEditingPanel('frequentQuestions');
+
+  // Load FAQs early to determine if FAQ section should be shown
+  useEffect(() => {
+    if (!initialLoadComplete) {
+      loadInitialFaqs();
+    }
+  }, [initialLoadComplete, loadInitialFaqs]);
 
   // Get available platforms from Zustand store
   const availablePlatforms = useChatStore((s) => s.availablePlatforms);
@@ -51,6 +71,9 @@ export default function Home() {
 
   // Add initial loading state
   const [isInitialLoad, setIsInitialLoad] = useState(true);
+
+  // Dynamic height calculation ref
+  const containerRef = useRef(null);
 
   useEffect(() => {
     // Fetch platforms using centralized store method (handles preview vs frontend mode)
@@ -137,7 +160,7 @@ export default function Home() {
     const platformsToShow = availablePlatforms || [];
 
     return (
-      <ChatSubSection onClick={handleChatSectionClick}>
+      <ChatSubSection onClick={handleChatSectionClick} className="wpchat:pr-9">
         {sendMessageIcon && platformsToShow.length > 0 && !platformsLoading && (
           <ul className='wpchat:flex wpchat:cursor-pointer wpchat:gap-3 wpchat:mb-5 wpchat:items-center wpchat:min-h-[22px]'>
             {platformsToShow.map((platform) => (
@@ -166,7 +189,13 @@ export default function Home() {
     );
   };
 
-  const renderFAQ = () => <ChatFAQ />;
+  const renderFAQ = () => {
+    // Hide FAQ section when there are no FAQs, unless editing the FAQ panel in customizer
+    if (initialLoadComplete && totalFaqs === 0 && !isEditingFaqPanel) {
+      return null;
+    }
+    return <ChatFAQ />;
+  };
 
   // TODO: Replace placeholder when we start implementing AI features
   const renderTalkToAi = () => <>talk to ai</>;
@@ -196,15 +225,34 @@ export default function Home() {
   };
 
   // Memoize filtered keys to avoid recalculating on every render
+  // Always show FAQ section when editing FAQ panel with no FAQs (to display dummy FAQs)
   const filteredKeys = useMemo(
-    () => reorderableKeys.filter((key) => key !== 'wpChatBranding' && visibleMap?.[key] !== false),
-    [reorderableKeys, visibleMap]
+    () => reorderableKeys.filter((key) => {
+      if (key === 'wpChatBranding') return false;
+      // Always show FAQ section when editing with no FAQs, regardless of visibility
+      if (key === 'frequentQuestions' && isEditingFaqPanel && totalFaqs === 0) return true;
+      return visibleMap?.[key] !== false;
+    }),
+    [reorderableKeys, visibleMap, isEditingFaqPanel, totalFaqs]
   );
+
+  // Get content height (no clamping to avoid jumps)
+  const { height: calculatedHeight } = useWidgetHeight(containerRef, {
+    dependencies: [isInitialLoad, platformsLoading, totalFaqs, filteredKeys, route, initialLoadComplete],
+  });
+
+  // Push calculated height to store for parent component
+  useEffect(() => {
+    if (calculatedHeight) {
+      const adjustedHeight = Math.min(calculatedHeight + WIDGET_HEIGHT_BUFFER, WIDGET_MAX_HEIGHT);
+      setWidgetHeight(adjustedHeight);
+    }
+  }, [calculatedHeight, setWidgetHeight]);
 
   // Show loading screen during initial load
   if (isInitialLoad && platformsLoading) {
     return (
-      <div className='wpchat:min-h-[580px] wpchat:p-3 wpchat:[background:var(--wpchat-color-background)] wpchat:flex wpchat:items-center wpchat:justify-center'>
+      <div className='wpchat:p-3 wpchat:[background:var(--wpchat-color-background)] wpchat:flex wpchat:items-center wpchat:justify-center wpchat:min-h-[200px]'>
         <div className='wpchat:text-center'>
           <div className='wpchat:inline-block wpchat:animate-pulse'>
             <div className='wpchat:h-12 wpchat:w-12 wpchat:mx-auto wpchat:mb-4 wpchat:rounded-full wpchat:bg-widget-bg-2'></div>
@@ -216,7 +264,10 @@ export default function Home() {
   }
 
   return (
-    <div className={cn('wpchat:min-h-[580px] wpchat:p-3 wpchat:[background:var(--wpchat-color-background)]', visibleMap?.wpChatBranding && 'wpchat:pb-10')}>
+    <div
+      ref={containerRef}
+      className={cn('wpchat:p-3 wpchat:[background:var(--wpchat-color-background)]', visibleMap?.wpChatBranding && 'wpchat:pb-10')}
+    >
       {headerHeading && (
         <h2
           className={cn(

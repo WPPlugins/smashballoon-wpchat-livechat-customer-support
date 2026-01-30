@@ -62,9 +62,16 @@ export const isValidPhone = (phone) => {
  * @returns {boolean} - Returns true if telegram has valid format
  */
 export const isValidTelegram = (telegram) => {
+  if (!telegram || typeof telegram !== 'string') {
+    return false;
+  }
+
+  // Strip @ prefix if present for username validation
+  const normalizedValue = telegram.trim().replace(/^@/, '');
+
   const phoneRegex = /^\+?[0-9]{10,15}$/; // international format, '+' prefix optional to match backend
   const usernameRegex = /^[a-zA-Z0-9_]{5,32}$/; // alphanumeric + underscores
-  return validateInput(telegram, [phoneRegex, usernameRegex], { minLength: 5 });
+  return validateInput(normalizedValue, [phoneRegex, usernameRegex], { minLength: 5 });
 };
 
 /**
@@ -74,12 +81,19 @@ export const isValidTelegram = (telegram) => {
  * @returns {boolean} - Returns true if valid
  */
 export const isValidMessenger = (messenger) => {
+  if (!messenger || typeof messenger !== 'string') {
+    return false;
+  }
+
+  // Strip @ prefix if present for username validation
+  const normalizedValue = messenger.trim().replace(/^@/, '');
+
   const numericIdRegex = /^[0-9]{10,20}$/;
 
   // Username: 5–50 chars, no trailing dot, no consecutive dots
   const usernameRegex = /^(?!.*\.\.)(?!.*\.$)[a-zA-Z0-9._]{5,50}$/;
 
-  return validateInput(messenger, [numericIdRegex, usernameRegex], {
+  return validateInput(normalizedValue, [numericIdRegex, usernameRegex], {
     minLength: 5,
     customValidator: (v) => !v.startsWith('.'),
   });
@@ -93,9 +107,16 @@ export const isValidMessenger = (messenger) => {
  * @returns {boolean} - Returns true if valid
  */
 export const isValidInstagram = (instagram) => {
+  if (!instagram || typeof instagram !== 'string') {
+    return false;
+  }
+
+  // Strip @ prefix if present for username validation
+  const normalizedValue = instagram.trim().replace(/^@/, '');
+
   const instagramRegex = /^(?!.*\.\.)(?!.*\.$)[a-zA-Z0-9._]{1,30}$/;
 
-  return validateInput(instagram, [instagramRegex], {
+  return validateInput(normalizedValue, [instagramRegex], {
     customValidator: (v) => !v.startsWith('.'),
   });
 };

@@ -1,5 +1,6 @@
 import React, { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import { __ } from '@wordpress/i18n';
+import Alert from '@AC/Alert';
 import Avatar from '@Components/Avatar';
 import ImageUpload from '@AC/ImageUpload';
 import PageLayout from '@AC/PageLayout';
@@ -13,6 +14,9 @@ import { getAvatarFallback } from '@Utils/getAvatarFallback';
 import { freePlatforms } from '@Utils/getPlatforms';
 import { isPro } from '@Utils/isPro';
 import UpgradeToPro from '@AC/UpgradeToPro';
+import PlatformFieldRow from './PlatformFieldRow';
+import { getPlatformConfig } from '@AConfig/platformConfig';
+import { useFieldValidation } from '@AH/useFieldValidation';
 
 const AgentCreateEditPro = isPro ? lazy(() => import('@ACPro/Agent/AgentCreateEditPro')) : null;
 
@@ -93,6 +97,16 @@ export default function AgentCreateEdit({
   const [timingsValue, setTimingsValue] = useState({ startTime: '', endTime: '', weeks: '' });
   const [messagingApps, setMessagingApps] = useState(freePlatforms);
 
+  // Use the field validation hook
+  const {
+    handleFieldChange,
+    handleFieldBlur,
+    getFieldValidationState,
+  } = useFieldValidation({
+    initialValues: platformValues,
+    validationDelay: 1000,
+  });
+
   useEffect(() => {
     if (localAgentData) {
       setCurrentAgentName(localAgentData.name || '');
@@ -127,8 +141,11 @@ export default function AgentCreateEdit({
       return messagingApps;
     }
 
-    // Filter to only show enabled platforms
-    return messagingApps.filter(app => enabledPlatforms[app.slug] === true);
+    // Filter to only show enabled platforms with new format: { enabled: boolean, value: string }
+    return messagingApps.filter(app => {
+      const platform = enabledPlatforms[app.slug];
+      return platform?.enabled === true;
+    });
   }, [messagingApps, enabledPlatforms]);
 
   const avatarFallback = getAvatarFallback(currentAgentName);
@@ -139,8 +156,20 @@ export default function AgentCreateEdit({
         ...prev,
         [slug]: value,
       }));
+
+      // Clear the general platforms error when user starts typing
+      setErrors((prevErrors) => {
+        if (prevErrors.platforms) {
+          const { platforms, ...rest } = prevErrors;
+          return rest;
+        }
+        return prevErrors;
+      });
+
+      // Trigger validation
+      handleFieldChange(slug, value);
     },
-    [],
+    [setErrors, handleFieldChange],
   );
 
   const agentData = useMemo(() => {
@@ -204,37 +233,46 @@ export default function AgentCreateEdit({
         title={__('Contact Details', 'smashballoon-wpchat-livechat-customer-support')}
         description={__('These are platforms customers will get in touch with', 'smashballoon-wpchat-livechat-customer-support')}
       ></TitleDescription>
-      <Separator className='wpchat:mt-8' />
-      {filteredMessagingApps.map((app, index) => (
-        <div key={app.slug}>
-          <TextField
-            label={
-              <div className='wpchat:flex'>
-                <SvgLoader name={app.slug + 'Color'} />
-                <p className='wpchat:text-gray-900 wpchat:my-0 wpchat:ms-3 wpchat:text-base'>
-                  {app.label}
-                </p>
-              </div>
-            }
-            placeholder={app.placeholder}
-            name={app.slug}
-            type='text'
-            isRequired
-            onChange={(value) => {
-              handlePlatformChange(app.slug)(value);
-              if (errors[app.slug]) {
-                setErrors((prevErrors) => ({ ...prevErrors, [app.slug]: '' }));
-              }
-            }}
-            value={platformValues[app.slug] || ''}
-            inputClassName='wpchat:w-full wpchat:md:max-w-[288px]'
-            className='wpchat:grid wpchat:grid-cols-1 wpchat:items-center wpchat:gap-3 wpchat:md:grid-cols-[60fr_40fr]'
-            errorMessage={errors[app.slug]}
-            isInvalid={!!errors[app.slug]}
-          />
-          {index !== filteredMessagingApps.length - 1 && <Separator className='wpchat:mt-4 wpchat:mb-4' />}
-        </div>
-      ))}
+      {errors.platforms && (
+        <Alert
+          variant='error'
+          icon='warning'
+          description={errors.platforms}
+          className='wpchat:mt-4'
+        />
+      )}
+      <Separator className='wpchat:mt-5 wpchat:mb-0' />
+      {filteredMessagingApps.map((app, index) => {
+        const platformConfig = getPlatformConfig(app.slug);
+        // Skip rendering if platform config is not found
+        if (!platformConfig) {
+          return null;
+        }
+
+        const platformValue = platformValues[app.slug] || '';
+        const validationState = getFieldValidationState(
+          app.slug,
+          platformValue,
+          app.slug === 'whatsapp' ? 'phone' : 'username'
+        );
+
+        return (
+          <div key={app.slug}>
+            <PlatformFieldRow
+              platform={platformConfig}
+              value={platformValue}
+              onChange={(value) => {
+                handlePlatformChange(app.slug)(value);
+              }}
+              onBlur={() => handleFieldBlur(app.slug)}
+              validationStatus={validationState.status}
+              validationMessage={validationState.message}
+              isLast={index === filteredMessagingApps.length - 1}
+              borderBottom={true}
+            />
+          </div>
+        );
+      })}
       {!isPro && <UpgradeToPro {...UpgradeToProData} className="wpchat:mt-10"/>}
     </PageLayout>
   );

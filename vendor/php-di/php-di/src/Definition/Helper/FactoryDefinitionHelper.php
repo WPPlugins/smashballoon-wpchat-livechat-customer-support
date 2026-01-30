@@ -9,7 +9,6 @@ use SmashBalloon\WPChat\Vendor\DI\Definition\FactoryDefinition;
  * Helps defining how to create an instance of a class using a factory (callable).
  *
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
- * @internal
  */
 class FactoryDefinitionHelper implements DefinitionHelper
 {
@@ -27,7 +26,7 @@ class FactoryDefinitionHelper implements DefinitionHelper
         $this->factory = $factory;
         $this->decorate = $decorate;
     }
-    public function getDefinition(string $entryName) : FactoryDefinition
+    public function getDefinition(string $entryName): FactoryDefinition
     {
         if ($this->decorate) {
             return new DecoratorDefinition($entryName, $this->factory, $this->parameters);
@@ -47,7 +46,7 @@ class FactoryDefinitionHelper implements DefinitionHelper
      *
      * @return $this
      */
-    public function parameter(string $parameter, mixed $value) : self
+    public function parameter(string $parameter, mixed $value): self
     {
         $this->parameters[$parameter] = $value;
         return $this;

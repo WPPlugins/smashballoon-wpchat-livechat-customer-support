@@ -3,7 +3,7 @@ import { twMerge } from 'tailwind-merge';
 import { tv } from 'tailwind-variants';
 
 export const focusRing = tv({
-  base: 'wpchat:outline wpchat:outline-wp-light-blue-500/20',
+  base: 'wpchat:outline wpchat:outline-wp-light-blue-500-20',
   variants: {
     isFocusVisible: {
       false: 'wpchat:outline-0',

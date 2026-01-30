@@ -8,24 +8,23 @@ namespace SmashBalloon\WPChat\Vendor\DI\Definition;
  *
  * @since 5.0
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
- * @internal
  */
 class DecoratorDefinition extends FactoryDefinition implements Definition, ExtendsPreviousDefinition
 {
     private ?Definition $decorated = null;
-    public function setExtendedDefinition(Definition $definition) : void
+    public function setExtendedDefinition(Definition $definition): void
     {
         $this->decorated = $definition;
     }
-    public function getDecoratedDefinition() : ?Definition
+    public function getDecoratedDefinition(): ?Definition
     {
         return $this->decorated;
     }
-    public function replaceNestedDefinitions(callable $replacer) : void
+    public function replaceNestedDefinitions(callable $replacer): void
     {
         // no nested definitions
     }
-    public function __toString() : string
+    public function __toString(): string
     {
         return 'Decorate(' . $this->getName() . ')';
     }

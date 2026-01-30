@@ -13,7 +13,6 @@ use Attribute;
  *
  * @author Domenic Muskulus <domenic@muskulus.eu>
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
- * @internal
  */
 #[Attribute(Attribute::TARGET_CLASS)]
 class Injectable
@@ -24,7 +23,7 @@ class Injectable
     public function __construct(private ?bool $lazy = null)
     {
     }
-    public function isLazy() : ?bool
+    public function isLazy(): ?bool
     {
         return $this->lazy;
     }

@@ -147,4 +147,7 @@ export const iconLoaders = {
   searchCircle: () => import('@Assets/svg/search-circle.svg?react'),
   pointerClick: () => import('@Assets/svg/pointer-click.svg?react'),
   rateReview: () => import('@Assets/svg/rate-review.svg?react'),
+  OnboardingHome: () => import('@Assets/svg/onboarding/home.svg?react'),
+  photo: () => import('@Assets/svg/photo.svg?react'),
+  history: () => import('@Assets/svg/history.svg?react'),
 };

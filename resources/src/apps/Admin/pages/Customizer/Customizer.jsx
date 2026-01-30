@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import EmbeddedFrontend from '@AC/EmbeddedFrontend';
 import PageLayout from '@AC/PageLayout';
@@ -11,6 +11,7 @@ import { DrillMenu } from './DrillMenu';
 import { menuData } from './menuData';
 import { useEntitlements } from '@AH/useEntitlements';
 import { useMenuStore } from '@DataStore/Customizer/menuStore';
+import useFaqsStore from '@DataStore/faqs/faqsStore';
 /**
  * Customizer component provides a UI for customizing application settings or appearance.
  *
@@ -26,9 +27,11 @@ export default function Customizer() {
   const setDisableChatToggle = useChatStore((s) => s.setDisableChatToggle);
   const setDisableFaqTracking = useChatStore((s) => s.setDisableFaqTracking);
   const setReorder = useChatStore((s) => s.setReorder);
+  const setRoute = useChatStore((s) => s.setRoute);
   const reset = useChatStore((s) => s.reset);
   const { hasFullCustomizerEntitlement } = useEntitlements();
   const resetMenu = useMenuStore((s) => s.reset);
+  const loadFaqs = useFaqsStore((s) => s.loadFaqs);
   const [toast, setToast] = useState({ show: false, message: '' });
   const [isSaving, setIsSaving] = useState(false);
   const [isOpenSideNav, setIsOpenSideNav] = useState(true);
@@ -65,36 +68,26 @@ export default function Customizer() {
   useEffect(() => {
     reset();
     resetMenu(); // Reset drill menu when entering customizer page
+    loadFaqs(); // Load FAQs to determine visibility state
     setDisableFixed(true);
-    setDisableChatToggle(false);
-    setShowChat(true);
+    setDisableChatToggle(true);
     setRootClassName('wpchat:flex wpchat:justify-center');
     setIsPreviewMode(true); // Set preview mode to prevent analytics logging
     setDisableFaqTracking(true); // Disable FAQ click tracking in customizer preview
   }, []); // Intentionally empty - run only once on mount
 
-  // Panels that should close the chat when active
-  const PANELS_WITH_CLOSED_CHAT = ['icon'];
+  // Open chat only after EmbeddedFrontend is fully initialized to avoid race conditions on slow servers
+  const handleFrontendReady = useCallback(() => {
+    setShowChat(true);
+  }, [setShowChat]);
 
-  // Control chat visibility based on panel navigation
+  // Track current panel for frontend preview
   const menuStack = useMenuStore((s) => s.stack);
-  const prevStackLengthRef = React.useRef(menuStack.length);
 
   useEffect(() => {
     const currentPanel = menuStack[menuStack.length - 1];
     const currentSlug = currentPanel?.slug;
-    const prevStackLength = prevStackLengthRef.current;
-
-    // Hide chat when specific panels are active
-    if (PANELS_WITH_CLOSED_CHAT.includes(currentSlug)) {
-      setShowChat(false);
-    }
-    // Show chat when back button is clicked (stack gets smaller)
-    else if (menuStack.length < prevStackLength) {
-      setShowChat(true);
-    }
-
-    prevStackLengthRef.current = menuStack.length;
+    setRoute(currentSlug ? `/panel/${currentSlug}` : '/');
   }, [menuStack]);
 
   useEffect(() => {
@@ -160,7 +153,7 @@ export default function Customizer() {
           <DrillMenu data={menuData} />
         </SideNav>
 
-      <EmbeddedFrontend className='wpchat:me-0 wpchat:ms-auto wpchat:pt-5 wpchat:md:w-[calc(100vw-384px)]' />
+      <EmbeddedFrontend className='wpchat:me-0 wpchat:ms-auto wpchat:pt-5 wpchat:md:w-[calc(100vw-384px)]' showLoader onReady={handleFrontendReady} />
       </div>
       <Toast
         show={toast.show}

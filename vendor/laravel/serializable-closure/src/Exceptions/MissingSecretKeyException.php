@@ -3,7 +3,6 @@
 namespace SmashBalloon\WPChat\Vendor\Laravel\SerializableClosure\Exceptions;
 
 use Exception;
-/** @internal */
 class MissingSecretKeyException extends Exception
 {
     /**

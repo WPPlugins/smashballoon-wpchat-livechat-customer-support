@@ -1,14 +1,14 @@
 # Translation file for WPChat plugin
 msgid ""
 msgstr ""
-"Project-Id-Version: WPChat 1.2.0\n"
+"Project-Id-Version: WPChat 1.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/smashballoon-wpchat-livechat-customer-support\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-12-15T20:30:45+00:00\n"
+"POT-Creation-Date: 2026-01-27T15:04:44+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: smashballoon-wpchat-livechat-customer-support\n"
@@ -473,110 +473,106 @@ msgid "Preserve settings setting"
 msgstr ""
 
 #: src/Common/RestAPI/SettingsEndpoint.php:226
-msgid "Phone number setting"
-msgstr ""
-
-#: src/Common/RestAPI/SettingsEndpoint.php:230
 msgid "Onboarding status setting"
 msgstr ""
 
-#: src/Common/RestAPI/SettingsEndpoint.php:234
+#: src/Common/RestAPI/SettingsEndpoint.php:230
 msgid "FAQ onboarding status"
 msgstr ""
 
-#: src/Common/RestAPI/SettingsEndpoint.php:238
+#: src/Common/RestAPI/SettingsEndpoint.php:234
 msgid "Pro upsell banner status"
 msgstr ""
 
-#: src/Common/RestAPI/SettingsEndpoint.php:242
+#: src/Common/RestAPI/SettingsEndpoint.php:238
 msgid "Smart search enabled status"
 msgstr ""
 
-#: src/Common/RestAPI/SettingsEndpoint.php:246
+#: src/Common/RestAPI/SettingsEndpoint.php:242
 msgid "Agent settings including timings and platforms"
 msgstr ""
 
-#: src/Common/RestAPI/SettingsEndpoint.php:250
+#: src/Common/RestAPI/SettingsEndpoint.php:246
 msgid "Agent timing settings"
 msgstr ""
 
-#: src/Common/RestAPI/SettingsEndpoint.php:254
+#: src/Common/RestAPI/SettingsEndpoint.php:250
 msgid "Agent platform settings"
 msgstr ""
 
-#: src/Common/RestAPI/SettingsEndpoint.php:260
+#: src/Common/RestAPI/SettingsEndpoint.php:256
 msgid "Visibility settings"
 msgstr ""
 
-#: src/Common/RestAPI/SettingsEndpoint.php:264
+#: src/Common/RestAPI/SettingsEndpoint.php:260
 msgid "Visibility mode (include/exclude)"
 msgstr ""
 
-#: src/Common/RestAPI/SettingsEndpoint.php:268
+#: src/Common/RestAPI/SettingsEndpoint.php:264
 msgid "Include settings"
 msgstr ""
 
-#: src/Common/RestAPI/SettingsEndpoint.php:272
+#: src/Common/RestAPI/SettingsEndpoint.php:268
 msgid "Exclude settings"
 msgstr ""
 
-#: src/Common/RestAPI/SettingsEndpoint.php:278
+#: src/Common/RestAPI/SettingsEndpoint.php:274
 msgid "Customizer settings"
 msgstr ""
 
-#: src/Common/RestAPI/SettingsEndpoint.php:282
+#: src/Common/RestAPI/SettingsEndpoint.php:278
 msgid "Theme settings"
 msgstr ""
 
-#: src/Common/RestAPI/SettingsEndpoint.php:286
+#: src/Common/RestAPI/SettingsEndpoint.php:282
 msgid "Header heading settings"
 msgstr ""
 
-#: src/Common/RestAPI/SettingsEndpoint.php:290
+#: src/Common/RestAPI/SettingsEndpoint.php:286
 msgid "Send message settings"
 msgstr ""
 
-#: src/Common/RestAPI/SettingsEndpoint.php:294
+#: src/Common/RestAPI/SettingsEndpoint.php:290
 msgid "Send message heading settings"
 msgstr ""
 
-#: src/Common/RestAPI/SettingsEndpoint.php:298
+#: src/Common/RestAPI/SettingsEndpoint.php:294
 msgid "Send message sub heading settings"
 msgstr ""
 
-#: src/Common/RestAPI/SettingsEndpoint.php:302
+#: src/Common/RestAPI/SettingsEndpoint.php:298
 msgid "FAQ Heading settings"
 msgstr ""
 
-#: src/Common/RestAPI/SettingsEndpoint.php:306
+#: src/Common/RestAPI/SettingsEndpoint.php:302
 msgid "Chatbot Avatar settings"
 msgstr ""
 
-#: src/Common/RestAPI/SettingsEndpoint.php:310
+#: src/Common/RestAPI/SettingsEndpoint.php:306
 msgid "Chatbot Custom Avatar settings"
 msgstr ""
 
-#: src/Common/RestAPI/SettingsEndpoint.php:314
+#: src/Common/RestAPI/SettingsEndpoint.php:310
 msgid "Chatbot Name settings"
 msgstr ""
 
-#: src/Common/RestAPI/SettingsEndpoint.php:318
+#: src/Common/RestAPI/SettingsEndpoint.php:314
 msgid "Chatbot Custom Name settings"
 msgstr ""
 
-#: src/Common/RestAPI/SettingsEndpoint.php:322
+#: src/Common/RestAPI/SettingsEndpoint.php:318
 msgid "Brand color (Hue value)"
 msgstr ""
 
-#: src/Common/RestAPI/SettingsEndpoint.php:329
+#: src/Common/RestAPI/SettingsEndpoint.php:325
 msgid "Keys of reorderable sections"
 msgstr ""
 
-#: src/Common/RestAPI/SettingsEndpoint.php:333
+#: src/Common/RestAPI/SettingsEndpoint.php:329
 msgid "Map of visible sections"
 msgstr ""
 
-#: src/Common/RestAPI/SettingsEndpoint.php:337
+#: src/Common/RestAPI/SettingsEndpoint.php:333
 msgid "Chat input variation"
 msgstr ""
 
@@ -653,9 +649,11 @@ msgstr ""
 #: src/Common/Services/AdminPagesService.php:100
 #: src/Common/Services/AdminPagesService.php:101
 #: resources/src/apps/Admin/components/Dashboard/FeatureCards.jsx:10
+#: resources/src/apps/Admin/pages/Customizer/Panels/FAQPanel.jsx:42
+#: resources/src/apps/Admin/pages/Customizer/Panels/SendMessagePanel.jsx:40
 #: resources/src/apps/Admin/pages/Funnel/Funnel.jsx:174
 #: resources/src/apps/Admin/pages/Visibility.jsx:123
-#: resources/src/pro/apps/Admin/pages/Funnel/FunnelSingle.jsx:157
+#: resources/src/pro/apps/Admin/pages/Funnel/FunnelSingle.jsx:154
 #: resources/src/pro/apps/Admin/pages/Funnel/FunnelVisibility.jsx:118
 msgid "Visibility"
 msgstr ""
@@ -669,8 +667,8 @@ msgstr ""
 #: src/Common/Services/AdminPagesService.php:120
 #: resources/src/apps/Admin/components/Dashboard/FeatureCards.jsx:16
 #: resources/src/apps/Admin/pages/Agent/Agent.jsx:113
-#: resources/src/apps/Admin/pages/Agent/AgentSettings.jsx:152
-#: resources/src/apps/Admin/pages/Agent/AgentSingle.jsx:209
+#: resources/src/apps/Admin/pages/Agent/AgentSettings.jsx:163
+#: resources/src/apps/Admin/pages/Agent/AgentSingle.jsx:228
 msgid "Agents"
 msgstr ""
 
@@ -689,14 +687,14 @@ msgstr ""
 #: resources/src/apps/Admin/pages/Funnel/Funnel.jsx:142
 #: resources/src/apps/Admin/pages/Funnel/FunnelWelcome.jsx:62
 #: resources/src/pro/apps/Admin/pages/Funnel/FunnelCreateEdit.jsx:217
-#: resources/src/pro/apps/Admin/pages/Funnel/FunnelSingle.jsx:144
+#: resources/src/pro/apps/Admin/pages/Funnel/FunnelSingle.jsx:141
 #: resources/src/pro/apps/Admin/pages/Funnel/FunnelVisibility.jsx:116
 msgid "Chat Funnels"
 msgstr ""
 
 #: src/Common/Services/AdminPagesService.php:146
 #: src/Common/Services/AdminPagesService.php:147
-#: resources/src/apps/Admin/pages/Agent/AgentSettings.jsx:153
+#: resources/src/apps/Admin/pages/Agent/AgentSettings.jsx:164
 #: resources/src/apps/Admin/pages/Settings.jsx:307
 msgid "Settings"
 msgstr ""
@@ -1172,29 +1170,29 @@ msgstr ""
 msgid "Failed to install Pro plugin: %s"
 msgstr ""
 
-#: src/Common/Services/SettingsService.php:98
+#: src/Common/Services/SettingsService.php:96
 #: resources/src/apps/Admin/pages/Customizer/Panels/HeaderPanel.jsx:23
-#: resources/src/apps/Admin/pages/Customizer/Panels/SendMessagePanel.jsx:60
+#: resources/src/apps/Admin/pages/Customizer/Panels/SendMessagePanel.jsx:80
 #: resources/src/apps/Admin/pages/Customizer/Panels/TalkToAiPanel.jsx:36
 #: resources/src/apps/Frontend/data/Chat/chatStore.js:41
 msgid "How can we help you?"
 msgstr ""
 
-#: src/Common/Services/SettingsService.php:99
-#: resources/src/apps/Admin/pages/Customizer/Panels/SendMessagePanel.jsx:48
+#: src/Common/Services/SettingsService.php:97
+#: resources/src/apps/Admin/pages/Customizer/Panels/SendMessagePanel.jsx:68
 #: resources/src/apps/Admin/pages/Customizer/Panels/TalkToAiPanel.jsx:24
 #: resources/src/apps/Frontend/data/Chat/chatStore.js:45
 msgid "Send us a message"
 msgstr ""
 
-#: src/Common/Services/SettingsService.php:100
+#: src/Common/Services/SettingsService.php:98
 #: resources/src/apps/Frontend/data/Chat/chatStore.js:46
 msgid "on a platform of your choice"
 msgstr ""
 
-#: src/Common/Services/SettingsService.php:101
+#: src/Common/Services/SettingsService.php:99
 #: resources/src/apps/Admin/components/Onboarding/Steps/ConfigureFeatures.jsx:29
-#: resources/src/apps/Admin/pages/Customizer/Panels/FAQPanel.jsx:27
+#: resources/src/apps/Admin/pages/Customizer/Panels/FAQPanel.jsx:56
 #: resources/src/apps/Frontend/data/Chat/chatStore.js:50
 msgid "Frequently Asked Questions"
 msgstr ""
@@ -1305,66 +1303,66 @@ msgstr ""
 msgid "Block image must be a valid URL."
 msgstr ""
 
-#: resources/src/apps/Admin/components/Agent/AgentCreateEdit.jsx:38
+#: resources/src/apps/Admin/components/Agent/AgentCreateEdit.jsx:42
 msgid "Upgrade to add agent availability timings "
 msgstr ""
 
-#: resources/src/apps/Admin/components/Agent/AgentCreateEdit.jsx:42
+#: resources/src/apps/Admin/components/Agent/AgentCreateEdit.jsx:46
 msgid "Add specific days when your agents are available and WPChat handles the routing to the available agent"
 msgstr ""
 
-#: resources/src/apps/Admin/components/Agent/AgentCreateEdit.jsx:49
+#: resources/src/apps/Admin/components/Agent/AgentCreateEdit.jsx:53
 #: resources/src/apps/Admin/components/Onboarding/Steps/ConfigureFeatures.jsx:64
 msgid "Add multiple agents"
 msgstr ""
 
-#: resources/src/apps/Admin/components/Agent/AgentCreateEdit.jsx:50
+#: resources/src/apps/Admin/components/Agent/AgentCreateEdit.jsx:54
 msgid "Divide your support request into multiple team members with unlimited agents"
 msgstr ""
 
-#: resources/src/apps/Admin/components/Agent/AgentCreateEdit.jsx:57
+#: resources/src/apps/Admin/components/Agent/AgentCreateEdit.jsx:61
 msgid "Add agent schedules"
 msgstr ""
 
-#: resources/src/apps/Admin/components/Agent/AgentCreateEdit.jsx:58
+#: resources/src/apps/Admin/components/Agent/AgentCreateEdit.jsx:62
 msgid "Add days and hour availability for each agent to only send them request when available"
 msgstr ""
 
-#: resources/src/apps/Admin/components/Agent/AgentCreateEdit.jsx:65
+#: resources/src/apps/Admin/components/Agent/AgentCreateEdit.jsx:69
 msgid "Add off hour rules"
 msgstr ""
 
-#: resources/src/apps/Admin/components/Agent/AgentCreateEdit.jsx:66
+#: resources/src/apps/Admin/components/Agent/AgentCreateEdit.jsx:70
 msgid "Add smart rules for requests when no agents are available"
 msgstr ""
 
-#: resources/src/apps/Admin/components/Agent/AgentCreateEdit.jsx:172
+#: resources/src/apps/Admin/components/Agent/AgentCreateEdit.jsx:201
 msgid "Profile Picture"
 msgstr ""
 
-#: resources/src/apps/Admin/components/Agent/AgentCreateEdit.jsx:173
+#: resources/src/apps/Admin/components/Agent/AgentCreateEdit.jsx:202
 msgid "Upload a square image that represents your agent. This will be displayed to customers during chat conversations."
 msgstr ""
 
-#: resources/src/apps/Admin/components/Agent/AgentCreateEdit.jsx:182
+#: resources/src/apps/Admin/components/Agent/AgentCreateEdit.jsx:211
 msgid "Agent Name"
 msgstr ""
 
-#: resources/src/apps/Admin/components/Agent/AgentCreateEdit.jsx:204
+#: resources/src/apps/Admin/components/Agent/AgentCreateEdit.jsx:233
 msgid "Contact Details"
 msgstr ""
 
-#: resources/src/apps/Admin/components/Agent/AgentCreateEdit.jsx:205
+#: resources/src/apps/Admin/components/Agent/AgentCreateEdit.jsx:234
 msgid "These are platforms customers will get in touch with"
 msgstr ""
 
 #: resources/src/apps/Admin/components/Agent/AgentSingleItem.jsx:106
-#: resources/src/apps/Admin/pages/Agent/AgentSingle.jsx:212
+#: resources/src/apps/Admin/pages/Agent/AgentSingle.jsx:231
 #: resources/src/apps/Admin/pages/Faq/Faq.jsx:279
 #: resources/src/apps/Admin/pages/Funnel/Funnel.jsx:216
 #: resources/src/pro/apps/Admin/components/Funnels/VisibilityTags.jsx:80
 #: resources/src/pro/apps/Admin/pages/Funnel/FunnelCreateEdit.jsx:239
-#: resources/src/pro/apps/Admin/pages/Funnel/FunnelSingle.jsx:166
+#: resources/src/pro/apps/Admin/pages/Funnel/FunnelSingle.jsx:163
 msgid "Edit"
 msgstr ""
 
@@ -1390,6 +1388,26 @@ msgstr ""
 
 #: resources/src/apps/Admin/components/Agent/PlatformCoverageWarning.jsx:89
 msgid "Platform Configuration Warning"
+msgstr ""
+
+#: resources/src/apps/Admin/components/Agent/PlatformValidation.jsx:179
+msgid "Verifying..."
+msgstr ""
+
+#: resources/src/apps/Admin/components/Agent/PlatformValidation.jsx:188
+msgid "Phone number is valid"
+msgstr ""
+
+#: resources/src/apps/Admin/components/Agent/PlatformValidation.jsx:189
+msgid "Username is valid"
+msgstr ""
+
+#: resources/src/apps/Admin/components/Agent/PlatformValidation.jsx:195
+msgid "Phone number is not valid"
+msgstr ""
+
+#: resources/src/apps/Admin/components/Agent/PlatformValidation.jsx:196
+msgid "Please enter a valid username"
 msgstr ""
 
 #: resources/src/apps/Admin/components/Analytics/AgentStats.jsx:18
@@ -1669,54 +1687,55 @@ msgstr ""
 msgid "Add often asked questions upfront and save time"
 msgstr ""
 
-#: resources/src/apps/Admin/components/Dashboard/OverviewCard.jsx:78
+#: resources/src/apps/Admin/components/Dashboard/OverviewCard.jsx:74
 msgid "Your WPChat is live"
 msgstr ""
 
-#: resources/src/apps/Admin/components/Dashboard/OverviewCard.jsx:81
+#: resources/src/apps/Admin/components/Dashboard/OverviewCard.jsx:77
 msgid "Your WPChat is live and visible on all pages."
 msgstr ""
 
-#: resources/src/apps/Admin/components/Dashboard/OverviewCard.jsx:83
+#: resources/src/apps/Admin/components/Dashboard/OverviewCard.jsx:79
 msgid "Your WPChat is live and visible on all pages except those you have excluded."
 msgstr ""
 
-#: resources/src/apps/Admin/components/Dashboard/OverviewCard.jsx:88
+#: resources/src/apps/Admin/components/Dashboard/OverviewCard.jsx:84
 msgid "Your WPChat is live and visible only on the pages you have selected."
 msgstr ""
 
-#: resources/src/apps/Admin/components/Dashboard/OverviewCard.jsx:94
+#: resources/src/apps/Admin/components/Dashboard/OverviewCard.jsx:90
 msgid "Your WPChat is not live"
 msgstr ""
 
-#: resources/src/apps/Admin/components/Dashboard/OverviewCard.jsx:95
+#: resources/src/apps/Admin/components/Dashboard/OverviewCard.jsx:91
 msgid "Your WPChat is currently not visible on any page(s)."
 msgstr ""
 
-#: resources/src/apps/Admin/components/Dashboard/OverviewCard.jsx:134
+#: resources/src/apps/Admin/components/Dashboard/OverviewCard.jsx:130
 msgid "Customise"
 msgstr ""
 
-#: resources/src/apps/Admin/components/Dashboard/OverviewCard.jsx:142
-#: resources/src/apps/Admin/components/Dashboard/OverviewCard.jsx:168
+#: resources/src/apps/Admin/components/Dashboard/OverviewCard.jsx:138
+#: resources/src/apps/Admin/components/Dashboard/OverviewCard.jsx:164
 #: resources/src/apps/Admin/components/Faq/FaqCreateEdit.jsx:194
 #: resources/src/apps/Admin/pages/Faq/Faq.jsx:194
 #: resources/src/apps/Admin/pages/Faq/Faq.jsx:385
+#: resources/src/apps/Frontend/components/ChatSubSection.jsx:36
 #: resources/src/pro/apps/Admin/pages/Funnel/FunnelCreateEdit.jsx:353
-#: resources/src/pro/apps/Admin/pages/Funnel/FunnelSingle.jsx:129
-#: resources/src/pro/apps/Admin/pages/Funnel/FunnelSingle.jsx:133
-#: resources/src/pro/apps/Admin/pages/Funnel/FunnelSingle.jsx:252
+#: resources/src/pro/apps/Admin/pages/Funnel/FunnelSingle.jsx:126
+#: resources/src/pro/apps/Admin/pages/Funnel/FunnelSingle.jsx:130
+#: resources/src/pro/apps/Admin/pages/Funnel/FunnelSingle.jsx:249
 #: resources/src/pro/apps/Admin/pages/Funnel/FunnelVisibility.jsx:108
 #: resources/src/pro/apps/Admin/pages/Funnel/FunnelVisibility.jsx:144
 msgid "Preview"
 msgstr ""
 
-#: resources/src/apps/Admin/components/Dashboard/OverviewCard.jsx:153
+#: resources/src/apps/Admin/components/Dashboard/OverviewCard.jsx:149
 msgid "Visibility Settings"
 msgstr ""
 
 #: resources/src/apps/Admin/components/DefaultModal.jsx:46
-#: resources/src/apps/Admin/pages/Agent/AgentSingle.jsx:199
+#: resources/src/apps/Admin/pages/Agent/AgentSingle.jsx:218
 #: resources/src/apps/Admin/pages/Faq/FaqSingle.jsx:216
 #: resources/src/pro/apps/Admin/components/Funnels/OptionEditor.jsx:109
 msgid "Cancel"
@@ -1724,7 +1743,7 @@ msgstr ""
 
 #: resources/src/apps/Admin/components/DefaultModal.jsx:84
 #: resources/src/apps/Admin/components/Onboarding/ProFeaturesModal.jsx:71
-#: resources/src/apps/Admin/pages/Customizer/Customizer.jsx:136
+#: resources/src/apps/Admin/pages/Customizer/Customizer.jsx:129
 msgid "Close"
 msgstr ""
 
@@ -1795,12 +1814,12 @@ msgid "How your FAQ will look like in the chatbot"
 msgstr ""
 
 #: resources/src/apps/Admin/components/Faq/FaqToken.jsx:141
-#: resources/src/apps/Admin/pages/Agent/AgentSettings.jsx:179
+#: resources/src/apps/Admin/pages/Agent/AgentSettings.jsx:190
 msgid "Disable"
 msgstr ""
 
 #: resources/src/apps/Admin/components/Faq/FaqToken.jsx:142
-#: resources/src/apps/Admin/pages/Agent/AgentSettings.jsx:177
+#: resources/src/apps/Admin/pages/Agent/AgentSettings.jsx:188
 msgid "Enable"
 msgstr ""
 
@@ -1844,10 +1863,14 @@ msgstr ""
 
 #: resources/src/apps/Admin/components/Faq/FaqToken.jsx:233
 #: resources/src/apps/Admin/components/Faq/FaqToken.jsx:249
+#: resources/src/apps/Admin/config/platformConfig.js:18
+#: resources/src/apps/Admin/config/platformConfig.js:19
+#: resources/src/apps/Admin/pages/Customizer/Panels/ColorPalettePanel.jsx:52
 #: resources/src/apps/Admin/pages/Home/GettingStarted.jsx:81
 #: resources/src/apps/Admin/pages/Home/GettingStarted.jsx:91
 #: resources/src/apps/Admin/pages/Home/GettingStarted.jsx:101
 #: resources/src/utils/getPlatformNameBySlug.jsx:12
+#: resources/src/utils/getPlatforms.jsx:6
 msgid "WhatsApp"
 msgstr ""
 
@@ -1964,7 +1987,7 @@ msgid "Activate and Complete Setup"
 msgstr ""
 
 #: resources/src/apps/Admin/components/Onboarding/OnboardingNavigation.jsx:63
-#: resources/src/apps/Admin/pages/Customizer/DrillMenu.jsx:426
+#: resources/src/apps/Admin/pages/Customizer/DrillMenu.jsx:469
 msgid "Back"
 msgstr ""
 
@@ -2170,14 +2193,6 @@ msgstr ""
 msgid "Upgrade in a single click by adding your license key below"
 msgstr ""
 
-#: resources/src/apps/Admin/components/Onboarding/Steps/PhoneNumber.jsx:41
-msgid "Phone number is not valid"
-msgstr ""
-
-#: resources/src/apps/Admin/components/Onboarding/Steps/PhoneNumber.jsx:213
-msgid "onboarding-messenger-background"
-msgstr ""
-
 #: resources/src/apps/Admin/components/Onboarding/Steps/SelectTheme.jsx:76
 msgid "Theme"
 msgstr ""
@@ -2188,6 +2203,14 @@ msgstr ""
 
 #: resources/src/apps/Admin/components/Onboarding/Steps/SelectTheme.jsx:80
 msgid "Don't worry about the colors. You can change them later!"
+msgstr ""
+
+#: resources/src/apps/Admin/components/Onboarding/Steps/SupportChannels.jsx:96
+msgid "Support Channels"
+msgstr ""
+
+#: resources/src/apps/Admin/components/Onboarding/Steps/SupportChannels.jsx:98
+msgid "The platforms you add here will be added when a user wants to get in touch with you"
 msgstr ""
 
 #: resources/src/apps/Admin/components/ProLicenseNotice.jsx:29
@@ -2272,6 +2295,10 @@ msgstr ""
 
 #: resources/src/apps/Admin/components/ui/MultipleComboBox.jsx:137
 msgid "Start typing to search for a page, category, tag or custom post type."
+msgstr ""
+
+#: resources/src/apps/Admin/components/ui/Switch.jsx:55
+msgid "Toggle switch"
 msgstr ""
 
 #: resources/src/apps/Admin/components/ui/TextField.jsx:112
@@ -2385,11 +2412,11 @@ msgid "Hide chat assistant from all pages."
 msgstr ""
 
 #: resources/src/apps/Admin/config/onboardingSteps.js:13
-msgid "Enter a phone number"
+msgid "Add your support channels"
 msgstr ""
 
 #: resources/src/apps/Admin/config/onboardingSteps.js:14
-msgid "Users will be redirected to this number in WhatsApp"
+msgid "Add at least one channel. You can always add more later."
 msgstr ""
 
 #: resources/src/apps/Admin/config/onboardingSteps.js:20
@@ -2406,6 +2433,134 @@ msgstr ""
 
 #: resources/src/apps/Admin/config/onboardingSteps.js:29
 msgid "Which pages would you want the chatbot to be displayed in"
+msgstr ""
+
+#: resources/src/apps/Admin/config/platformConfig.js:21
+msgid "+1 (555) 000-0000"
+msgstr ""
+
+#: resources/src/apps/Admin/config/platformConfig.js:23
+msgid "Where to find your WhatsApp number"
+msgstr ""
+
+#. translators: %1$s and %2$s are opening/closing bold tags
+#: resources/src/apps/Admin/config/platformConfig.js:26
+#, js-format
+msgid "Open %1$sWhatsApp%2$s and go to %1$sSettings%2$s"
+msgstr ""
+
+#. translators: %1$s and %2$s are opening/closing bold tags
+#: resources/src/apps/Admin/config/platformConfig.js:28
+#, js-format
+msgid "Tap your %1$sprofile%2$s at the top. Your phone number is displayed there."
+msgstr ""
+
+#: resources/src/apps/Admin/config/platformConfig.js:36
+#: resources/src/apps/Admin/config/platformConfig.js:37
+#: resources/src/utils/getPlatformNameBySlug.jsx:18
+#: resources/src/utils/getPlatforms.jsx:21
+msgid "Instagram"
+msgstr ""
+
+#: resources/src/apps/Admin/config/platformConfig.js:39
+#: resources/src/apps/Admin/config/platformConfig.js:59
+msgid "username"
+msgstr ""
+
+#: resources/src/apps/Admin/config/platformConfig.js:41
+msgid "Where to find the Instagram Username"
+msgstr ""
+
+#. translators: %1$s and %2$s are opening/closing bold tags
+#: resources/src/apps/Admin/config/platformConfig.js:44
+#, js-format
+msgid "Open the %1$sInstagram%2$s app"
+msgstr ""
+
+#. translators: %1$s and %2$s are opening/closing bold tags
+#: resources/src/apps/Admin/config/platformConfig.js:46
+#, js-format
+msgid "Tap your %1$sprofile%2$s (bottom right)"
+msgstr ""
+
+#. translators: %1$s and %2$s are opening/closing bold tags
+#: resources/src/apps/Admin/config/platformConfig.js:48
+#, js-format
+msgid "Your username is at the top of the screen — it starts with %1$s@%2$s"
+msgstr ""
+
+#: resources/src/apps/Admin/config/platformConfig.js:56
+#: resources/src/apps/Admin/config/platformConfig.js:57
+#: resources/src/utils/getPlatformNameBySlug.jsx:14
+#: resources/src/utils/getPlatforms.jsx:11
+msgid "Telegram"
+msgstr ""
+
+#: resources/src/apps/Admin/config/platformConfig.js:61
+msgid "Where to find the Telegram Username"
+msgstr ""
+
+#. translators: %1$s and %2$s are opening/closing bold tags
+#: resources/src/apps/Admin/config/platformConfig.js:64
+#, js-format
+msgid "Open the %1$sTelegram%2$s app on your phone or desktop"
+msgstr ""
+
+#. translators: %1$s and %2$s are opening/closing bold tags
+#: resources/src/apps/Admin/config/platformConfig.js:66
+#, js-format
+msgid "Tap the %1$s☰ menu%2$s (top left on Android) or go to %1$sSettings%2$s (iOS/desktop)"
+msgstr ""
+
+#. translators: %1$s and %2$s are opening/closing bold tags
+#: resources/src/apps/Admin/config/platformConfig.js:68
+#, js-format
+msgid "Tap on your %1$sprofile%2$s at the top. Look for %1$sUsername%2$s — it starts with @"
+msgstr ""
+
+#: resources/src/apps/Admin/config/platformConfig.js:70
+#: resources/src/apps/Admin/config/platformConfig.js:90
+msgid "Don't have a username?"
+msgstr ""
+
+#: resources/src/apps/Admin/config/platformConfig.js:71
+msgid "In the same profile section, you can tap \"Username\" and create one"
+msgstr ""
+
+#: resources/src/apps/Admin/config/platformConfig.js:76
+#: resources/src/apps/Admin/config/platformConfig.js:77
+#: resources/src/utils/getPlatformNameBySlug.jsx:16
+msgid "Messenger"
+msgstr ""
+
+#: resources/src/apps/Admin/config/platformConfig.js:79
+msgid "username or page ID"
+msgstr ""
+
+#: resources/src/apps/Admin/config/platformConfig.js:81
+msgid "Where to find the Facebook page username"
+msgstr ""
+
+#. translators: %1$s and %2$s are opening/closing bold tags
+#: resources/src/apps/Admin/config/platformConfig.js:84
+#, js-format
+msgid "Open %1$sFacebook%2$s and go to your %1$sPage%2$s"
+msgstr ""
+
+#. translators: %1$s and %2$s are opening/closing bold tags
+#: resources/src/apps/Admin/config/platformConfig.js:86
+#, js-format
+msgid "Look at the %1$sURL%2$s — it's the part after %1$sfacebook.com/%2$s"
+msgstr ""
+
+#. translators: %1$s and %2$s are opening/closing bold tags
+#: resources/src/apps/Admin/config/platformConfig.js:88
+#, js-format
+msgid "Example: facebook.com/coffeeshop → username is %1$scoffeeshop%2$s"
+msgstr ""
+
+#: resources/src/apps/Admin/config/platformConfig.js:91
+msgid "You can use your Page ID instead. Look for the long number in the URL (e.g., facebook.com/profile.php?id=123456789)"
 msgstr ""
 
 #: resources/src/apps/Admin/data/funnels/funnelsApi.js:14
@@ -2643,35 +2798,35 @@ msgstr ""
 msgid "Agent Settings"
 msgstr ""
 
-#: resources/src/apps/Admin/pages/Agent/AgentSettings.jsx:73
+#: resources/src/apps/Admin/pages/Agent/AgentSettings.jsx:82
 msgid "Disable contact option"
 msgstr ""
 
-#: resources/src/apps/Admin/pages/Agent/AgentSettings.jsx:74
+#: resources/src/apps/Admin/pages/Agent/AgentSettings.jsx:83
 msgid "Disable all contact methods when agents are offline. Customers will see business hours."
 msgstr ""
 
-#: resources/src/apps/Admin/pages/Agent/AgentSettings.jsx:81
+#: resources/src/apps/Admin/pages/Agent/AgentSettings.jsx:90
 msgid "Redirect to an off-hours agent"
 msgstr ""
 
-#: resources/src/apps/Admin/pages/Agent/AgentSettings.jsx:82
+#: resources/src/apps/Admin/pages/Agent/AgentSettings.jsx:91
 msgid "Redirect to an agent of your choice"
 msgstr ""
 
-#: resources/src/apps/Admin/pages/Agent/AgentSettings.jsx:103
+#: resources/src/apps/Admin/pages/Agent/AgentSettings.jsx:114
 msgid "At least one platform must be active before saving."
 msgstr ""
 
-#: resources/src/apps/Admin/pages/Agent/AgentSettings.jsx:125
-#: resources/src/apps/Admin/pages/Customizer/Customizer.jsx:58
-#: resources/src/apps/Admin/pages/Onboarding.jsx:201
+#: resources/src/apps/Admin/pages/Agent/AgentSettings.jsx:136
+#: resources/src/apps/Admin/pages/Customizer/Customizer.jsx:61
+#: resources/src/apps/Admin/pages/Onboarding.jsx:248
 #: resources/src/apps/Admin/pages/Settings.jsx:164
 msgid "Settings saved successfully"
 msgstr ""
 
-#: resources/src/apps/Admin/pages/Agent/AgentSettings.jsx:141
-#: resources/src/apps/Admin/pages/Agent/AgentSingle.jsx:195
+#: resources/src/apps/Admin/pages/Agent/AgentSettings.jsx:152
+#: resources/src/apps/Admin/pages/Agent/AgentSingle.jsx:214
 #: resources/src/apps/Admin/pages/Faq/FaqSingle.jsx:208
 #: resources/src/apps/Admin/pages/Settings.jsx:295
 #: resources/src/apps/Admin/pages/Visibility.jsx:112
@@ -2680,9 +2835,9 @@ msgstr ""
 msgid "Save Changes"
 msgstr ""
 
-#: resources/src/apps/Admin/pages/Agent/AgentSettings.jsx:143
-#: resources/src/apps/Admin/pages/Agent/AgentSingle.jsx:196
-#: resources/src/apps/Admin/pages/Customizer/Customizer.jsx:114
+#: resources/src/apps/Admin/pages/Agent/AgentSettings.jsx:154
+#: resources/src/apps/Admin/pages/Agent/AgentSingle.jsx:215
+#: resources/src/apps/Admin/pages/Customizer/Customizer.jsx:107
 #: resources/src/apps/Admin/pages/Faq/FaqSingle.jsx:211
 #: resources/src/apps/Admin/pages/Settings.jsx:296
 #: resources/src/apps/Admin/pages/Visibility.jsx:114
@@ -2692,37 +2847,37 @@ msgstr ""
 msgid "Save"
 msgstr ""
 
-#: resources/src/apps/Admin/pages/Agent/AgentSettings.jsx:170
+#: resources/src/apps/Admin/pages/Agent/AgentSettings.jsx:181
 #: resources/src/pro/apps/Admin/components/Agent/AgentCreateEditPro.jsx:57
 msgid "Timings"
 msgstr ""
 
-#: resources/src/apps/Admin/pages/Agent/AgentSettings.jsx:171
+#: resources/src/apps/Admin/pages/Agent/AgentSettings.jsx:182
 msgid "Each support agent can have their own timings. Chat Assistant will use these timings to smartly route requests."
 msgstr ""
 
-#: resources/src/apps/Admin/pages/Agent/AgentSettings.jsx:186
+#: resources/src/apps/Admin/pages/Agent/AgentSettings.jsx:197
 msgid "Off hours rules"
 msgstr ""
 
-#: resources/src/apps/Admin/pages/Agent/AgentSettings.jsx:187
+#: resources/src/apps/Admin/pages/Agent/AgentSettings.jsx:198
 msgid "In case no agents are available, these rules would be followed"
 msgstr ""
 
-#: resources/src/apps/Admin/pages/Agent/AgentSettings.jsx:232
+#: resources/src/apps/Admin/pages/Agent/AgentSettings.jsx:243
 msgid "Select Agent"
 msgstr ""
 
-#: resources/src/apps/Admin/pages/Agent/AgentSettings.jsx:254
+#: resources/src/apps/Admin/pages/Agent/AgentSettings.jsx:265
 msgid "Platforms"
 msgstr ""
 
-#: resources/src/apps/Admin/pages/Agent/AgentSettings.jsx:255
+#: resources/src/apps/Admin/pages/Agent/AgentSettings.jsx:266
 msgid "Your customers will be provided option to get in touch with on the following platforms"
 msgstr ""
 
 #: resources/src/apps/Admin/pages/Agent/AgentSingle.jsx:39
-#: resources/src/apps/Admin/pages/Agent/AgentSingle.jsx:168
+#: resources/src/apps/Admin/pages/Agent/AgentSingle.jsx:187
 msgid "Agent saved successfully"
 msgstr ""
 
@@ -2754,26 +2909,51 @@ msgstr ""
 msgid "Please enter a valid phone number with country code for iMessage (e.g., +1234567890)."
 msgstr ""
 
-#: resources/src/apps/Admin/pages/Agent/AgentSingle.jsx:158
-msgid "Agent updated successfully"
+#: resources/src/apps/Admin/pages/Agent/AgentSingle.jsx:159
+msgid "Please add at least one valid platform contact method."
 msgstr ""
 
 #: resources/src/apps/Admin/pages/Agent/AgentSingle.jsx:177
+msgid "Agent updated successfully"
+msgstr ""
+
+#: resources/src/apps/Admin/pages/Agent/AgentSingle.jsx:196
 msgid "[WPC-AGT-007] Error saving agent data"
 msgstr ""
 
-#: resources/src/apps/Admin/pages/Agent/AgentSingle.jsx:213
+#: resources/src/apps/Admin/pages/Agent/AgentSingle.jsx:232
 #: resources/src/pro/apps/Admin/pages/Funnel/FunnelCreateEdit.jsx:238
 msgid "Create"
 msgstr ""
 
-#: resources/src/apps/Admin/pages/Customizer/Customizer.jsx:135
+#: resources/src/apps/Admin/pages/Customizer/Customizer.jsx:128
 msgid "Close Editor"
 msgstr ""
 
-#: resources/src/apps/Admin/pages/Customizer/Customizer.jsx:147
-#: resources/src/apps/Admin/pages/Customizer/Customizer.jsx:150
+#: resources/src/apps/Admin/pages/Customizer/Customizer.jsx:140
+#: resources/src/apps/Admin/pages/Customizer/Customizer.jsx:143
 msgid "Chat Assistant Editor"
+msgstr ""
+
+#: resources/src/apps/Admin/pages/Customizer/DrillMenu.jsx:134
+#: resources/src/apps/Admin/pages/Customizer/DrillMenu.jsx:151
+#: resources/src/pro/apps/Admin/pages/Funnel/FunnelCreateEdit.jsx:255
+msgid "Hide"
+msgstr ""
+
+#: resources/src/apps/Admin/pages/Customizer/DrillMenu.jsx:134
+#: resources/src/apps/Admin/pages/Customizer/DrillMenu.jsx:151
+#: resources/src/pro/apps/Admin/pages/Funnel/FunnelCreateEdit.jsx:256
+msgid "Show"
+msgstr ""
+
+#: resources/src/apps/Admin/pages/Customizer/menuData.jsx:73
+msgid "This section is hidden. Add some FAQs to start displaying it."
+msgstr ""
+
+#: resources/src/apps/Admin/pages/Customizer/menuData.jsx:74
+#: resources/src/apps/Admin/pages/Customizer/Panels/FAQPanel.jsx:38
+msgid "This section can be enabled once you add your first question."
 msgstr ""
 
 #: resources/src/apps/Admin/pages/Customizer/Panels/AssistantAvatarPanel.jsx:53
@@ -2804,13 +2984,8 @@ msgstr ""
 msgid "Mystic Bloom"
 msgstr ""
 
-#: resources/src/apps/Admin/pages/Customizer/Panels/ColorPalettePanel.jsx:52
-#: resources/src/utils/getPlatforms.jsx:6
-msgid "Whatsapp"
-msgstr ""
-
 #: resources/src/apps/Admin/pages/Customizer/Panels/ColorPalettePanel.jsx:57
-msgid "Whatsapp Dark"
+msgid "WhatsApp Dark"
 msgstr ""
 
 #: resources/src/apps/Admin/pages/Customizer/Panels/ColorPalettePanel.jsx:62
@@ -2829,41 +3004,50 @@ msgstr ""
 msgid "Choose from pre-selected colors that look great"
 msgstr ""
 
-#: resources/src/apps/Admin/pages/Customizer/Panels/FAQPanel.jsx:24
+#: resources/src/apps/Admin/pages/Customizer/Panels/FAQPanel.jsx:46
+msgid "Add FAQs to enable this section"
+msgstr ""
+
+#: resources/src/apps/Admin/pages/Customizer/Panels/FAQPanel.jsx:47
+#: resources/src/apps/Admin/pages/Customizer/Panels/SendMessagePanel.jsx:43
+msgid "Let visitors see this section"
+msgstr ""
+
+#: resources/src/apps/Admin/pages/Customizer/Panels/FAQPanel.jsx:53
 #: resources/src/apps/Admin/pages/Customizer/Panels/HeaderPanel.jsx:20
-#: resources/src/apps/Admin/pages/Customizer/Panels/SendMessagePanel.jsx:45
+#: resources/src/apps/Admin/pages/Customizer/Panels/SendMessagePanel.jsx:65
 #: resources/src/apps/Admin/pages/Customizer/Panels/TalkToAiPanel.jsx:21
 msgid "Text"
 msgstr ""
 
-#: resources/src/apps/Admin/pages/Customizer/Panels/FAQPanel.jsx:26
+#: resources/src/apps/Admin/pages/Customizer/Panels/FAQPanel.jsx:55
 #: resources/src/apps/Admin/pages/Customizer/Panels/HeaderPanel.jsx:22
-#: resources/src/apps/Admin/pages/Customizer/Panels/SendMessagePanel.jsx:47
+#: resources/src/apps/Admin/pages/Customizer/Panels/SendMessagePanel.jsx:67
 #: resources/src/apps/Admin/pages/Customizer/Panels/TalkToAiPanel.jsx:23
 msgid "Heading"
 msgstr ""
 
-#: resources/src/apps/Admin/pages/Customizer/Panels/FAQPanel.jsx:39
+#: resources/src/apps/Admin/pages/Customizer/Panels/FAQPanel.jsx:68
 msgid "Looking to edit Frequent Questions?"
 msgstr ""
 
-#: resources/src/apps/Admin/pages/Customizer/Panels/FAQPanel.jsx:40
+#: resources/src/apps/Admin/pages/Customizer/Panels/FAQPanel.jsx:69
 msgid "You can edit these questions from the Frequent Questions page."
 msgstr ""
 
-#: resources/src/apps/Admin/pages/Customizer/Panels/FAQPanel.jsx:47
+#: resources/src/apps/Admin/pages/Customizer/Panels/FAQPanel.jsx:76
 msgid "Go to Frequent Questions"
 msgstr ""
 
-#: resources/src/apps/Admin/pages/Customizer/Panels/SendMessagePanel.jsx:36
+#: resources/src/apps/Admin/pages/Customizer/Panels/SendMessagePanel.jsx:57
 msgid "Icons"
 msgstr ""
 
-#: resources/src/apps/Admin/pages/Customizer/Panels/SendMessagePanel.jsx:39
+#: resources/src/apps/Admin/pages/Customizer/Panels/SendMessagePanel.jsx:60
 msgid "Display icons of platforms users can get in touch with"
 msgstr ""
 
-#: resources/src/apps/Admin/pages/Customizer/Panels/SendMessagePanel.jsx:59
+#: resources/src/apps/Admin/pages/Customizer/Panels/SendMessagePanel.jsx:79
 #: resources/src/apps/Admin/pages/Customizer/Panels/TalkToAiPanel.jsx:35
 msgid "SubHeading"
 msgstr ""
@@ -3057,10 +3241,6 @@ msgstr ""
 msgid "Dashboard"
 msgstr ""
 
-#: resources/src/apps/Admin/pages/Home/Dashboard.jsx:33
-msgid "Loading Analytics Dashboard..."
-msgstr ""
-
 #: resources/src/apps/Admin/pages/Home/GettingStarted.jsx:26
 #: resources/src/apps/Admin/pages/Support/Support.jsx:19
 msgid "Getting Started"
@@ -3091,7 +3271,7 @@ msgid "Add your WhatsApp Number"
 msgstr ""
 
 #: resources/src/apps/Admin/pages/Home/GettingStarted.jsx:76
-msgid "Add a WhatsApp number you would like to forward your customers to. We also support Facetime, Skype etc."
+msgid "Add a WhatsApp number you would like to forward your customers to. We also support Telegram, Instagram, and more."
 msgstr ""
 
 #: resources/src/apps/Admin/pages/Home/GettingStarted.jsx:84
@@ -3103,7 +3283,7 @@ msgid "Select a theme "
 msgstr ""
 
 #: resources/src/apps/Admin/pages/Home/GettingStarted.jsx:86
-msgid "Select a theme that compliments your eclectic brand."
+msgid "Select a theme that compliments your own brand."
 msgstr ""
 
 #: resources/src/apps/Admin/pages/Home/GettingStarted.jsx:94
@@ -3118,7 +3298,7 @@ msgstr ""
 msgid "That’s it! You can embed it on your website and it’ll show up on the right corner."
 msgstr ""
 
-#: resources/src/apps/Admin/pages/Onboarding.jsx:202
+#: resources/src/apps/Admin/pages/Onboarding.jsx:249
 msgid "Failed to save settings. Please try again."
 msgstr ""
 
@@ -3466,44 +3646,85 @@ msgstr ""
 msgid "Analytic modal upsell"
 msgstr ""
 
-#: resources/src/apps/Frontend/components/ChatBubble.jsx:26
-msgid "You"
-msgstr ""
-
-#: resources/src/apps/Frontend/components/ChatBubble.jsx:60
-msgid "Chatbot Avatar"
-msgstr ""
-
-#: resources/src/apps/Frontend/components/ChatBubble.jsx:96
-msgid "Message image"
-msgstr ""
-
-#: resources/src/apps/Frontend/components/ChatBubble.jsx:108
-msgid "Verified quote"
-msgstr ""
-
-#: resources/src/apps/Frontend/components/ChatFAQ.jsx:125
-msgid "Search Questions"
-msgstr ""
-
-#: resources/src/apps/Frontend/components/ChatFAQ.jsx:135
-msgid "Searching..."
-msgstr ""
-
-#: resources/src/apps/Frontend/components/ChatFAQ.jsx:194
-msgid "We couldn't find any answer matching that result. Please try another keyword."
-msgstr ""
-
-#: resources/src/apps/Frontend/components/getInitialMessages.jsx:20
-msgid "Sorry, no agents are available at the moment. Please try again later."
-msgstr ""
-
-#: resources/src/apps/Frontend/components/getInitialMessages.jsx:72
+#. translators: %s: platform name (e.g., "WhatsApp", "Messenger")
+#: resources/src/apps/Frontend/components/ChatBubble.jsx:19
 #, js-format
 msgid "Did not redirect? <a>Click here</a> to go to %s manually."
 msgstr ""
 
-#: resources/src/apps/Frontend/components/getInitialMessages.jsx:112
+#: resources/src/apps/Frontend/components/ChatBubble.jsx:56
+msgid "You"
+msgstr ""
+
+#: resources/src/apps/Frontend/components/ChatBubble.jsx:101
+#: resources/src/apps/Frontend/components/ChatConversationIntro.jsx:27
+msgid "Chatbot Avatar"
+msgstr ""
+
+#: resources/src/apps/Frontend/components/ChatBubble.jsx:137
+msgid "Message image"
+msgstr ""
+
+#: resources/src/apps/Frontend/components/ChatBubble.jsx:149
+msgid "Verified quote"
+msgstr ""
+
+#: resources/src/apps/Frontend/components/ChatConversationIntro.jsx:38
+msgid "This is the start of your conversation with"
+msgstr ""
+
+#: resources/src/apps/Frontend/components/ChatFAQ.jsx:16
+msgid "What should I add here?"
+msgstr ""
+
+#: resources/src/apps/Frontend/components/ChatFAQ.jsx:16
+#: resources/src/apps/Frontend/components/ChatFAQ.jsx:17
+#: resources/src/apps/Frontend/components/ChatFAQ.jsx:18
+#: resources/src/apps/Frontend/components/ChatFAQ.jsx:19
+msgid "This is a sample answer for preview purposes."
+msgstr ""
+
+#: resources/src/apps/Frontend/components/ChatFAQ.jsx:17
+msgid "How many FAQs should I have?"
+msgstr ""
+
+#: resources/src/apps/Frontend/components/ChatFAQ.jsx:18
+msgid "What if I don't have any FAQs yet?"
+msgstr ""
+
+#: resources/src/apps/Frontend/components/ChatFAQ.jsx:19
+msgid "Can I reorder or edit these later?"
+msgstr ""
+
+#: resources/src/apps/Frontend/components/ChatFAQ.jsx:142
+msgid "Search Questions"
+msgstr ""
+
+#: resources/src/apps/Frontend/components/ChatFAQ.jsx:152
+msgid "Searching..."
+msgstr ""
+
+#: resources/src/apps/Frontend/components/ChatFAQ.jsx:211
+msgid "We couldn't find any answer matching that result. Please try another keyword."
+msgstr ""
+
+#: resources/src/apps/Frontend/components/ChatHeader.jsx:22
+msgid "Go back to home"
+msgstr ""
+
+#: resources/src/apps/Frontend/components/ChatNewMessagesSeparator.jsx:16
+msgid "New Messages"
+msgstr ""
+
+#: resources/src/apps/Frontend/components/ChatSubSection.jsx:37
+msgid "Not visible on live site"
+msgstr ""
+
+#: resources/src/apps/Frontend/components/getInitialMessages.jsx:18
+msgid "Sorry, no agents are available at the moment. Please try again later."
+msgstr ""
+
+#: resources/src/apps/Frontend/components/getInitialMessages.jsx:103
 msgid "Which platform would you like to talk on?"
 msgstr ""
 
@@ -3606,19 +3827,23 @@ msgstr ""
 msgid "Pastel"
 msgstr ""
 
-#: resources/src/apps/Frontend/Frontend.jsx:146
+#: resources/src/apps/Frontend/Frontend.jsx:182
 msgid "Close Chat"
 msgstr ""
 
-#: resources/src/apps/Frontend/pages/chat.jsx:172
+#: resources/src/apps/Frontend/pages/chat.jsx:247
 msgid "Got it!.. But, have no clue"
 msgstr ""
 
-#: resources/src/apps/Frontend/pages/chat.jsx:226
+#: resources/src/apps/Frontend/pages/chat.jsx:323
+msgid "View older messages"
+msgstr ""
+
+#: resources/src/apps/Frontend/pages/chat.jsx:361
 msgid "Type a message"
 msgstr ""
 
-#: resources/src/apps/Frontend/pages/home.jsx:183
+#: resources/src/apps/Frontend/pages/home.jsx:212
 msgid "Powered by WPChat - Visit wpchat.com"
 msgstr ""
 
@@ -4050,14 +4275,6 @@ msgstr ""
 msgid "Show Preview"
 msgstr ""
 
-#: resources/src/pro/apps/Admin/pages/Funnel/FunnelCreateEdit.jsx:255
-msgid "Hide"
-msgstr ""
-
-#: resources/src/pro/apps/Admin/pages/Funnel/FunnelCreateEdit.jsx:256
-msgid "Show"
-msgstr ""
-
 #: resources/src/pro/apps/Admin/pages/Funnel/FunnelCreateEdit.jsx:278
 #: resources/src/pro/apps/Admin/pages/Funnel/FunnelCreateEdit.jsx:287
 msgid "Funnel Name"
@@ -4068,7 +4285,7 @@ msgid "Choose a name to easily identify this funnel"
 msgstr ""
 
 #: resources/src/pro/apps/Admin/pages/Funnel/FunnelCreateEdit.jsx:328
-#: resources/src/pro/apps/Admin/pages/Funnel/FunnelSingle.jsx:228
+#: resources/src/pro/apps/Admin/pages/Funnel/FunnelSingle.jsx:225
 msgid "No blocks created yet."
 msgstr ""
 
@@ -4088,47 +4305,47 @@ msgstr ""
 msgid "Play Full Funnel"
 msgstr ""
 
+#: resources/src/pro/apps/Admin/pages/Funnel/FunnelSingle.jsx:86
+#: resources/src/pro/apps/Admin/pages/Funnel/FunnelSingle.jsx:93
+msgid "Visitors interacted"
+msgstr ""
+
 #: resources/src/pro/apps/Admin/pages/Funnel/FunnelSingle.jsx:87
 #: resources/src/pro/apps/Admin/pages/Funnel/FunnelSingle.jsx:94
-msgid "Visitors interacted"
+msgid "Completed Funnel"
 msgstr ""
 
 #: resources/src/pro/apps/Admin/pages/Funnel/FunnelSingle.jsx:88
 #: resources/src/pro/apps/Admin/pages/Funnel/FunnelSingle.jsx:95
-msgid "Completed Funnel"
-msgstr ""
-
-#: resources/src/pro/apps/Admin/pages/Funnel/FunnelSingle.jsx:89
-#: resources/src/pro/apps/Admin/pages/Funnel/FunnelSingle.jsx:96
 msgid "Abandoned Funnel"
 msgstr ""
 
+#: resources/src/pro/apps/Admin/pages/Funnel/FunnelSingle.jsx:118
 #: resources/src/pro/apps/Admin/pages/Funnel/FunnelSingle.jsx:121
-#: resources/src/pro/apps/Admin/pages/Funnel/FunnelSingle.jsx:124
 msgid "Edit Funnel"
 msgstr ""
 
-#: resources/src/pro/apps/Admin/pages/Funnel/FunnelSingle.jsx:148
+#: resources/src/pro/apps/Admin/pages/Funnel/FunnelSingle.jsx:145
 msgid "My Funnel"
 msgstr ""
 
-#: resources/src/pro/apps/Admin/pages/Funnel/FunnelSingle.jsx:162
+#: resources/src/pro/apps/Admin/pages/Funnel/FunnelSingle.jsx:159
 msgid "This funnel is visible on"
 msgstr ""
 
-#: resources/src/pro/apps/Admin/pages/Funnel/FunnelSingle.jsx:197
+#: resources/src/pro/apps/Admin/pages/Funnel/FunnelSingle.jsx:194
 msgid "Interactions by message"
 msgstr ""
 
-#: resources/src/pro/apps/Admin/pages/Funnel/FunnelSingle.jsx:231
+#: resources/src/pro/apps/Admin/pages/Funnel/FunnelSingle.jsx:228
 msgid "Create your first block to start building your funnel."
 msgstr ""
 
-#: resources/src/pro/apps/Admin/pages/Funnel/FunnelSingle.jsx:243
+#: resources/src/pro/apps/Admin/pages/Funnel/FunnelSingle.jsx:240
 msgid "Preview Sidebar"
 msgstr ""
 
-#: resources/src/pro/apps/Admin/pages/Funnel/FunnelSingle.jsx:250
+#: resources/src/pro/apps/Admin/pages/Funnel/FunnelSingle.jsx:247
 msgid "Close Preview"
 msgstr ""
 
@@ -4154,20 +4371,6 @@ msgstr ""
 
 #: resources/src/utils/getAvatarFallback.jsx:14
 msgid "SB"
-msgstr ""
-
-#: resources/src/utils/getPlatformNameBySlug.jsx:14
-#: resources/src/utils/getPlatforms.jsx:11
-msgid "Telegram"
-msgstr ""
-
-#: resources/src/utils/getPlatformNameBySlug.jsx:16
-msgid "Messenger"
-msgstr ""
-
-#: resources/src/utils/getPlatformNameBySlug.jsx:18
-#: resources/src/utils/getPlatforms.jsx:21
-msgid "Instagram"
 msgstr ""
 
 #: resources/src/utils/getPlatforms.jsx:7

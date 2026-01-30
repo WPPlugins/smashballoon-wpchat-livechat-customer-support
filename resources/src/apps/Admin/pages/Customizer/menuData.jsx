@@ -1,3 +1,4 @@
+import { __ } from '@wordpress/i18n';
 import ColorPalettePanel from '@AP/Customizer/Panels/ColorPalettePanel';
 import FAQPanel from '@AP/Customizer/Panels/FAQPanel';
 import HeaderPanel from '@AP/Customizer/Panels/HeaderPanel';
@@ -68,6 +69,9 @@ export const menuData = [
     type: 'section',
     sortable: true,
     component: <FAQPanel />,
+    visibilityRequires: 'faqs',
+    visibilityDisabledMessage: __('This section is hidden. Add some FAQs to start displaying it.', 'smashballoon-wpchat-livechat-customer-support'),
+    visibilityDisabledTooltip: __('This section can be enabled once you add your first question.', 'smashballoon-wpchat-livechat-customer-support'),
   },
   {
     slug: 'wpChatBranding',

@@ -9,7 +9,6 @@ use SmashBalloon\WPChat\Vendor\DI\Definition\ObjectDefinition;
  * Source of definitions for entries of the container.
  *
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
- * @internal
  */
 interface Autowiring
 {
@@ -18,5 +17,5 @@ interface Autowiring
      *
      * @throws InvalidDefinition An invalid definition was found.
      */
-    public function autowire(string $name, ?ObjectDefinition $definition = null) : ?ObjectDefinition;
+    public function autowire(string $name, ?ObjectDefinition $definition = null): ?ObjectDefinition;
 }

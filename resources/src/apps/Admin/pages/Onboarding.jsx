@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { isValidPhoneNumber } from 'react-phone-number-input';
 import { AnimatePresence, motion } from 'motion/react';
 import { __ } from '@wordpress/i18n';
+import { validatePlatformValue } from '@AC/Agent/PlatformValidation';
 import OnboardingLayout from '@AC/Onboarding/OnboardingLayout';
 import OnboardingNavigation from '@AC/Onboarding/OnboardingNavigation';
 import Step from '@AC/Onboarding/Step';
@@ -16,11 +16,12 @@ import { STEPS } from '../config/onboardingSteps';
 // Local storage utility functions for onboarding persistence
 const ONBOARDING_STORAGE_KEY = 'wpchat_onboarding_state';
 
-const saveOnboardingToLocalStorage = (step, data) => {
+const saveOnboardingToLocalStorage = (step, data, interactionState = {}) => {
   try {
     const storageData = {
       currentStep: step,
       formData: data,
+      hasInteracted: interactionState,
       timestamp: Date.now(),
     };
     localStorage.setItem(ONBOARDING_STORAGE_KEY, JSON.stringify(storageData));
@@ -64,10 +65,9 @@ const clearOnboardingFromLocalStorage = () => {
 const Onboarding = () => {
   const onboardingStore = useOnboardingStore();
   const {
-    whatsAppPhoneNumber,
+    agentPlatforms: platformsData,
     selectedTheme,
     visibilitySettings,
-    licenseKey,
     newsletterEmail,
     newsletterSubscribed,
     saveStatus,
@@ -87,6 +87,10 @@ const Onboarding = () => {
     return 0;
   });
 
+  const [hasInteracted, setHasInteracted] = useState(() => {
+    const savedState = loadOnboardingFromLocalStorage();
+    return savedState?.hasInteracted || {};
+  });
 
   const [toast, setToast] = useState({ show: false, message: '' });
   const [isInitialized, setIsInitialized] = useState(false);
@@ -99,8 +103,40 @@ const Onboarding = () => {
   // Simple reactive validation - directly in component
   const stepValid = React.useMemo(() => {
     switch (step?.id) {
-      case 'phone':
-        return !!whatsAppPhoneNumber && isValidPhoneNumber(whatsAppPhoneNumber);
+      case 'channels': {
+        // At least one channel must be enabled with a valid value WITHOUT errors
+        // AND all channels with values must be valid (no invalid entries allowed)
+        if (!platformsData) return false;
+
+        let hasAtLeastOneValidChannel = false;
+        let hasInvalidChannel = false;
+
+        Object.entries(platformsData).forEach(([platformId, channel]) => {
+          // If channel has a value (user started filling it)
+          if (channel.value) {
+            const trimmedValue = channel.value.trim();
+
+            // Empty value after trim is invalid
+            if (!trimmedValue) {
+              hasInvalidChannel = true;
+              return;
+            }
+
+            // Validate using shared validation function
+            const isValid = validatePlatformValue(platformId, trimmedValue);
+
+            if (isValid && channel.enabled) {
+              hasAtLeastOneValidChannel = true;
+            } else if (!isValid) {
+              // If any platform with a value is invalid, mark as invalid
+              hasInvalidChannel = true;
+            }
+          }
+        });
+
+        // Valid only if we have at least one valid channel AND no invalid channels
+        return hasAtLeastOneValidChannel && !hasInvalidChannel;
+      }
       case 'theme':
         return !!selectedTheme;
       case 'visibility':
@@ -111,7 +147,7 @@ const Onboarding = () => {
       default:
         return true;
     }
-  }, [step?.id, whatsAppPhoneNumber, selectedTheme, isLicenseActive]);
+  }, [step?.id, selectedTheme, isLicenseActive, platformsData]);
 
   const getStepValue = (step) => {
     if (!step?.fieldName) return null;
@@ -122,8 +158,13 @@ const Onboarding = () => {
     // Return appropriate default values based on field type
     if (value === null || value === undefined) {
       switch (step.fieldName) {
-        case 'whatsAppPhoneNumber':
-          return '';
+        case 'agentPlatforms':
+          return {
+            whatsapp: { enabled: false, value: '' },
+            instagram: { enabled: false, value: '' },
+            telegram: { enabled: false, value: '' },
+            messenger: { enabled: false, value: '' }
+          };
         case 'selectedTheme':
           return null;
         case 'visibilitySettings':
@@ -149,13 +190,18 @@ const Onboarding = () => {
         const savedState = loadOnboardingFromLocalStorage();
 
         if (savedState) {
-
+          // Restore form data
           if (savedState.formData) {
             Object.entries(savedState.formData).forEach(([fieldName, value]) => {
               if (value !== null && value !== undefined) {
                 updateField(fieldName, value);
               }
             });
+          }
+
+          // Restore hasInteracted state
+          if (savedState.hasInteracted) {
+            setHasInteracted(savedState.hasInteracted);
           }
         }
       } catch (error) {
@@ -173,23 +219,24 @@ const Onboarding = () => {
       if (!isInitialized) return;
 
       const formData = {
-        whatsAppPhoneNumber,
+        agentPlatforms: platformsData,
         selectedTheme,
         visibilitySettings,
         newsletterEmail,
         newsletterSubscribed,
       };
 
-      saveOnboardingToLocalStorage(currentStep, formData);
+      saveOnboardingToLocalStorage(currentStep, formData, hasInteracted);
     },
     [
       isInitialized,
       currentStep,
-      whatsAppPhoneNumber,
+      platformsData,
       selectedTheme,
       visibilitySettings,
       newsletterEmail,
       newsletterSubscribed,
+      hasInteracted,
     ],
     500,
   );
@@ -251,6 +298,7 @@ const Onboarding = () => {
               bodyClassName={step.bodyClassName}
               contentClassName={step.contentClassName}
               containerClassName={step.containerClassName}
+              titleClassName={step.titleClassName}
             >
               <div className='wpchat:w-full'>
                 {CurrentStepComponent && (
@@ -260,6 +308,8 @@ const Onboarding = () => {
                       step.fieldName ? (value) => updateField(step.fieldName, value) : updateField
                     }
                     isValid={stepValid}
+                    hasInteracted={hasInteracted}
+                    onInteractionChange={setHasInteracted}
                   />
                 )}
               </div>

@@ -1,11 +1,12 @@
 === WPChat - Livechat Customer Support Suite ===
-Contributors: smub, smashballoon, am, benjaminprojas
+Contributors: smashballoon, am, smub, benjaminprojas
 Tags: whatsapp, chat, live chat, customer support, whatsapp business
+Author: Smash Balloon
 Author URI: https://wpchat.com
 Requires at least: 5.8
 Requires PHP: 8.0
 Tested up to: 6.9
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -261,14 +262,21 @@ The Pro version unlocks a huge suite of advanced features for WhatsApp, and it w
 
 == Changelog ==
 
+= 1.3.0 =
+- New: Onboarding wizard now supports adding multiple platforms during setup.
+- New: User conversations now persist between page navigations for a seamless experience.
+- Fix: The widget now hides the frequently asked questions section when no FAQs are configured.
+
 = 1.2.0 =
-- New: Full RTL (right-to-left) language support is here, making WPChat feel native and intuitive for Arabic, Hebrew, and other RTL languages.
-- New: The frontend chat bubble now includes a native Arabic translation when WordPress is set to Arabic, delivering a more localized and intuitive experience for Arabic-speaking visitors.
-- New: Added a profile picture reset option for chat agents, so you can quickly revert to the default image with one click.
-- New: The chat bubble now features a more familiar and visible close ("×") button, making it easier for visitors to quickly dismiss the chat when needed.
-- New: A "Create New FAQ" button has been added to the add/edit FAQ screen, allowing you to create multiple FAQs without navigating back to the main FAQ page.
-- Tweak: Chat links now open in a new tab.
-- Fix: Additional minor bug fixes and stability improvements.
+- New: RTL support has been fully implemented to enhance the usability for right-to-left languages.
+- New: A reset option has been added to the chat agent profile picture, allowing users to revert to the default image easily.
+- New: The chat bubble UI now features an "x" button, enabling users to close the UI more conveniently.
+- New: WPChat plugin now offers fully translatable frontend components, making it easier for users to localize their experiences.
+- New: Platform URLs have been configured to open in a new tab, improving user navigation.
+- New: The chat bubble button icon has been updated to the correct orientation for a better visual experience.
+- New: The 'Powered by WPChat' link in the chat bubble UI now correctly directs users to wpchat.com.
+- New: A button to create new or add FAQ entries has been introduced on the FAQ page for enhanced content management.
+- Fix: A glitch that caused issues when saving FAQs in preview mode has been resolved, ensuring smoother functionality.
 
 = 1.1.1 =
 - Tweak: The plugin is now more compatible with older themes.

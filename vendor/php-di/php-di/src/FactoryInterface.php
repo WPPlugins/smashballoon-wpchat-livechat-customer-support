@@ -10,7 +10,6 @@ namespace SmashBalloon\WPChat\Vendor\DI;
  *
  * @since 4.0
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
- * @internal
  */
 interface FactoryInterface
 {
@@ -26,5 +25,5 @@ interface FactoryInterface
      * @throws DependencyException       Error while resolving the entry.
      * @throws NotFoundException         No entry or class found for the given name.
      */
-    public function make(string $name, array $parameters = []) : mixed;
+    public function make(string $name, array $parameters = []): mixed;
 }

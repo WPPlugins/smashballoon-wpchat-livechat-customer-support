@@ -17,7 +17,6 @@ use SmashBalloon\WPChat\Vendor\ProxyManager\GeneratorStrategy\FileWriterGenerato
  *
  * @since  5.0
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
- * @internal
  */
 class ProxyFactory implements ProxyFactoryInterface
 {
@@ -34,9 +33,9 @@ class ProxyFactory implements ProxyFactoryInterface
      *
      * {@inheritDoc}
      */
-    public function createProxy(string $className, \Closure $createFunction) : object
+    public function createProxy(string $className, \Closure $createFunction): object
     {
-        return $this->proxyManager()->createProxy($className, function (&$wrappedObject, $proxy, $method, $params, &$initializer) use($createFunction) {
+        return $this->proxyManager()->createProxy($className, function (&$wrappedObject, $proxy, $method, $params, &$initializer) use ($createFunction) {
             $wrappedObject = $createFunction();
             $initializer = null;
             // turning off further lazy initialization
@@ -48,7 +47,7 @@ class ProxyFactory implements ProxyFactoryInterface
      *
      * @param class-string $className name of the class to be proxied
      */
-    public function generateProxyClass(string $className) : void
+    public function generateProxyClass(string $className): void
     {
         // If proxy classes a written to file then we pre-generate the class
         // If they are not written to file then there is no point to do this
@@ -57,10 +56,10 @@ class ProxyFactory implements ProxyFactoryInterface
             });
         }
     }
-    private function proxyManager() : LazyLoadingValueHolderFactory
+    private function proxyManager(): LazyLoadingValueHolderFactory
     {
         if ($this->proxyManager === null) {
-            if (!\class_exists(Configuration::class)) {
+            if (!class_exists(Configuration::class)) {
                 throw new \RuntimeException('The ocramius/proxy-manager library is not installed. Lazy injection requires that library to be installed with Composer in order to work. Run "composer require ocramius/proxy-manager:~2.0".');
             }
             $config = new Configuration();
@@ -68,7 +67,7 @@ class ProxyFactory implements ProxyFactoryInterface
                 $config->setProxiesTargetDir($this->proxyDirectory);
                 $config->setGeneratorStrategy(new FileWriterGeneratorStrategy(new FileLocator($this->proxyDirectory)));
                 // @phpstan-ignore-next-line
-                \spl_autoload_register($config->getProxyAutoloader());
+                spl_autoload_register($config->getProxyAutoloader());
             } else {
                 $config->setGeneratorStrategy(new EvaluatingGeneratorStrategy());
             }

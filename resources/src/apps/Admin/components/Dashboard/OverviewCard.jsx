@@ -13,7 +13,6 @@ import { cn } from '@Utils/cn';
 import { isPro } from '@Utils/isPro';
 
 function OverviewCard() {
-  const location = useLocation();
   const navigate = useNavigate();
   const setDisableFixed = useChatStore((s) => s.setDisableFixed);
   const setShowChat = useChatStore((s) => s.setShowChat);
@@ -23,7 +22,6 @@ function OverviewCard() {
   const setRootClassName = useChatStore((state) => state.setRootClassName);
   const setIsPreviewMode = useChatStore((s) => s.setIsPreviewMode);
   const setDisableFaqTracking = useChatStore((s) => s.setDisableFaqTracking);
-  const setDisableChatToggle = useChatStore((s) => s.setDisableChatToggle);
   const reset = useChatStore((s) => s.reset);
 
   const { fetchSettings, settings } = useSettingsStore();
@@ -37,7 +35,6 @@ function OverviewCard() {
     setDisableFixed(true);
     setInitialRoute('/');
     setShowChatToggle(false);
-    setDisableChatToggle(true);
     setShowChat(true);
     setIsPreviewMode(true); // Set preview mode to prevent analytics logging
     setDisableFaqTracking(true); // Disable FAQ click tracking in dashboard preview
@@ -46,7 +43,6 @@ function OverviewCard() {
   useEffect(() => {
     setDisableFixed(true);
     setShowChat(true);
-    setDisableChatToggle(true);
     setInitialRoute('/');
     setShowChatToggle(true);
     setDisableNavigation(false);
@@ -110,7 +106,7 @@ function OverviewCard() {
         )}
       >
         <div className='wpchat:relative wpchat:-mt-13 wpchat:h-[352px] wpchat:overflow-hidden wpchat:md:-me-11 wpchat:-mb-2'>
-          <EmbeddedFrontend className='wpchat:scale-80' />
+          <EmbeddedFrontend className='wpchat:scale-80' fixedHeight={580} />
           <div className='pointer-events-auto wpchat:absolute wpchat:inset-0 wpchat:z-10 wpchat:bg-transparent' />
         </div>
         <div className='wpchat:flex wpchat:w-full wpchat:items-center wpchat:rounded-md wpchat:bg-white wpchat:px-4 wpchat:pt-4 wpchat:pb-6 wpchat:md:px-10 wpchat:shadow-md wpchat:z-9'>

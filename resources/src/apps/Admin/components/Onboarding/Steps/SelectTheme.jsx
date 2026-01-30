@@ -80,6 +80,7 @@ const SelectTheme = ({
               <b>{__('Don\'t worry about the colors. You can change them later!', 'smashballoon-wpchat-livechat-customer-support')}</b>
             </>
           }
+          centerOnMobile={true}
         >
           <AnimatePresence mode='wait'>
             {currentOption && (

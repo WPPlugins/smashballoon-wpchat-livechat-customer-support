@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState, useLayoutEffect } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { cn } from '@Utils/cn';
 import { useRTL, rtlX } from '@Hooks/useRTL';
@@ -27,6 +27,40 @@ const getSlideOffsets = (isRTL) => ({
 });
 
 /**
+ * Calculate the best placement based on available viewport space
+ * @param {DOMRect} triggerRect - Bounding rect of the trigger element
+ * @param {number} tooltipHeight - Estimated tooltip height
+ * @param {number} tooltipWidth - Estimated tooltip width
+ * @param {string} preferredPlacement - The preferred placement if space allows
+ * @returns {string} - The computed placement
+ */
+const calculateAutoPlacement = (triggerRect, tooltipHeight = 200, tooltipWidth = 320, preferredPlacement = 'bottom') => {
+  const viewportHeight = window.innerHeight;
+  const viewportWidth = window.innerWidth;
+  const margin = 12; // margin from viewport edge
+
+  const spaceAbove = triggerRect.top;
+  const spaceBelow = viewportHeight - triggerRect.bottom;
+  const spaceLeft = triggerRect.left;
+  const spaceRight = viewportWidth - triggerRect.right;
+
+  // If preferred placement has enough space, use it
+  if (preferredPlacement === 'bottom' && spaceBelow >= tooltipHeight + margin) return 'bottom';
+  if (preferredPlacement === 'top' && spaceAbove >= tooltipHeight + margin) return 'top';
+  if (preferredPlacement === 'left' && spaceLeft >= tooltipWidth + margin) return 'left';
+  if (preferredPlacement === 'right' && spaceRight >= tooltipWidth + margin) return 'right';
+
+  // Otherwise, find the best placement
+  if (spaceBelow >= tooltipHeight + margin) return 'bottom';
+  if (spaceAbove >= tooltipHeight + margin) return 'top';
+  if (spaceRight >= tooltipWidth + margin) return 'right';
+  if (spaceLeft >= tooltipWidth + margin) return 'left';
+
+  // Default to bottom if no space is ideal
+  return spaceBelow >= spaceAbove ? 'bottom' : 'top';
+};
+
+/**
  * ContentTooltip
  * Shows a tooltip on hover with smooth motion animation.
  * Can be controlled via state or hover (default).
@@ -34,7 +68,7 @@ const getSlideOffsets = (isRTL) => ({
  * @param {Object} props
  * @param {React.ReactNode} props.children - Element triggering the tooltip.
  * @param {React.ReactNode} props.content - Tooltip content.
- * @param {'top'|'bottom'|'left'|'right'} [props.placement='top'] - Tooltip position.
+ * @param {'top'|'bottom'|'left'|'right'|'auto'} [props.placement='top'] - Tooltip position. Use 'auto' to dynamically choose based on available space.
  * @param {string} [props.className] - Additional classes for tooltip container.
  * @param {boolean} [props.isControlled=false] - If true, tooltip is controlled by `isOpen` prop instead of hover.
  * @param {boolean} [props.isOpen] - Controls visibility when in controlled mode.
@@ -57,10 +91,16 @@ export default function ContentTooltip({
 }) {
   const [internalVisible, setInternalVisible] = useState(false);
   const [isDismissing, setIsDismissing] = useState(false);
+  const [computedPlacement, setComputedPlacement] = useState(placement === 'auto' ? 'bottom' : placement);
   const timeoutRef = useRef(null);
+  const containerRef = useRef(null);
+  const tooltipRef = useRef(null);
   const isRTL = useRTL();
   const slideOffsets = getSlideOffsets(isRTL);
   const dismissTimeoutRef = useRef(null);
+
+  // Determine the actual placement to use
+  const actualPlacement = placement === 'auto' ? computedPlacement : placement;
 
   // Use controlled state if isControlled prop is true, otherwise use internal state
   // When dismissing, override to false to trigger exit animation
@@ -96,8 +136,23 @@ export default function ContentTooltip({
     };
   }, [autoDismiss, isVisible, isDismissing]);
 
+  // Calculate auto placement when tooltip becomes visible and after render
+  useLayoutEffect(() => {
+    if (placement === 'auto' && isVisible && containerRef.current && tooltipRef.current) {
+      const triggerRect = containerRef.current.getBoundingClientRect();
+      // Get actual tooltip dimensions
+      const tooltipHeight = tooltipRef.current.offsetHeight;
+      const tooltipWidth = tooltipRef.current.offsetWidth;
+      const newPlacement = calculateAutoPlacement(triggerRect, tooltipHeight, tooltipWidth);
+      if (newPlacement !== computedPlacement) {
+        setComputedPlacement(newPlacement);
+      }
+    }
+  }, [placement, isVisible, computedPlacement]);
+
   return (
     <div
+      ref={containerRef}
       className='wpchat:relative wpchat:inline-block'
       tabIndex={0}
       onMouseEnter={() => handleMouse(true)}
@@ -119,18 +174,19 @@ export default function ContentTooltip({
       <AnimatePresence>
         {isVisible && (
           <motion.div
+            ref={tooltipRef}
             id='tooltip'
             role='tooltip'
             initial={{
               opacity: 0,
               scale: 0.95,
-              ...slideOffsets[placement],
+              ...slideOffsets[actualPlacement],
             }}
             animate={{ opacity: 1, scale: 1, x: 0, y: 0 }}
             exit={{
               opacity: 0,
               scale: 0.95,
-              ...slideOffsets[placement]
+              ...slideOffsets[actualPlacement]
             }}
             transition={{
               duration: 0.2,
@@ -143,7 +199,7 @@ export default function ContentTooltip({
                 onDismiss();
               }
             }}
-            className={cn('wpchat:absolute wpchat:z-50 wpchat:min-w-[320px] wpchat:rounded-sm wpchat:bg-white wpchat:p-3 wpchat:shadow-md wpchat:will-change-transform wpchat:overflow-hidden', placements[placement], className)}
+            className={cn('wpchat:absolute wpchat:z-50 wpchat:min-w-[320px] wpchat:rounded-sm wpchat:bg-white wpchat:p-3 wpchat:shadow-[0_0_10px_0_var(--wpchat-shadow-color,#0000001a)] wpchat:will-change-transform', placements[actualPlacement], className)}
           >
               {autoDismiss && (
                 <motion.div
@@ -162,7 +218,7 @@ export default function ContentTooltip({
                 <div
                   className={cn(
                     'wpchat:absolute wpchat:h-0 wpchat:w-0 wpchat:border-[6px]',
-                    arrows[placement],
+                    arrows[actualPlacement],
                   )}
                 />
               )}

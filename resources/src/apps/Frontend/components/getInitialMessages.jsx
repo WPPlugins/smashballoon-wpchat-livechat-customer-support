@@ -1,6 +1,4 @@
-import { __, sprintf } from '@wordpress/i18n';
-import { createInterpolateElement } from '@wordpress/element';
-import RedirectMsg from '@FC/RedirectMsg';
+import { __ } from '@wordpress/i18n';
 import { getPlatformLink } from '@FDataStore/Chat/chatApi';
 import { useChatStore } from '@FDataStore/Chat/chatStore';
 import { createChatMessage } from '@FU/createChatMessage';
@@ -51,39 +49,32 @@ export function getInitialMessages(navigateToErrorPage, openLink, availablePlatf
         funnelContext?.funnelId || null // Pass funnel_id if from funnel
       );
 
-      const message = <RedirectMsg {...agentData} platformName={getPlatformNameBySlug(platform)} />;
-
-      const msg = {
-        message,
+      // Store data for redirect message (can be serialized to localStorage)
+      // Note: User choice message is already added by ChatBubble.handleClick
+      const redirectMsg = {
+        type: 'redirect',
         messageType: 'receive',
+        data: {
+          name: agentData.name,
+          phone_number: agentData.phone_number,
+          platformName: getPlatformNameBySlug(platform),
+          avatar: agentData.avatar,
+        },
       };
-      setChatMessages((prev) => [...prev, msg]);
+      setChatMessages((prev) => [...prev, redirectMsg]);
 
       setTimeout(() => {
         if (agentData?.link) {
           openLink(agentData.link);
 
-          // Add fallback message after redirection
+          // Store data for fallback message (can be serialized to localStorage)
           const fallbackMsg = {
-            message: (
-              <div>
-                {createInterpolateElement(
-                  sprintf(
-                    __('Did not redirect? <a>Click here</a> to go to %s manually.', 'smashballoon-wpchat-livechat-customer-support'),
-                    getPlatformNameBySlug(platform)
-                  ),
-                  {
-                    a: <a
-                      href={agentData.link}
-                      target='_blank'
-                      rel='noopener noreferrer'
-                      className='wpchat:text-widget-accent-1 wpchat:underline'
-                    />
-                  }
-                )}
-              </div>
-            ),
+            type: 'fallback_link',
             messageType: 'receive',
+            data: {
+              platformName: getPlatformNameBySlug(platform),
+              link: agentData.link,
+            },
           };
           setChatMessages((prev) => [...prev, fallbackMsg]);
         } else {

@@ -3,7 +3,6 @@
 namespace SmashBalloon\WPChat\Vendor\Laravel\SerializableClosure\Exceptions;
 
 use Exception;
-/** @internal */
 class InvalidSignatureException extends Exception
 {
     /**

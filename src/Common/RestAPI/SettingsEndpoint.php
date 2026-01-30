@@ -221,10 +221,6 @@ class SettingsEndpoint extends RestEndpoint
 				'type'        => 'boolean',
 				'description' => __('Preserve settings setting', 'smashballoon-wpchat-livechat-customer-support'),
 			),
-			'whatsAppPhoneNumber' => array(
-				'type'        => 'string',
-				'description' => __('Phone number setting', 'smashballoon-wpchat-livechat-customer-support'),
-			),
 			'onboardingStatus' => array(
 				'type'        => 'boolean',
 				'description' => __('Onboarding status setting', 'smashballoon-wpchat-livechat-customer-support'),
@@ -368,7 +364,12 @@ class SettingsEndpoint extends RestEndpoint
 
 		foreach ($settingsData as $key => $value) {
 			if (is_array($value)) {
-				$sanitizedSettings[$key] = $this->sanitizeSettingsFromRequest($value);
+				// Check if this is a platform object with the new format: { enabled: boolean, value: string }
+				if ($this->isPlatformObject($value)) {
+					$sanitizedSettings[$key] = $this->sanitizePlatformObject($value);
+				} else {
+					$sanitizedSettings[$key] = $this->sanitizeSettingsFromRequest($value);
+				}
 			} else {
 				$sanitizedValue = $this->sanitizeSingleSettingValue($key, $value);
 				if (false !== $sanitizedValue) {
@@ -383,6 +384,33 @@ class SettingsEndpoint extends RestEndpoint
 	}
 
 	/**
+	 * Check if an array is a platform object in the new format.
+	 *
+	 * @param array $value The value to check.
+	 * @return bool True if it's a platform object, false otherwise.
+	 */
+	private function isPlatformObject(array $value): bool
+	{
+		// Platform objects have 'enabled' and 'value' keys
+		// Check for both required keys to identify platform objects
+		return array_key_exists('enabled', $value) && array_key_exists('value', $value);
+	}
+
+	/**
+	 * Sanitize a platform object with the new format: { enabled: boolean, value: string }
+	 *
+	 * @param array $platformObject The platform object to sanitize.
+	 * @return array The sanitized platform object.
+	 */
+	private function sanitizePlatformObject(array $platformObject): array
+	{
+		return array(
+			'enabled' => rest_sanitize_boolean($platformObject['enabled'] ?? false),
+			'value'   => sanitize_text_field($platformObject['value'] ?? ''),
+		);
+	}
+
+	/**
 	 * Sanitize a single setting value based on its key.
 	 *
 	 * @param string $key The setting key.
@@ -394,7 +422,6 @@ class SettingsEndpoint extends RestEndpoint
 		$sanitizationMap = [
 			// Top level settings
 			'preserveSettings'     => 'rest_sanitize_boolean',
-			'whatsAppPhoneNumber' => 'sanitize_text_field',
 			'onboardingStatus'    => 'rest_sanitize_boolean',
 			'faqOnboardingStatus' => 'rest_sanitize_boolean',
 			'proUpsellStatus'     => 'rest_sanitize_boolean',
@@ -402,13 +429,9 @@ class SettingsEndpoint extends RestEndpoint
 			
 			// Agent settings
 			'timings'             => 'rest_sanitize_boolean',
-			'whatsapp'           => 'rest_sanitize_boolean',
-			'telegram'           => 'rest_sanitize_boolean',
-			'instagram'          => 'rest_sanitize_boolean',
-			'phone'              => 'rest_sanitize_boolean',
-			'messenger'          => 'rest_sanitize_boolean',
-			'message'            => 'rest_sanitize_boolean',
-			'facetime'           => 'rest_sanitize_boolean',
+			// Note: Platform keys (whatsapp, telegram, instagram, etc.) are objects
+			// with format { enabled: boolean, value: string } and are handled separately
+			// in sanitizeSettingsFromRequest() via isPlatformObject() check.
 			
 			// Visibility settings
 			'mode'               => 'sanitize_text_field',

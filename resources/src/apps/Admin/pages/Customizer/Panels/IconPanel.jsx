@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import IconGrid from '@AC/Customizer/IconGrid';
 import { useChatStore } from '@FDataStore/Chat/chatStore';
 
@@ -12,6 +12,12 @@ import { useChatStore } from '@FDataStore/Chat/chatStore';
 export default function IconPanel() {
   const setChatToggleIcon = useChatStore((s) => s.setChatToggleIcon);
   const setShowChat = useChatStore((s) => s.setShowChat);
+
+  // Hide chat UI when entering this panel, show it when leaving
+  useEffect(() => {
+    setShowChat(false);
+    return () => setShowChat(true);
+  }, [setShowChat]);
 
   const icons = [
     { icon: 'chatBubbleLogo', isPro: false },

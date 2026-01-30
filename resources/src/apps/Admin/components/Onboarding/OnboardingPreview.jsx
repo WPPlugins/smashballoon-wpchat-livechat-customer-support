@@ -10,6 +10,7 @@ function OnboardingPreview({
   title = '',
   description = '',
   showArrow = true,
+  centerOnMobile = false,
 }) {
   const showTitle = Boolean(title);
   const showDescription = Boolean(description);
@@ -18,7 +19,7 @@ function OnboardingPreview({
   return (
     <div
       className={cn(
-        'wpchat:bg-gray-50 wpchat:-mx-6 wpchat:grid wpchat:min-h-[275px] wpchat:justify-center wpchat:gap-9 wpchat:overflow-hidden wpchat:px-5 wpchat:pt-12.5 wpchat:md:grid-cols-2 wpchat:md:justify-start wpchat:rounded-b-sm',
+        'wpchat:bg-gray-50 wpchat:-mx-6 wpchat:block wpchat:md:grid wpchat:min-h-[275px] wpchat:justify-center wpchat:gap-9 wpchat:overflow-hidden wpchat:px-5 wpchat:pt-8 wpchat:md:pt-12.5 wpchat:pb-0 wpchat:md:grid-cols-2 wpchat:md:justify-start wpchat:rounded-b-sm',
         className,
       )}
     >
@@ -42,7 +43,13 @@ function OnboardingPreview({
         </div>
       )}
 
-      {children}
+      {centerOnMobile ? (
+        <div className='wpchat:flex wpchat:justify-center wpchat:md:block wpchat:w-full'>
+          {children}
+        </div>
+      ) : (
+        children
+      )}
     </div>
   );
 }

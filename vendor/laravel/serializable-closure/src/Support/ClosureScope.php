@@ -3,7 +3,6 @@
 namespace SmashBalloon\WPChat\Vendor\Laravel\SerializableClosure\Support;
 
 use SplObjectStorage;
-/** @internal */
 class ClosureScope extends SplObjectStorage
 {
     /**

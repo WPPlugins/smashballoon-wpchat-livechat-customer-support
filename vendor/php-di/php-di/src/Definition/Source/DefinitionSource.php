@@ -9,7 +9,6 @@ use SmashBalloon\WPChat\Vendor\DI\Definition\Exception\InvalidDefinition;
  * Source of definitions for entries of the container.
  *
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
- * @internal
  */
 interface DefinitionSource
 {
@@ -18,9 +17,9 @@ interface DefinitionSource
      *
      * @throws InvalidDefinition An invalid definition was found.
      */
-    public function getDefinition(string $name) : ?Definition;
+    public function getDefinition(string $name): ?Definition;
     /**
      * @return array<string,Definition> Definitions indexed by their name.
      */
-    public function getDefinitions() : array;
+    public function getDefinitions(): array;
 }

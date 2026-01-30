@@ -110,6 +110,7 @@ export default defineConfig(() => {
         '@AP': path.resolve(__dirname, './src/apps/Admin/pages'),
         '@AU': path.resolve(__dirname, './src/apps/Admin/utils'),
         '@AH': path.resolve(__dirname, './src/apps/Admin/hooks'),
+        '@AConfig': path.resolve(__dirname, './src/apps/Admin/config'),
         '@ACPro': path.resolve(__dirname, './src/pro/apps/Admin/components'),
         '@APPro': path.resolve(__dirname, './src/pro/apps/Admin/pages'),
         '@AUPro': path.resolve(__dirname, './src/pro/apps/Admin/utils'),

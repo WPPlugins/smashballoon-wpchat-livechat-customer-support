@@ -15,7 +15,7 @@
 
   /* WordPress Light Blue color palette */
   --color-wp-light-blue-50: oklch(0.99 0.01 219.56 / 1); /* #f7fdff */
-  --color-wp-light-blue-500/20: oklch(0.6333 0.1309 233.06 / 20%); /* #0096CC33 */
+  --color-wp-light-blue-500-20: oklch(0.6333 0.1309 233.06 / 20%); /* #0096CC33 */
   --color-wp-light-blue-100: oklch(0.95 0.03 221.88 / 1); /* #d6f4ff */
   --color-wp-light-blue-200: oklch(0.87 0.09 222.43 / 1); /* #94e3ff */
   --color-wp-light-blue-300: oklch(0.81 0.13 225.87 / 1); /* #52d1ff */
@@ -50,7 +50,7 @@ body[class*='wp-chat_page_wp-chat-'] {
     select:focus-visible,
     textarea:focus-visible {
       box-shadow: none;
-      outline: 4px solid var(--wpchat-color-wp-light-blue-500/20);
+      outline: 4px solid var(--wpchat-color-wp-light-blue-500-20);
     }
   }
 
@@ -134,7 +134,7 @@ body[class*='wp-chat_page_wp-chat-'] {
 .PhoneInput {
   border: 1px solid var(--wpchat-color-gray-200);
   border-radius: 4px;
-  height: 50px;
+  height: 42px;
 }
 
 .PhoneInputCountry {
@@ -156,6 +156,7 @@ body[class*='wp-chat_page_wp-chat-'] {
   justify-content: center;
   box-shadow: unset;
   background: unset;
+  height: unset;
 }
 
 .PhoneInputCountrySelect:focus + .PhoneInputCountryIcon--border {

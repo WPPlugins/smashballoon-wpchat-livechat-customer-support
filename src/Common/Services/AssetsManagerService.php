@@ -115,6 +115,7 @@ class AssetsManagerService implements ServiceProviderInterface
 	{
 		add_filter('script_loader_tag', [$this, 'filterScriptLoaderTag'], 10, 3);
 		add_action('init', [$this, 'registerStyles']);
+		add_action('init', [$this, 'maybeStartSession'], 1);
 		add_action('admin_enqueue_scripts', [$this, 'enqueueAdminScripts']);
 		add_action('admin_enqueue_scripts', [$this, 'enqueueAdminStyles']);
 		add_action('admin_enqueue_scripts', [$this, 'addInlineTranslations'], 20);
@@ -122,6 +123,25 @@ class AssetsManagerService implements ServiceProviderInterface
 		add_action('wp_enqueue_scripts', [$this, 'enqueueFrontendStyles']);
 		add_action('wp_enqueue_scripts', [$this, 'addInlineTranslations'], 20);
 		add_filter('admin_body_class', [$this, 'addAdminBodyClass']);
+	}
+
+	/**
+	 * Start PHP session early if needed for frontend.
+	 *
+	 * Must be called early (on init with priority 1) before any output is sent.
+	 *
+	 * @return void
+	 */
+	public function maybeStartSession(): void
+	{
+		// Only start session on frontend, not admin or AJAX/REST requests
+		if (is_admin() || wp_doing_ajax() || defined('REST_REQUEST')) {
+			return;
+		}
+
+		if (session_status() === PHP_SESSION_NONE && !headers_sent()) {
+			session_start();
+		}
 	}
 
 	/**
@@ -337,6 +357,7 @@ class AssetsManagerService implements ServiceProviderInterface
 			'isPro' => defined('WPCHAT_PRO') && WPCHAT_PRO,
 			'funnelId' => $funnelId,
 			'brandingLogoUrl' => UTMUrlGenerator::brandingLogoUrl(),
+			'sessionId' => session_id(),
 		]);
 	}
 

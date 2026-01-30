@@ -19,7 +19,6 @@ use SmashBalloon\WPChat\Vendor\Invoker\ParameterResolver\ResolverChain;
  * Compiled version of the dependency injection container.
  *
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
- * @internal
  */
 abstract class CompiledContainer extends Container
 {
@@ -29,10 +28,10 @@ abstract class CompiledContainer extends Container
      */
     protected const METHOD_MAPPING = [];
     private ?InvokerInterface $factoryInvoker = null;
-    public function get(string $id) : mixed
+    public function get(string $id): mixed
     {
         // Try to find the entry in the singleton map
-        if (isset($this->resolvedEntries[$id]) || \array_key_exists($id, $this->resolvedEntries)) {
+        if (isset($this->resolvedEntries[$id]) || array_key_exists($id, $this->resolvedEntries)) {
             return $this->resolvedEntries[$id];
         }
         /** @psalm-suppress UndefinedConstant */
@@ -41,7 +40,7 @@ abstract class CompiledContainer extends Container
         if ($method !== null) {
             // Check if we are already getting this entry -> circular dependency
             if (isset($this->entriesBeingResolved[$id])) {
-                $idList = \implode(' -> ', [...\array_keys($this->entriesBeingResolved), $id]);
+                $idList = implode(' -> ', [...array_keys($this->entriesBeingResolved), $id]);
                 throw new DependencyException("Circular dependency detected while trying to resolve entry '{$id}': Dependencies: " . $idList);
             }
             $this->entriesBeingResolved[$id] = \true;
@@ -56,7 +55,7 @@ abstract class CompiledContainer extends Container
         }
         return parent::get($id);
     }
-    public function has(string $id) : bool
+    public function has(string $id): bool
     {
         // The parent method is overridden to check in our array, it avoids resolving definitions
         /** @psalm-suppress UndefinedConstant */
@@ -65,7 +64,7 @@ abstract class CompiledContainer extends Container
         }
         return parent::has($id);
     }
-    protected function setDefinition(string $name, Definition $definition) : void
+    protected function setDefinition(string $name, Definition $definition): void
     {
         // It needs to be forbidden because that would mean get() must go through the definitions
         // every time, which kinds of defeats the performance gains of the compiled container
@@ -74,7 +73,7 @@ abstract class CompiledContainer extends Container
     /**
      * Invoke the given callable.
      */
-    protected function resolveFactory($callable, $entryName, array $extraParameters = []) : mixed
+    protected function resolveFactory($callable, $entryName, array $extraParameters = []): mixed
     {
         // Initialize the factory resolver
         if (!$this->factoryInvoker) {
@@ -82,7 +81,7 @@ abstract class CompiledContainer extends Container
             $this->factoryInvoker = new Invoker($parameterResolver, $this->delegateContainer);
         }
         $parameters = [$this->delegateContainer, new RequestedEntryHolder($entryName)];
-        $parameters = \array_merge($parameters, $extraParameters);
+        $parameters = array_merge($parameters, $extraParameters);
         try {
             return $this->factoryInvoker->call($callable, $parameters);
         } catch (NotCallableException $e) {

@@ -9,7 +9,6 @@ use LogicException;
  *
  * @since  7.1
  * @author Buster Neece <buster@busterneece.com>
- * @internal
  */
 class NativeProxyFactory implements ProxyFactoryInterface
 {
@@ -19,7 +18,7 @@ class NativeProxyFactory implements ProxyFactoryInterface
      *
      * {@inheritDoc}
      */
-    public function createProxy(string $className, \Closure $createFunction) : object
+    public function createProxy(string $className, \Closure $createFunction): object
     {
         if (\PHP_VERSION_ID < 80400) {
             throw new LogicException('Lazy loading proxies require PHP 8.4 or higher.');
@@ -27,7 +26,7 @@ class NativeProxyFactory implements ProxyFactoryInterface
         $reflector = new \ReflectionClass($className);
         return $reflector->newLazyProxy($createFunction);
     }
-    public function generateProxyClass(string $className) : void
+    public function generateProxyClass(string $className): void
     {
         // Noop for this type.
     }

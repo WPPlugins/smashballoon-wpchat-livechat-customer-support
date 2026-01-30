@@ -11,7 +11,7 @@ class ComposerStaticInit7601ea28e2683efa7b5442be99a45407
     );
 
     public static $prefixLengthsPsr4 = array (
-        'S' => 
+        'S' =>
         array (
             'SmashBalloon\\WPChat\\Vendor\\Psr\\Container\\' => 41,
             'SmashBalloon\\WPChat\\Vendor\\Laravel\\SerializableClosure\\' => 55,
@@ -22,23 +22,23 @@ class ComposerStaticInit7601ea28e2683efa7b5442be99a45407
     );
 
     public static $prefixDirsPsr4 = array (
-        'SmashBalloon\\WPChat\\Vendor\\Psr\\Container\\' => 
+        'SmashBalloon\\WPChat\\Vendor\\Psr\\Container\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/container/src',
         ),
-        'SmashBalloon\\WPChat\\Vendor\\Laravel\\SerializableClosure\\' => 
+        'SmashBalloon\\WPChat\\Vendor\\Laravel\\SerializableClosure\\' =>
         array (
             0 => __DIR__ . '/..' . '/laravel/serializable-closure/src',
         ),
-        'SmashBalloon\\WPChat\\Vendor\\Invoker\\' => 
+        'SmashBalloon\\WPChat\\Vendor\\Invoker\\' =>
         array (
             0 => __DIR__ . '/..' . '/php-di/invoker/src',
         ),
-        'SmashBalloon\\WPChat\\Vendor\\DI\\' => 
+        'SmashBalloon\\WPChat\\Vendor\\DI\\' =>
         array (
             0 => __DIR__ . '/..' . '/php-di/php-di/src',
         ),
-        'SmashBalloon\\WPChat\\' => 
+        'SmashBalloon\\WPChat\\' =>
         array (
             0 => __DIR__ . '/../..' . '/src',
         ),

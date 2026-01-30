@@ -23,25 +23,45 @@ export default function SendMessage() {
   const sendMessageSubHeading = useChatStore((s) => s.sendMessageSubHeading);
   const setSendMessageSubHeading = useChatStore((s) => s.setSendMessageSubHeading);
 
+  const visibleMap = useChatStore((s) => s.visibleMap);
+  const toggleVisibleKey = useChatStore((s) => s.toggleVisibleKey);
+
   return (
     <>
       <Switch
-        className='wpchat:flex wpchat:flex-row-reverse wpchat:items-start wpchat:justify-end wpchat:pt-4'
+        className='wpchat:pt-3'
+        isSelected={visibleMap?.sendMessage}
+        onChange={() => toggleVisibleKey('sendMessage')}
+        iconName="displayEyeOff"
+        iconNameOn="displayEye" 
+      >
+        <div>
+          <h3 className='wpchat:text-gray-900 wpchat:m-0 wpchat:text-sm wpchat:font-semibold'>
+            {__('Visibility', 'smashballoon-wpchat-livechat-customer-support')}
+          </h3>
+          <p className='wpchat:text-gray-700 wpchat:my-0 wpchat:text-xs wpchat:leading-relaxed'>
+            {__('Let visitors see this section', 'smashballoon-wpchat-livechat-customer-support')}
+          </p>
+        </div>
+      </Switch>
+      <Separator className='wpchat:-mx-5 wpchat:mt-3 wpchat:mb-0' />
+      <Switch
+        className='wpchat:pt-3'
         isSelected={sendMessageIcon}
         onChange={(value) => setSendMessageIcon(value)}
+        align="right"
+        iconName="photo"
       >
-        <span className='wpchat:flex wpchat:justify-between'>
-          <div>
-            <h3 className='wpchat:text-gray-900 wpchat:m-0 wpchat:text-sm wpchat:font-semibold'>
-              {__('Icons', 'smashballoon-wpchat-livechat-customer-support')}
-            </h3>
-            <p className='wpchat:text-gray-700 wpchat:my-0 wpchat:text-xs wpchat:leading-relaxed'>
-              {__('Display icons of platforms users can get in touch with', 'smashballoon-wpchat-livechat-customer-support')}
-            </p>
-          </div>
-        </span>
+        <div>
+          <h3 className='wpchat:text-gray-900 wpchat:m-0 wpchat:text-sm wpchat:font-semibold'>
+            {__('Icons', 'smashballoon-wpchat-livechat-customer-support')}
+          </h3>
+          <p className='wpchat:text-gray-700 wpchat:my-0 wpchat:text-xs wpchat:leading-relaxed'>
+            {__('Display icons of platforms users can get in touch with', 'smashballoon-wpchat-livechat-customer-support')}
+          </p>
+        </div>
       </Switch>
-      <Separator className='wpchat:-mx-5 wpchat:mt-6 wpchat:mb-0' />
+      <Separator className='wpchat:-mx-5 wpchat:mt-3 wpchat:mb-0' />
       <SubHeading title={__('Text', 'smashballoon-wpchat-livechat-customer-support')} />
       <TextField
         label={__('Heading', 'smashballoon-wpchat-livechat-customer-support')}

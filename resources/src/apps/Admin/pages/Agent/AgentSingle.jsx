@@ -52,8 +52,8 @@ export default function AgentSingle() {
    * @returns {string|null} - Error message if validation fails, null otherwise
    */
   const validatePlatform = (platformKey, enabledPlatforms, platformValue, validatorFn, errorMessage, isRequired = false) => {
-    // Skip validation if platform is not enabled
-    if (!enabledPlatforms[platformKey]) {
+    // Skip validation if platform is not enabled (handle new format: { enabled: boolean, value: string })
+    if (!enabledPlatforms[platformKey]?.enabled) {
       return null;
     }
 
@@ -67,7 +67,7 @@ export default function AgentSingle() {
       return null;
     }
 
-    // Run the validation function
+    // Run the validation function (validators internally strip @ if needed)
     if (!validatorFn(platformValue)) {
       return errorMessage;
     }
@@ -96,7 +96,7 @@ export default function AgentSingle() {
         value: agentData.platforms.whatsapp,
         validator: isValidPhoneNumber,
         errorMessage: __('Please enter a valid WhatsApp phone number with country code (e.g., +1234567890).', 'smashballoon-wpchat-livechat-customer-support'),
-        required: true,
+        required: false,
       },
       {
         key: 'telegram',
@@ -142,6 +142,25 @@ export default function AgentSingle() {
         validationErrors[key] = error;
       }
     });
+
+    // Check if at least one enabled platform has a valid value
+    const hasAtLeastOnePlatform = platformValidations.some(({ key, value, validator }) => {
+      const platform = enabledPlatforms[key];
+      // Platform must be enabled in settings
+      if (!platform?.enabled) return false;
+      // Platform must have a value
+      if (!value || !value.trim()) return false;
+
+      // Platform value must be valid (validators internally strip @ if needed)
+      return validator(value);
+    });
+
+    if (!hasAtLeastOnePlatform) {
+      validationErrors.platforms = __(
+        'Please add at least one valid platform contact method.',
+        'smashballoon-wpchat-livechat-customer-support',
+      );
+    }
 
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);

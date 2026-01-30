@@ -1,15 +1,18 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router';
 import { AnimatePresence, Reorder, motion } from 'motion/react';
+import { TooltipTrigger, Button as RACButton } from 'react-aria-components';
 import { __ } from '@wordpress/i18n';
 import UpgradeToProDialog from '@AC/UpgradeToProDialog';
 import { Dialog } from '@AC/ui/Dialog';
 import { Modal } from '@AC/ui/Modal';
+import { Tooltip } from '@AC/ui/Tooltip';
 import { getUpgradeDialogData, upgradeConfigs } from '@AU/upgradeDialogs';
 import { useEntitlements } from '@AH/useEntitlements';
 import SvgLoader from '@Components/SvgLoader';
 import { useMenuStore } from '@DataStore/Customizer/menuStore';
 import { useChatStore } from '@FDataStore/Chat/chatStore';
+import useFaqsStore from '@DataStore/faqs/faqsStore';
 import { cn } from '@Utils/cn';
 import { isPro } from '@Utils/isPro';
 import { useRTL } from '@Hooks/useRTL';
@@ -72,6 +75,85 @@ export const DrillMenu = ({ data, className }) => {
   const setReorderableKeys = useChatStore((s) => s.setReorderableKeys);
   const visibleMap = useChatStore((s) => s.visibleMap);
   const navigateViaStore = useChatStore((s) => s.navigateViaStore);
+  const totalFaqs = useFaqsStore((s) => s.pagination.totalFaqs);
+
+  // Check if visibility toggle should be disabled for an item
+  const isVisibilityDisabled = (item) => {
+    if (item?.visibilityRequires === 'faqs' && totalFaqs === 0) {
+      return true;
+    }
+    return false;
+  };
+
+  // Get tooltip message for disabled visibility toggle
+  const getVisibilityDisabledTooltip = (item) => {
+    if (isVisibilityDisabled(item) && item?.visibilityDisabledTooltip) {
+      return item.visibilityDisabledTooltip;
+    }
+    return null;
+  };
+
+  // Render visibility toggle button with optional tooltip
+  const renderVisibilityButton = (item, isMenuLocked, stopPropagation = false) => {
+    const isDisabled = isVisibilityDisabled(item);
+    const tooltip = getVisibilityDisabledTooltip(item);
+
+    const buttonContent = (
+      <>
+        {(!visibleMap[item?.slug] || isDisabled) && (
+          <SvgLoader
+            name='displayEyeOff'
+            className={cn('wpchat:fill-gray-500', !isDisabled && 'wpchat:cursor-pointer', isDisabled && 'wpchat:cursor-not-allowed')}
+          />
+        )}
+        {visibleMap[item?.slug] && !isDisabled && (
+          <SvgLoader
+            name='displayEye'
+            className='wpchat:fill-wp-blue-500 wpchat:cursor-pointer'
+          />
+        )}
+      </>
+    );
+
+    const handleClick = (e) => {
+      if (stopPropagation && e?.stopPropagation) e.stopPropagation();
+      if (isDisabled) return;
+      if (isMenuLocked) {
+        setMenuItem(item);
+        setIsUpgradeDialogOpen(true);
+      } else {
+        toggleVisibility(item);
+      }
+    };
+
+    if (tooltip) {
+      return (
+        <TooltipTrigger delay={0}>
+          <RACButton
+            data-draggable="false"
+            aria-label={visibleMap[item?.slug] ? __('Hide', 'smashballoon-wpchat-livechat-customer-support') : __('Show', 'smashballoon-wpchat-livechat-customer-support')}
+            className="wpchat:bg-transparent wpchat:border-none wpchat:p-0 wpchat:outline-none wpchat:cursor-not-allowed"
+            onPress={handleClick}
+            excludeFromTabOrder={isDisabled}
+          >
+            {buttonContent}
+          </RACButton>
+          <Tooltip placement="top">{tooltip}</Tooltip>
+        </TooltipTrigger>
+      );
+    }
+
+    return (
+      <button
+        data-draggable="false"
+        disabled={isDisabled}
+        onClick={handleClick}
+        title={visibleMap[item?.slug] ? __('Hide', 'smashballoon-wpchat-livechat-customer-support') : __('Show', 'smashballoon-wpchat-livechat-customer-support')}
+      >
+        {buttonContent}
+      </button>
+    );
+  };
 
   // Update items when current changes (fixes blank state issue)
   useEffect(() => {
@@ -224,33 +306,14 @@ export const DrillMenu = ({ data, className }) => {
         <div className='wpchat:pe-2.5'>
           <SvgLoader name='drag' className='wpchat:h-3 wpchat:w-1.5' />
         </div>
-        <button
-          data-draggable="false"
-          onClick={() => {
-            if (isMenuLocked) {
-              setMenuItem(item);
-              setIsUpgradeDialogOpen(true);
-            } else {
-              toggleVisibility(item);
-            }
-          }}
-          title={visibleMap[item?.slug] ? __('Hide') : __('Show')}
-        >
-          {!visibleMap[item?.slug] && (
-            <SvgLoader
-              name='displayEyeOff'
-              className='wpchat:cursor-pointer wpchat:fill-gray-500'
-            />
+        {renderVisibilityButton(item, isMenuLocked)}
+        <div className='wpchat:flex wpchat:flex-1 wpchat:flex-col wpchat:gap-0.5 wpchat:ps-3'>
+          <div className='wpchat:flex wpchat:items-center wpchat:gap-2'>
+            {renderIconLabel(item)}
+          </div>
+          {isVisibilityDisabled(item) && item.visibilityDisabledMessage && (
+            <p className='wpchat:m-0 wpchat:text-xs wpchat:text-gray-500'>{item.visibilityDisabledMessage}</p>
           )}
-          {visibleMap[item?.slug] && (
-            <SvgLoader
-              name='displayEye'
-              className='wpchat:fill-wp-blue-500 wpchat:cursor-pointer'
-            />
-          )}
-        </button>
-        <div className='wpchat:flex wpchat:flex-1 wpchat:items-center wpchat:gap-2 wpchat:ps-3'>
-          {renderIconLabel(item)}
         </div>
         <div className='wpchat:flex wpchat:items-center wpchat:gap-3'>
           {drillable && (
@@ -302,43 +365,23 @@ export const DrillMenu = ({ data, className }) => {
               <SvgLoader name='drag' className='wpchat:h-3 wpchat:w-1.5' />
             </div>
           )}
-          
-            <button
-              data-draggable="false"
-              onClick={(e) => {
-                e.stopPropagation();
-                if (isMenuLocked) {
-                  setMenuItem(item);
-                  setIsUpgradeDialogOpen(true);
-                } else {
-                  toggleVisibility(item);
-                }
-              }}
-              title={visibleMap[item?.slug] ? __('Hide') : __('Show')}
-            >
-              {!visibleMap[item?.slug] && (
-                <SvgLoader
-                  name='displayEyeOff'
-                  className='wpchat:cursor-pointer wpchat:fill-gray-500'
-                />
-              )}
-              {visibleMap[item?.slug] && (
-                <SvgLoader
-                  name='displayEye'
-                  className='wpchat:fill-wp-blue-500 wpchat:cursor-pointer'
-                />
-              )}
-            </button>
+
+            {renderVisibilityButton(item, isMenuLocked, true)}
           </>
         )}
 
         <div
           className={cn(
-            'wpchat:flex wpchat:items-center',
-            item?.sortable ? 'wpchat:flex-1 wpchat:gap-2 wpchat:ps-3' : 'wpchat:gap-3',
+            'wpchat:flex',
+            item?.sortable ? 'wpchat:flex-1 wpchat:flex-col wpchat:gap-0.5 wpchat:ps-3' : 'wpchat:items-center wpchat:gap-3',
           )}
         >
-          {renderIconLabel(item)}
+          <div className='wpchat:flex wpchat:items-center wpchat:gap-2'>
+            {renderIconLabel(item)}
+          </div>
+          {isVisibilityDisabled(item) && item.visibilityDisabledMessage && (
+            <p className='wpchat:m-0 wpchat:text-xs wpchat:text-gray-500'>{item.visibilityDisabledMessage}</p>
+          )}
         </div>
         {item?.sortable && (item?.children || item?.component) && (
           <>
@@ -414,7 +457,7 @@ export const DrillMenu = ({ data, className }) => {
           className='wpchat:absolute wpchat:top-0 wpchat:start-0 wpchat:h-full wpchat:w-full wpchat:overflow-y-auto wpchat:bg-white wpchat:pt-4'
         >
           {stack.length > 0 && (
-            <div className='wpchat:border-b wpchat:border-gray-200 wpchat:px-5 wpchat:pt-6 wpchat:pb-8'>
+            <div className='wpchat:border-b wpchat:border-gray-200 wpchat:px-5 wpchat:pt-1 wpchat:pb-5'>
               <button
                 onClick={handleBack}
                 className='wpchat:flex wpchat:cursor-pointer wpchat:items-center wpchat:pb-1 wpchat:text-sm wpchat:leading-relaxed wpchat:font-semibold wpchat:text-gray-500'

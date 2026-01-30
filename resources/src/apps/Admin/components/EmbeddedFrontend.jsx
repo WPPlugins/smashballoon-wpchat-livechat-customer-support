@@ -1,5 +1,5 @@
 import { createRoot } from 'react-dom/client';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import FrontendShadow from '@Frontend/Frontend';
 import { chatSettingsInitializer } from '@FDataStore/Chat/chatStore';
 import { cn } from '@Utils/cn';
@@ -11,12 +11,17 @@ import { cn } from '@Utils/cn';
  *
  * @param {Object} props - The component props.
  * @param {string} props.className - Additional CSS class names for styling the component container.
+ * @param {number} [props.fixedHeight] - Optional fixed height in pixels for the widget (disables dynamic height).
+ * @param {boolean} [props.disableChatToggle] - Optional flag to disable chat toggle button.
+ * @param {boolean} [props.showLoader] - Optional flag to show a loading overlay while initializing (used in Customizer).
+ * @param {Function} [props.onReady] - Optional callback fired when the frontend has finished initializing and rendering.
  *
  * @returns {JSX.Element} The rendered EmbeddedFrontend component.
  */
-export default function EmbeddedFrontend({className}) {
+export default function EmbeddedFrontend({className, fixedHeight, showLoader = false, onReady}) {
   const containerRef = useRef(null);
   const rootRef = useRef(null);
+  const [isLoading, setIsLoading] = useState(showLoader);
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -31,10 +36,22 @@ export default function EmbeddedFrontend({className}) {
         // Check if still mounted after async operation
         if (isMounted && containerRef.current) {
           rootRef.current = createRoot(containerRef.current);
-          rootRef.current.render(<FrontendShadow />);
+          rootRef.current.render(<FrontendShadow fixedHeight={fixedHeight} />);
+          // Small delay to ensure the frontend has rendered before hiding loader and firing onReady
+          setTimeout(() => {
+            if (isMounted) {
+              if (showLoader) {
+                setIsLoading(false);
+              }
+              onReady?.();
+            }
+          }, 150);
         }
       } catch (error) {
         console.error('Failed to initialize EmbeddedFrontend:', error);
+        if (isMounted) {
+          setIsLoading(false);
+        }
       }
     };
 
@@ -52,5 +69,15 @@ export default function EmbeddedFrontend({className}) {
     };
   }, []);
 
-  return <div className={cn('', className)} ref={containerRef} />;
+  return (
+    <div className={cn('wpchat:relative', className)}>
+      <div
+        ref={containerRef}
+        className={cn(
+          showLoader && 'wpchat:transition-opacity wpchat:duration-200',
+          showLoader && isLoading ? 'wpchat:opacity-0' : 'wpchat:opacity-100'
+        )}
+      />
+    </div>
+  );
 }

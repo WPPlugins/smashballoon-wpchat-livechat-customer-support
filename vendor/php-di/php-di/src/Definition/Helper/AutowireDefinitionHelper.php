@@ -8,7 +8,6 @@ use SmashBalloon\WPChat\Vendor\DI\Definition\AutowireDefinition;
  * Helps defining how to create an instance of a class using autowiring.
  *
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
- * @internal
  */
 class AutowireDefinitionHelper extends CreateDefinitionHelper
 {
@@ -26,7 +25,7 @@ class AutowireDefinitionHelper extends CreateDefinitionHelper
      *
      * @return $this
      */
-    public function constructorParameter(string|int $parameter, mixed $value) : self
+    public function constructorParameter(string|int $parameter, mixed $value): self
     {
         $this->constructor[$parameter] = $value;
         return $this;
@@ -48,7 +47,7 @@ class AutowireDefinitionHelper extends CreateDefinitionHelper
      *
      * @return $this
      */
-    public function methodParameter(string $method, string|int $parameter, mixed $value) : self
+    public function methodParameter(string $method, string|int $parameter, mixed $value): self
     {
         // Special case for the constructor
         if ($method === '__construct') {

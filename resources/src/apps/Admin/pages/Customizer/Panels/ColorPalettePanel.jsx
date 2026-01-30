@@ -49,12 +49,12 @@ export default function ColorPalettePanel() {
       color: { hue: 245, ...commonColorProps },
     },
     {
-      name: __('Whatsapp', 'smashballoon-wpchat-livechat-customer-support'),
+      name: __('WhatsApp', 'smashballoon-wpchat-livechat-customer-support'),
       slug: 'whatsapp',
       color: { hue: 177, ...commonColorProps },
     },
     {
-      name: __('Whatsapp Dark', 'smashballoon-wpchat-livechat-customer-support'),
+      name: __('WhatsApp Dark', 'smashballoon-wpchat-livechat-customer-support'),
       slug: 'whatsapp-dark',
       color: { hue: 135, ...commonColorProps },
     },

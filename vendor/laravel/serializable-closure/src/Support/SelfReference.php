@@ -2,7 +2,6 @@
 
 namespace SmashBalloon\WPChat\Vendor\Laravel\SerializableClosure\Support;
 
-/** @internal */
 class SelfReference
 {
     /**

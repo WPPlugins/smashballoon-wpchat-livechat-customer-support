@@ -7,7 +7,6 @@ namespace SmashBalloon\WPChat\Vendor\DI\Definition;
  * Definition of a value or class with a factory.
  *
  * @author Matthieu Napoli <matthieu@mnapoli.fr>
- * @internal
  */
 class FactoryDefinition implements Definition
 {
@@ -36,33 +35,33 @@ class FactoryDefinition implements Definition
         $this->factory = $factory;
         $this->parameters = $parameters;
     }
-    public function getName() : string
+    public function getName(): string
     {
         return $this->name;
     }
-    public function setName(string $name) : void
+    public function setName(string $name): void
     {
         $this->name = $name;
     }
     /**
      * @return callable|array|string Callable that returns the value associated to the entry name.
      */
-    public function getCallable() : callable|array|string
+    public function getCallable(): callable|array|string
     {
         return $this->factory;
     }
     /**
      * @return array Array containing the parameters to be passed to the callable, indexed by name.
      */
-    public function getParameters() : array
+    public function getParameters(): array
     {
         return $this->parameters;
     }
-    public function replaceNestedDefinitions(callable $replacer) : void
+    public function replaceNestedDefinitions(callable $replacer): void
     {
-        $this->parameters = \array_map($replacer, $this->parameters);
+        $this->parameters = array_map($replacer, $this->parameters);
     }
-    public function __toString() : string
+    public function __toString(): string
     {
         return 'Factory';
     }
