@@ -43,7 +43,6 @@ export default function Faq() {
   const setRootClassName = useChatStore((s) => s.setRootClassName);
   const setDisableFaqTracking = useChatStore((s) => s.setDisableFaqTracking);
   const setIsPreviewMode = useChatStore((s) => s.setIsPreviewMode);
-  const setDisableChatToggle = useChatStore((s) => s.setDisableChatToggle);
   const reset = useChatStore((s) => s.reset);
 
   const {
@@ -108,7 +107,6 @@ export default function Faq() {
     setShowChat(true);
     setInitialRoute('/');
     setShowChatToggle(true);
-    setDisableChatToggle(true);
     setDisableNavigation(false);
     setRootClassName('wpchat:flex wpchat:justify-center');
     setDisableFaqTracking(true);

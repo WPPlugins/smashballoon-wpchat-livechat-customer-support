@@ -3,7 +3,7 @@ import { __, sprintf } from '@wordpress/i18n';
 import { createInterpolateElement } from '@wordpress/element';
 import SvgLoader from '@Components/SvgLoader';
 import RedirectMsg from '@FC/RedirectMsg';
-import { useChatStore } from '@FDataStore/Chat/chatStore';
+import { useChatStore } from '@Frontend/context/ChatStoreContext';
 import { getCurrentTime } from '@Utils/getCurrentTime';
 
 /**

@@ -1,13 +1,14 @@
-import React, { useEffect, useMemo, useState, useRef } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import { useNavigate } from 'react-router';
 import { Reorder } from 'motion/react';
 import { __ } from '@wordpress/i18n';
 import SvgLoader from '@Components/SvgLoader';
+import HomeSkeleton from '@FC/Skeleton/HomeSkeleton';
 import ChatFAQ from '@FC/ChatFAQ';
 import ChatSubSection from '@FC/ChatSubSection';
 import { getInitialMessages } from '@FC/getInitialMessages';
 import { logCTANavigation, logNavigation } from '@FDataStore/Chat/analyticsApi';
-import { useChatStore } from '@FDataStore/Chat/chatStore';
+import { useChatStore, useChatStoreApi } from '@Frontend/context/ChatStoreContext';
 import { createChatMessage } from '@FU/createChatMessage';
 import { useWidgetHeight } from '@FU/useWidgetHeight';
 import { useIsEditingPanel } from '@FU/useIsEditingPanel';
@@ -52,38 +53,21 @@ export default function Home() {
   const settings = useSettingsStore((s) => s.settings);
   const totalFaqs = useFaqsStore((s) => s.totalFaqs);
   const initialLoadComplete = useFaqsStore((s) => s.initialLoadComplete);
-  const loadInitialFaqs = useFaqsStore((s) => s.loadInitialFaqs);
   const route = useChatStore((s) => s.route);
   const setWidgetHeight = useChatStore((s) => s.setWidgetHeight);
   const isEditingFaqPanel = useIsEditingPanel('frequentQuestions');
 
-  // Load FAQs early to determine if FAQ section should be shown
-  useEffect(() => {
-    if (!initialLoadComplete) {
-      loadInitialFaqs();
-    }
-  }, [initialLoadComplete, loadInitialFaqs]);
-
-  // Get available platforms from Zustand store
+  // Get available platforms from Zustand store (pre-fetched by Frontend.jsx)
   const availablePlatforms = useChatStore((s) => s.availablePlatforms);
   const platformsLoading = useChatStore((s) => s.platformsLoading);
-  const fetchAvailablePlatforms = useChatStore((s) => s.fetchAvailablePlatforms);
-
-  // Add initial loading state
-  const [isInitialLoad, setIsInitialLoad] = useState(true);
 
   // Dynamic height calculation ref
   const containerRef = useRef(null);
 
-  useEffect(() => {
-    // Fetch platforms using centralized store method (handles preview vs frontend mode)
-    if (availablePlatforms === null) {
-      fetchAvailablePlatforms();
-    } else {
-      // Set initial load to false once platforms are loaded
-      setIsInitialLoad(false);
-    }
+  // Data is still loading if platforms haven't arrived yet
+  const isInitialLoad = availablePlatforms === null;
 
+  useEffect(() => {
     // Check if there's a funnel to load
     const funnelId = chatFunnelId ? chatFunnelId : getLocalizeVariables('funnelId');
 
@@ -98,7 +82,7 @@ export default function Home() {
         }
       });
     }
-  }, [availablePlatforms, chatFunnelId]);
+  }, [chatFunnelId]);
 
   const showError = (error) => {
     let chatMessage = '';
@@ -110,7 +94,7 @@ export default function Home() {
     } else {
       // Handle other error types (no agents, configuration issues, etc.)
       chatMessage =
-        error.message || "Sorry, we're unable to connect you right now. Please try again later.";
+        error.message || getLocalizeVariables('connectionErrorMessage') || __("Sorry, we're unable to connect you right now. Please try again later.", 'smashballoon-wpchat-livechat-customer-support');
     }
 
     // Create simple chat message without suggestions
@@ -127,6 +111,9 @@ export default function Home() {
     navigate('/chat', { state: { msg: errorMsg } });
   };
 
+  // Get store API for passing to getInitialMessages
+  const storeApi = useChatStoreApi();
+
   const botMsg = getInitialMessages(showError, (url) => {
     // Set flag to prevent funnel abandonment logging during platform redirect
     window.wpChatPlatformRedirecting = true;
@@ -135,7 +122,7 @@ export default function Home() {
     setTimeout(() => {
       window.wpChatPlatformRedirecting = false;
     }, 3000);
-  }, availablePlatforms);
+  }, availablePlatforms, storeApi);
 
   const handleChatSectionClick = () => {
     // Log enhanced CTA navigation event
@@ -249,59 +236,49 @@ export default function Home() {
     }
   }, [calculatedHeight, setWidgetHeight]);
 
-  // Show loading screen during initial load
-  if (isInitialLoad && platformsLoading) {
-    return (
-      <div className='wpchat:p-3 wpchat:[background:var(--wpchat-color-background)] wpchat:flex wpchat:items-center wpchat:justify-center wpchat:min-h-[200px]'>
-        <div className='wpchat:text-center'>
-          <div className='wpchat:inline-block wpchat:animate-pulse'>
-            <div className='wpchat:h-12 wpchat:w-12 wpchat:mx-auto wpchat:mb-4 wpchat:rounded-full wpchat:bg-widget-bg-2'></div>
-            <div className='wpchat:h-4 wpchat:w-24 wpchat:mx-auto wpchat:rounded wpchat:bg-widget-bg-2'></div>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div
       ref={containerRef}
       className={cn('wpchat:p-3 wpchat:[background:var(--wpchat-color-background)]', visibleMap?.wpChatBranding && 'wpchat:pb-10')}
     >
-      {headerHeading && (
-        <h2
-          className={cn(
-            'wpchat:bg-clip-text wpchat:text-4xl wpchat:font-semibold wpchat:text-transparent',
-            headerHeadingClasses,
+      {isInitialLoad && platformsLoading ? (
+        <HomeSkeleton />
+      ) : (
+        <>
+          {headerHeading && (
+            <h2
+              className={cn(
+                'wpchat:bg-clip-text wpchat:text-4xl wpchat:font-semibold wpchat:text-transparent',
+                headerHeadingClasses,
+              )}
+              style={{
+                background: 'var(--wpchat-color-widget-heading)',
+                WebkitBackgroundClip: 'text',
+              }}
+            >
+              {headerHeading}
+            </h2>
           )}
-          style={{
-            background: 'var(--wpchat-color-widget-heading)',
-            WebkitBackgroundClip: 'text',
-          }}
-        >
-          {headerHeading}
-        </h2>
+          {/* Conditionally reorderable sections (branding excluded) */}
+          {reorder ? (
+            <Reorder.Group axis="y" values={reorderableKeys} onReorder={handleReorder}>
+              {filteredKeys.map((key) => (
+                <Reorder.Item key={key} value={key}>
+                  {componentsMap[key]()}
+                </Reorder.Item>
+              ))}
+            </Reorder.Group>
+          ) : (
+            filteredKeys.map((key) => (
+              <div key={key}>
+                {componentsMap[key]()}
+              </div>
+            ))
+          )}
+          {/* Branding (no animation, hide/show works) */}
+          {visibleMap?.wpChatBranding && renderWpChatBranding()}
+        </>
       )}
-    {/* Conditionally reorderable sections (branding excluded) */}
-    {reorder ? (
-      <Reorder.Group axis="y" values={reorderableKeys} onReorder={handleReorder}>
-        {filteredKeys.map((key) => (
-          <Reorder.Item key={key} value={key}>
-            {componentsMap[key]()}
-          </Reorder.Item>
-        ))}
-      </Reorder.Group>
-    ) : (
-      // Static rendering when reordering is disabled
-      filteredKeys.map((key) => (
-        <div key={key}>
-          {componentsMap[key]()}
-        </div>
-      ))
-    )}
-
-    {/* Branding (no animation, hide/show works) */}
-    {visibleMap?.wpChatBranding && renderWpChatBranding()}
-  </div>
+    </div>
   );
 }

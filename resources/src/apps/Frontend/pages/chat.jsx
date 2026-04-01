@@ -8,10 +8,11 @@ import ChatInput from '@FC/ChatInput';
 import ChatConversationIntro from '@FC/ChatConversationIntro';
 import ChatDateSeparator from '@FC/ChatDateSeparator';
 import ChatNewMessagesSeparator from '@FC/ChatNewMessagesSeparator';
+import ChatSkeleton from '@FC/Skeleton/ChatSkeleton';
 import ScrollableSection from '@FC/ScrollableSection';
 import SvgLoader from '@Components/SvgLoader';
 import TypingIndicator from '@FC/TypingIndicator';
-import { useChatStore } from '@FDataStore/Chat/chatStore';
+import { useChatStore, useChatStoreApi } from '@Frontend/context/ChatStoreContext';
 import { useTransitions } from '@Hooks/useTransitions';
 import { cn } from '@Utils/cn';
 import { logMessageSend, logFunnelView } from '@FDataStore/Chat/analyticsApi';
@@ -62,6 +63,7 @@ export default function Chat() {
   const [oldMessagesDisplayDate, setOldMessagesDisplayDate] = useState(null);
   const scrollPositionRef = useRef(null);
   const isPreviewMode = useChatStore((s) => s.isPreviewMode);
+  const instanceId = useChatStore((s) => s.instanceId);
 
   // Check if user has interacted (sent a message via typing, option click, or FAQ selection)
   const hasUserInteracted = chatMessages.some((m) => m.messageType === 'send');
@@ -74,6 +76,9 @@ export default function Chat() {
   const setWidgetHeight = useChatStore((s) => s.setWidgetHeight);
   const initialMsg = routerData?.msg;
 
+  // Get store API for imperative operations
+  const storeApi = useChatStoreApi();
+
   // Set fixed widget height for chat page
   useEffect(() => {
     setWidgetHeight(580);
@@ -82,19 +87,19 @@ export default function Chat() {
   // On mount: clear expired data, archive previous messages, check for old conversations
   useEffect(() => {
     if (isPreviewMode) return;
-    clearExpiredData();
-    initSession(); // Move current to archive immediately
-    if (hasOldConversations()) {
+    clearExpiredData(instanceId);
+    initSession(instanceId); // Move current to archive immediately
+    if (hasOldConversations(instanceId)) {
       setShowOldMessagesButton(true);
     }
-  }, [isPreviewMode]);
+  }, [isPreviewMode, instanceId]);
 
   // Save messages to localStorage whenever they change (frontend only, after user interaction)
   useEffect(() => {
     if (!isPreviewMode && hasUserInteracted && chatMessages.length > 0) {
-      saveConversation(chatMessages);
+      saveConversation(chatMessages, instanceId);
     }
-  }, [chatMessages, isPreviewMode, hasUserInteracted]);
+  }, [chatMessages, isPreviewMode, hasUserInteracted, instanceId]);
 
   // Keep scroll position after old messages are loaded (stay viewing current messages)
   useLayoutEffect(() => {
@@ -147,12 +152,12 @@ export default function Chat() {
 
         // Log funnel view analytics NOW (when user actually sees the chat)
         if (funnelId && currentFunnel) {
-          const firstBlock = currentFunnel.blocks?.reduce((min, block) => 
+          const firstBlock = currentFunnel.blocks?.reduce((min, block) =>
             parseInt(block.block_order) < parseInt(min.block_order) ? block : min
           );
-          
+
           // Set funnel ID and initial block order in store
-          const { setChatFunnelId, setChatFunnelLastBlockOrder, setDisableNavigation } = useChatStore.getState();
+          const { setChatFunnelId, setChatFunnelLastBlockOrder, setDisableNavigation } = storeApi.getState();
           setChatFunnelId(funnelId);
           setChatFunnelLastBlockOrder(firstBlock?.block_order || 1);
           setDisableNavigation(true); // Prevent user from navigating back when funnel is active
@@ -169,7 +174,8 @@ export default function Chat() {
         const rootMessageObj = convertFunnelToChatMessage(
           currentFunnel,
           funnelId,
-          currentFunnel?.name || null // Let convertFunnelToChatMessage handle missing name
+          currentFunnel?.name || null, // Let convertFunnelToChatMessage handle missing name
+          storeApi // Pass store API for correct instance state management
         );
 
         const chatFunnel = createChatMessage(
@@ -189,7 +195,7 @@ export default function Chat() {
     };
 
     processFunnel();
-  }, [routerData]);
+  }, [routerData, storeApi]);
 
   useEffect(() => {
     if (!initialMsg?.directAnswer || !initialMsg?.message) return;
@@ -268,8 +274,8 @@ export default function Chat() {
   // Handler for loading old conversations
   const handleLoadOldMessages = useCallback(() => {
     // Load only from archive (old messages from previous sessions)
-    const archived = getOldConversations() || [];
-    const displayDate = getOldConversationsDisplayDate();
+    const archived = getOldConversations(instanceId) || [];
+    const displayDate = getOldConversationsDisplayDate(instanceId);
 
     // Hide button regardless
     setShowOldMessagesButton(false);
@@ -289,7 +295,7 @@ export default function Chat() {
 
     setOldMessages(archived);
     setOldMessagesDisplayDate(displayDate);
-  }, []);
+  }, [instanceId]);
 
   return (
     <div className='wpchat:rounded-2xl'>
@@ -342,6 +348,9 @@ export default function Chat() {
                 <ChatNewMessagesSeparator />
               </>
             )}
+
+            {/* Skeleton while messages are being set */}
+            {chatMessages.length === 0 && <ChatSkeleton />}
 
             {/* Current session messages */}
             {chatMessages.map(

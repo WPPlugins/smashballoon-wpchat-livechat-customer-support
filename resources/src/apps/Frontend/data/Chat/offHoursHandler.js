@@ -31,7 +31,16 @@ export const getOffHoursData = (error) => {
  * @returns {string} Formatted off-hours message.
  */
 export const formatOffHoursMessage = (offHoursData) => {
+	const customMessage = window.wpChatFrontend?.offHoursMessage;
+	if (customMessage) {
+		return customMessage;
+	}
+
 	if (!offHoursData?.next_available_utc) {
+		if (offHoursData?.general_hours) {
+			const businessHours = formatTodayBusinessHours(offHoursData.general_hours);
+			return `${__('Our agents are currently offline.', 'smashballoon-wpchat-livechat-customer-support')} ${__('Our business hours are', 'smashballoon-wpchat-livechat-customer-support')} ${businessHours}.`;
+		}
 		return __('Our agents are currently offline. Please check back during business hours.', 'smashballoon-wpchat-livechat-customer-support');
 	}
 

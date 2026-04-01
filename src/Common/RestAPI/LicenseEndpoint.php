@@ -398,6 +398,6 @@ class LicenseEndpoint extends RestEndpoint
 	public function checkPermission($request = null)
 	{
 		// All license operations require admin capabilities
-		return current_user_can('manage_options');
+		return current_user_can('manage_options') || current_user_can('wpchat_admin');
 	}
 }

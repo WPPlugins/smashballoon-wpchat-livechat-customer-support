@@ -2,11 +2,11 @@ import root from 'react-shadow';
 import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { __ } from '@wordpress/i18n';
-import SkeletonBlock from '@AC/Skeleton/SkeletonBlock';
 import SvgLoader from '@Components/SvgLoader';
+import useFaqsStore from '@FDataStore/faqs/faqsStore';
 import PageRouter from '@FC/PageRouter';
 import { logChatClose, logChatOpen, logFunnelAbandon } from '@FDataStore/Chat/analyticsApi';
-import { useChatStore } from '@FDataStore/Chat/chatStore';
+import { useChatStore } from '@Frontend/context/ChatStoreContext';
 import { useTransitions } from '@Hooks/useTransitions';
 import { cn } from '@Utils/cn';
 import tailwindStyles from './frontend.css?inline';
@@ -57,8 +57,8 @@ function Frontend({ fixedHeight }) {
   const chatFunnelId = useChatStore((s) => s.chatFunnelId);
   const chatFunnelLastBlockOrder = useChatStore((s) => s.chatFunnelLastBlockOrder || 1);
   const widgetHeight = useChatStore((s) => s.widgetHeight);
+  const fetchAvailablePlatforms = useChatStore((s) => s.fetchAvailablePlatforms);
   const [isOpen, setIsOpen] = useState(showChat ? showChat : false);
-  const [loading, setLoading] = useState(false); // Settings already loaded in index.jsx
   const [lastEscapeTime, setLastEscapeTime] = useState(0);
 
   const widgetRef = useRef(null);
@@ -69,6 +69,14 @@ function Frontend({ fixedHeight }) {
       setIsOpen(showChat);
     }
   }, [isPreviewMode, showChat]);
+
+  // Pre-fetch platforms and FAQs as soon as widget opens
+  useEffect(() => {
+    if (isOpen) {
+      fetchAvailablePlatforms();
+      useFaqsStore.getState().loadInitialFaqs();
+    }
+  }, [isOpen]);
 
   // Double escape handler to toggle chat (only when open)
   useEffect(() => {
@@ -120,26 +128,23 @@ function Frontend({ fixedHeight }) {
     const newIsOpen = !isOpen;
     setIsOpen(newIsOpen);
 
-    // Only track analytics if not loading
-    if (!loading) {
-      if (newIsOpen) {
-        logChatOpen('chat_widget');
-      } else {
-        logChatClose('user_action');
+    if (newIsOpen) {
+      logChatOpen('chat_widget');
+    } else {
+      logChatClose('user_action');
 
-        // Log funnel abandonment if there was an active funnel
-        if (chatFunnelId) {
-          logFunnelAbandon(
-            chatFunnelId,
-            '', // Empty funnel_name - backend will populate from database
-            chatFunnelLastBlockOrder,
-            'chat_closed',
-            {
-              source: 'chat_toggle',
-              reason: 'user_closed_chat',
-            },
-          );
-        }
+      // Log funnel abandonment if there was an active funnel
+      if (chatFunnelId) {
+        logFunnelAbandon(
+          chatFunnelId,
+          '', // Empty funnel_name - backend will populate from database
+          chatFunnelLastBlockOrder,
+          'chat_closed',
+          {
+            source: 'chat_toggle',
+            reason: 'user_closed_chat',
+          },
+        );
       }
     }
   };
@@ -170,25 +175,21 @@ function Frontend({ fixedHeight }) {
           ...(disableFixed && !isOpen ? { visibility: 'hidden' } : {}),
         }}
       >
-        {loading ? (
-          <SkeletonBlock className='wpchat:h-full wpchat:w-full' />
-        ) : (
-          // Only render PageRouter when chat is actually open to prevent premature funnel processing
-          isOpen && (
-            <>
-              <button
-                onClick={handleChatToggle}
-                className='wpchat:absolute wpchat:end-3 wpchat:top-3 wpchat:z-9 wpchat:cursor-pointer wpchat:rounded-xl wpchat:border-0 wpchat:bg-transparent wpchat:p-2 wpchat:transition-all wpchat:hover:bg-widget-bg-3'
-                aria-label={__('Close Chat', 'smashballoon-wpchat-livechat-customer-support')}
-              >
-                <SvgLoader
-                  name='closeRounded'
-                  className='wpchat:h-[1.7em] wpchat:w-[1.7em] wpchat:fill-widget-alt-accent'
-                />
-              </button>
-              <PageRouter />
-            </>
-          )
+        {/* Only render PageRouter when chat is actually open to prevent premature funnel processing */}
+        {isOpen && (
+          <>
+            <button
+              onClick={handleChatToggle}
+              className='wpchat:absolute wpchat:end-3 wpchat:top-3 wpchat:z-9 wpchat:cursor-pointer wpchat:rounded-xl wpchat:border-0 wpchat:bg-transparent wpchat:p-2 wpchat:transition-all wpchat:hover:bg-widget-bg-3'
+              aria-label={__('Close Chat', 'smashballoon-wpchat-livechat-customer-support')}
+            >
+              <SvgLoader
+                name='closeRounded'
+                className='wpchat:h-[1.7em] wpchat:w-[1.7em] wpchat:fill-widget-alt-accent'
+              />
+            </button>
+            <PageRouter />
+          </>
         )}
       </motion.div>
 
@@ -201,14 +202,10 @@ function Frontend({ fixedHeight }) {
           }}
           className='wpchat:relative wpchat:end-2 wpchat:inline-flex wpchat:h-14 wpchat:w-14 wpchat:cursor-pointer wpchat:items-center wpchat:justify-center wpchat:rounded-full wpchat:transition wpchat:hover:scale-105 wpchat:active:scale-98'
         >
-          {loading ? (
-            <SkeletonBlock className='wpchat:h-full wpchat:w-full wpchat:rounded-full' />
-          ) : (
-            <SvgLoader
-              name={isOpen ? 'chatBubbleChevronDown' : chatToggleIcon}
-              className='wpchat:h-full wpchat:w-full wpchat:fill-widget-accent'
-            />
-          )}
+          <SvgLoader
+            name={isOpen ? 'chatBubbleChevronDown' : chatToggleIcon}
+            className='wpchat:h-full wpchat:w-full wpchat:fill-widget-accent'
+          />
         </button>
       )}
     </div>

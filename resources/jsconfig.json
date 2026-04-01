@@ -28,7 +28,7 @@
       "@DataStorePro/*": ["./src/pro/apps/Admin/data/*"],
       "@FDataStorePro/*": ["./src/pro/apps/Frontend/data/*"],
       "@node/*": ["./node_modules/*"],
-      "@Frontend/*": ["./src/apps/Frontend"],
+      "@Frontend/*": ["./src/apps/Frontend/*"],
       "@/*": ["./src/*"]
     }
   },

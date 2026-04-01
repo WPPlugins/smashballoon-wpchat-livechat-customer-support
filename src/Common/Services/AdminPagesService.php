@@ -58,6 +58,8 @@ class AdminPagesService implements ServiceProviderInterface
 		add_action('admin_menu', [$this, 'addAdminMenu']);
 		add_action('admin_init', [$this, 'handleAccessToken']);
 		add_action('in_admin_header', [$this, 'removeAdminNotices']);
+		add_filter('user_has_cap', [$this, 'filterUserCapabilities'], 10, 4);
+		add_filter('members_get_capabilities', [$this, 'registerMembersCapabilities']);
 	}
 
 	/**
@@ -74,7 +76,7 @@ class AdminPagesService implements ServiceProviderInterface
 		add_menu_page(
 			__('WPChat', 'smashballoon-wpchat-livechat-customer-support'),
 			__('WPChat', 'smashballoon-wpchat-livechat-customer-support'),
-			'manage_options',
+			'wpchat_admin',
 			'wp-chat',
 			[$this, 'renderAdminPage'],
 			$icon_url,
@@ -86,7 +88,7 @@ class AdminPagesService implements ServiceProviderInterface
 			'wp-chat',
 			__('Overview', 'smashballoon-wpchat-livechat-customer-support'),
 			__('Overview', 'smashballoon-wpchat-livechat-customer-support'),
-			'manage_options',
+			'wpchat_admin',
 			'wp-chat',
 			[$this, 'renderAdminPage'],
 		);
@@ -99,7 +101,7 @@ class AdminPagesService implements ServiceProviderInterface
 				'wp-chat',
 				__('Visibility', 'smashballoon-wpchat-livechat-customer-support'),
 				__('Visibility', 'smashballoon-wpchat-livechat-customer-support'),
-				'manage_options',
+				'wpchat_admin',
 				'wp-chat#/visibility',
 				[$this, 'renderAdminPage'],
 			);
@@ -108,7 +110,7 @@ class AdminPagesService implements ServiceProviderInterface
 				'wp-chat',
 				__('Customizer', 'smashballoon-wpchat-livechat-customer-support'),
 				__('Customizer', 'smashballoon-wpchat-livechat-customer-support'),
-				'manage_options',
+				'wpchat_admin',
 				'wp-chat#/customizer',
 				[$this, 'renderAdminPage'],
 			);
@@ -118,7 +120,7 @@ class AdminPagesService implements ServiceProviderInterface
 				'wp-chat',
 				__('Agents', 'smashballoon-wpchat-livechat-customer-support'),
 				__('Agents', 'smashballoon-wpchat-livechat-customer-support'),
-				'manage_options',
+				'wpchat_admin',
 				'wp-chat#/agents',
 				[$this, 'renderAdminPage'],
 			);
@@ -127,7 +129,7 @@ class AdminPagesService implements ServiceProviderInterface
 				'wp-chat',
 				__('Frequent Questions', 'smashballoon-wpchat-livechat-customer-support'),
 				__('Frequent Questions', 'smashballoon-wpchat-livechat-customer-support'),
-				'manage_options',
+				'wpchat_admin',
 				'wp-chat#/faqs',
 				[$this, 'renderAdminPage'],
 			);
@@ -136,7 +138,7 @@ class AdminPagesService implements ServiceProviderInterface
 				'wp-chat',
 				__('Chat Funnels', 'smashballoon-wpchat-livechat-customer-support'),
 				__('Chat Funnels', 'smashballoon-wpchat-livechat-customer-support'),
-				'manage_options',
+				'wpchat_admin',
 				'wp-chat#/funnels',
 				[$this, 'renderAdminPage'],
 			);
@@ -145,7 +147,7 @@ class AdminPagesService implements ServiceProviderInterface
 				'wp-chat',
 				__('Settings', 'smashballoon-wpchat-livechat-customer-support'),
 				__('Settings', 'smashballoon-wpchat-livechat-customer-support'),
-				'manage_options',
+				'wpchat_admin',
 				'wp-chat#/settings',
 				[$this, 'renderAdminPage'],
 			);
@@ -154,7 +156,7 @@ class AdminPagesService implements ServiceProviderInterface
 				'wp-chat',
 				__('Support', 'smashballoon-wpchat-livechat-customer-support'),
 				__('Support', 'smashballoon-wpchat-livechat-customer-support'),
-				'manage_options',
+				'wpchat_admin',
 				'wp-chat#/support',
 				[$this, 'renderAdminPage'],
 			);
@@ -166,7 +168,7 @@ class AdminPagesService implements ServiceProviderInterface
 					sprintf( '<div class="sb-wpchat-pro-upgrade-link-container"><div class="sb-wpchat-pro-upgrade-link-bg"></div><strong class="sb-wpchat-pro-upgrade-link">%s</strong></div>',
 						__('Upgrade', 'smashballoon-wpchat-livechat-customer-support')
 					),
-					'manage_options',
+					'wpchat_admin',
 					UTMUrlGenerator::upgradeUrl(),
 					''
 				);
@@ -233,5 +235,36 @@ class AdminPagesService implements ServiceProviderInterface
 			remove_all_actions('admin_notices');
 			remove_all_actions('all_admin_notices');
 		}
+	}
+
+	/**
+	 * Auto-grant wpchat_admin capability to users who have manage_options.
+	 *
+	 * @param array   $allcaps All capabilities of the user.
+	 * @param array   $caps    Required capabilities for the requested action.
+	 * @param array   $args    Additional arguments passed to has_cap.
+	 * @param \WP_User $user   The user object.
+	 * @return array Modified capabilities.
+	 */
+	public function filterUserCapabilities(array $allcaps, array $caps, array $args, $user): array
+	{
+		if (isset($allcaps['manage_options']) && $allcaps['manage_options']) {
+			$allcaps['wpchat_admin'] = true;
+		}
+
+		return $allcaps;
+	}
+
+	/**
+	 * Register wpchat_admin capability with the Members plugin.
+	 *
+	 * @param array $caps Existing capabilities registered with Members.
+	 * @return array Modified capabilities array.
+	 */
+	public function registerMembersCapabilities(array $caps): array
+	{
+		$caps[] = 'wpchat_admin';
+
+		return $caps;
 	}
 }

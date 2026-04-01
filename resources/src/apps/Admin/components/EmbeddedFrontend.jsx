@@ -1,7 +1,8 @@
 import { createRoot } from 'react-dom/client';
 import { useEffect, useRef, useState } from 'react';
 import FrontendShadow from '@Frontend/Frontend';
-import { chatSettingsInitializer } from '@FDataStore/Chat/chatStore';
+import { chatSettingsInitializer, useChatStore } from '@FDataStore/Chat/chatStore';
+import { ChatStoreProvider } from '@Frontend/context/ChatStoreContext';
 import { cn } from '@Utils/cn';
 
 /**
@@ -36,7 +37,11 @@ export default function EmbeddedFrontend({className, fixedHeight, showLoader = f
         // Check if still mounted after async operation
         if (isMounted && containerRef.current) {
           rootRef.current = createRoot(containerRef.current);
-          rootRef.current.render(<FrontendShadow fixedHeight={fixedHeight} />);
+          rootRef.current.render(
+            <ChatStoreProvider store={useChatStore}>
+              <FrontendShadow fixedHeight={fixedHeight} />
+            </ChatStoreProvider>
+          );
           // Small delay to ensure the frontend has rendered before hiding loader and firing onReady
           setTimeout(() => {
             if (isMounted) {

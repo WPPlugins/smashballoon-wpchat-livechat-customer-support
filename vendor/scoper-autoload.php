@@ -29,6 +29,11 @@ if (!function_exists('humbug_phpscoper_expose_class')) {
         }
     }
 }
-humbug_phpscoper_expose_class('ComposerAutoloaderInit7601ea28e2683efa7b5442be99a45407', 'SmashBalloon\WPChat\Vendor\ComposerAutoloaderInit7601ea28e2683efa7b5442be99a45407');
+humbug_phpscoper_expose_class('ComposerAutoloaderInit288c956dcf4aebf78f92f1fa6cfc08e1', 'SmashBalloon\WPChat\Vendor\ComposerAutoloaderInit288c956dcf4aebf78f92f1fa6cfc08e1');
+
+// Function aliases. For more information see:
+// https://github.com/humbug/php-scoper/blob/master/docs/further-reading.md#function-aliases
+if (!function_exists('do_action')) { function do_action() { return \SmashBalloon\WPChat\Vendor\do_action(...func_get_args()); } }
+if (!function_exists('wp_get_environment_type')) { function wp_get_environment_type() { return \SmashBalloon\WPChat\Vendor\wp_get_environment_type(...func_get_args()); } }
 
 return $loader;

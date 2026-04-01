@@ -4,16 +4,19 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit7601ea28e2683efa7b5442be99a45407
+class ComposerStaticInit288c956dcf4aebf78f92f1fa6cfc08e1
 {
     public static $files = array (
-        'sb_wpchat_b33e3d135e5d9e47d845c576147bda89' => __DIR__ . '/..' . '/php-di/php-di/src/functions.php',
+        'sb_wpchat_b1eb330aa001ae4915f07005b4e993c2' => __DIR__ . '/..' . '/smashballoon/framework/Utilities/functions.php',
+        'sb_wpchat_a5f44a166aafa87e1c96130802135926' => __DIR__ . '/..' . '/smashballoon/framework/Packages/php-di/src/functions.php',
     );
 
     public static $prefixLengthsPsr4 = array (
         'S' =>
         array (
+            'SmashBalloon\\WPChat\\Vendor\\Smashballoon\\Framework\\' => 50,
             'SmashBalloon\\WPChat\\Vendor\\Psr\\Container\\' => 41,
+            'SmashBalloon\\WPChat\\Vendor\\PhpDocReader\\' => 40,
             'SmashBalloon\\WPChat\\Vendor\\Laravel\\SerializableClosure\\' => 55,
             'SmashBalloon\\WPChat\\Vendor\\Invoker\\' => 35,
             'SmashBalloon\\WPChat\\Vendor\\DI\\' => 30,
@@ -22,9 +25,17 @@ class ComposerStaticInit7601ea28e2683efa7b5442be99a45407
     );
 
     public static $prefixDirsPsr4 = array (
+        'SmashBalloon\\WPChat\\Vendor\\Smashballoon\\Framework\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/smashballoon/framework',
+        ),
         'SmashBalloon\\WPChat\\Vendor\\Psr\\Container\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/container/src',
+        ),
+        'SmashBalloon\\WPChat\\Vendor\\PhpDocReader\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/php-di/phpdoc-reader/src/PhpDocReader',
         ),
         'SmashBalloon\\WPChat\\Vendor\\Laravel\\SerializableClosure\\' =>
         array (
@@ -36,7 +47,7 @@ class ComposerStaticInit7601ea28e2683efa7b5442be99a45407
         ),
         'SmashBalloon\\WPChat\\Vendor\\DI\\' =>
         array (
-            0 => __DIR__ . '/..' . '/php-di/php-di/src',
+            0 => __DIR__ . '/..' . '/smashballoon/framework/Packages/php-di/src',
         ),
         'SmashBalloon\\WPChat\\' =>
         array (
@@ -51,9 +62,9 @@ class ComposerStaticInit7601ea28e2683efa7b5442be99a45407
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit7601ea28e2683efa7b5442be99a45407::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit7601ea28e2683efa7b5442be99a45407::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit7601ea28e2683efa7b5442be99a45407::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit288c956dcf4aebf78f92f1fa6cfc08e1::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit288c956dcf4aebf78f92f1fa6cfc08e1::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit288c956dcf4aebf78f92f1fa6cfc08e1::$classMap;
 
         }, null, ClassLoader::class);
     }

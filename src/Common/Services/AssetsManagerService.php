@@ -358,6 +358,8 @@ class AssetsManagerService implements ServiceProviderInterface
 			'funnelId' => $funnelId,
 			'brandingLogoUrl' => UTMUrlGenerator::brandingLogoUrl(),
 			'sessionId' => session_id(),
+			'connectionErrorMessage' => apply_filters('wpchat_connection_error_message', ''),
+			'offHoursMessage' => apply_filters('wpchat_off_hours_message', ''),
 		]);
 	}
 

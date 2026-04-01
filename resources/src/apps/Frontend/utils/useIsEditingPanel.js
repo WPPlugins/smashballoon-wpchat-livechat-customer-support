@@ -1,4 +1,4 @@
-import { useChatStore } from '@FDataStore/Chat/chatStore';
+import { useChatStore } from '@Frontend/context/ChatStoreContext';
 
 /**
  * Hook to check if a specific panel is being edited in the customizer.

@@ -1,6 +1,5 @@
 import { __ } from '@wordpress/i18n';
 import { getPlatformLink } from '@FDataStore/Chat/chatApi';
-import { useChatStore } from '@FDataStore/Chat/chatStore';
 import { createChatMessage } from '@FU/createChatMessage';
 import { getPlatformNameBySlug } from '@Utils/getPlatformNameBySlug';
 import { logFunnelComplete } from '@FDataStore/Chat/analyticsApi';
@@ -12,15 +11,20 @@ import { logFunnelComplete } from '@FDataStore/Chat/analyticsApi';
  * @param {(msg: object) => void} navigateToErrorPage
  * @param {(url: string) => void} openLink
  * @param {Array<string>} availablePlatforms - Array of platform slugs (strings), e.g. ['whatsapp', 'telegram', 'messenger', 'instagram']. Each slug should correspond to a supported platform.
+ * @param {Function} storeApi - The Zustand store instance for this chat widget
  * @returns {object} botMsg
  */
-export function getInitialMessages(navigateToErrorPage, openLink, availablePlatforms = null) {
+export function getInitialMessages(navigateToErrorPage, openLink, availablePlatforms = null, storeApi = null) {
   const errorMessage = __(
     'Sorry, no agents are available at the moment. Please try again later.',
     'smashballoon-wpchat-livechat-customer-support',
   );
 
-  const { setChatMessages, funnelContext, clearFunnelContext } = useChatStore.getState();
+  // Fallback to no-ops when storeApi is not provided (e.g. AssistantAvatarPanel renders
+  // a static preview in the admin customizer and doesn't need a real store).
+  const { setChatMessages, funnelContext, clearFunnelContext } = storeApi
+    ? storeApi.getState()
+    : { setChatMessages: () => {}, funnelContext: null, clearFunnelContext: () => {} };
 
   const handlePlatformClick = async (platform) => {
     try {
@@ -81,8 +85,8 @@ export function getInitialMessages(navigateToErrorPage, openLink, availablePlatf
           navigateToErrorPage(errorMessage);
         }
       }, 3000);
-    } catch {
-      navigateToErrorPage(errorMessage);
+    } catch (error) {
+      navigateToErrorPage(error);
     }
   };
 

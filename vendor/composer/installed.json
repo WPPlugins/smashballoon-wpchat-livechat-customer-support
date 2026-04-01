@@ -66,17 +66,17 @@
         },
         {
             "name": "php-di\/invoker",
-            "version": "2.3.6",
-            "version_normalized": "2.3.6.0",
+            "version": "2.3.7",
+            "version_normalized": "2.3.7.0",
             "source": {
                 "type": "git",
                 "url": "https:\/\/github.com\/PHP-DI\/Invoker.git",
-                "reference": "59f15608528d8a8838d69b422a919fd6b16aa576"
+                "reference": "3c1ddfdef181431fbc4be83378f6d036d59e81e1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https:\/\/api.github.com\/repos\/PHP-DI\/Invoker\/zipball\/59f15608528d8a8838d69b422a919fd6b16aa576",
-                "reference": "59f15608528d8a8838d69b422a919fd6b16aa576",
+                "url": "https:\/\/api.github.com\/repos\/PHP-DI\/Invoker\/zipball\/3c1ddfdef181431fbc4be83378f6d036d59e81e1",
+                "reference": "3c1ddfdef181431fbc4be83378f6d036d59e81e1",
                 "shasum": ""
             },
             "require": {
@@ -86,9 +86,9 @@
             "require-dev": {
                 "athletic\/athletic": "~0.1.8",
                 "mnapoli\/hard-mode": "~0.3.0",
-                "phpunit\/phpunit": "^9.0"
+                "phpunit\/phpunit": "^9.0 || ^10 || ^11 || ^12"
             },
-            "time": "2025-01-17T12:49:27+00:00",
+            "time": "2025-08-30T10:22:22+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -112,7 +112,7 @@
             ],
             "support": {
                 "issues": "https:\/\/github.com\/PHP-DI\/Invoker\/issues",
-                "source": "https:\/\/github.com\/PHP-DI\/Invoker\/tree\/2.3.6"
+                "source": "https:\/\/github.com\/PHP-DI\/Invoker\/tree\/2.3.7"
             },
             "funding": [
                 {
@@ -123,80 +123,49 @@
             "install-path": "..\/php-di\/invoker"
         },
         {
-            "name": "php-di\/php-di",
-            "version": "7.1.1",
-            "version_normalized": "7.1.1.0",
+            "name": "php-di\/phpdoc-reader",
+            "version": "2.2.1",
+            "version_normalized": "2.2.1.0",
             "source": {
                 "type": "git",
-                "url": "https:\/\/github.com\/PHP-DI\/PHP-DI.git",
-                "reference": "f88054cc052e40dbe7b383c8817c19442d480352"
+                "url": "https:\/\/github.com\/PHP-DI\/PhpDocReader.git",
+                "reference": "66daff34cbd2627740ffec9469ffbac9f8c8185c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https:\/\/api.github.com\/repos\/PHP-DI\/PHP-DI\/zipball\/f88054cc052e40dbe7b383c8817c19442d480352",
-                "reference": "f88054cc052e40dbe7b383c8817c19442d480352",
+                "url": "https:\/\/api.github.com\/repos\/PHP-DI\/PhpDocReader\/zipball\/66daff34cbd2627740ffec9469ffbac9f8c8185c",
+                "reference": "66daff34cbd2627740ffec9469ffbac9f8c8185c",
                 "shasum": ""
             },
             "require": {
-                "laravel\/serializable-closure": "^1.0 || ^2.0",
-                "php": ">=8.0",
-                "php-di\/invoker": "^2.0",
-                "psr\/container": "^1.1 || ^2.0"
-            },
-            "provide": {
-                "psr\/container-implementation": "^1.0"
+                "php": ">=7.2.0"
             },
             "require-dev": {
-                "friendsofphp\/php-cs-fixer": "^3",
-                "friendsofphp\/proxy-manager-lts": "^1",
-                "mnapoli\/phpunit-easymock": "^1.3",
-                "phpunit\/phpunit": "^9.6 || ^10 || ^11",
-                "vimeo\/psalm": "^5|^6"
+                "mnapoli\/hard-mode": "~0.3.0",
+                "phpunit\/phpunit": "^8.5|^9.0"
             },
-            "suggest": {
-                "friendsofphp\/proxy-manager-lts": "Install it if you want to use lazy injection (version ^1)"
-            },
-            "time": "2025-08-16T11:10:48+00:00",
+            "time": "2020-10-12T12:39:22+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
-                "files": [
-                    "src\/functions.php"
-                ],
                 "psr-4": {
-                    "SmashBalloon\\WPChat\\Vendor\\DI\\": "src\/"
+                    "SmashBalloon\\WPChat\\Vendor\\PhpDocReader\\": "src\/PhpDocReader"
                 }
             },
             "notification-url": "https:\/\/packagist.org\/downloads\/",
             "license": [
                 "MIT"
             ],
-            "description": "The dependency injection container for humans",
-            "homepage": "https:\/\/php-di.org\/",
+            "description": "PhpDocReader parses @var and @param values in PHP docblocks (supports namespaced class names with the same resolution rules as PHP)",
             "keywords": [
-                "PSR-11",
-                "container",
-                "container-interop",
-                "dependency injection",
-                "di",
-                "ioc",
-                "psr11"
+                "phpdoc",
+                "reflection"
             ],
             "support": {
-                "issues": "https:\/\/github.com\/PHP-DI\/PHP-DI\/issues",
-                "source": "https:\/\/github.com\/PHP-DI\/PHP-DI\/tree\/7.1.1"
+                "issues": "https:\/\/github.com\/PHP-DI\/PhpDocReader\/issues",
+                "source": "https:\/\/github.com\/PHP-DI\/PhpDocReader\/tree\/2.2.1"
             },
-            "funding": [
-                {
-                    "url": "https:\/\/github.com\/mnapoli",
-                    "type": "github"
-                },
-                {
-                    "url": "https:\/\/tidelift.com\/funding\/github\/packagist\/php-di\/php-di",
-                    "type": "tidelift"
-                }
-            ],
-            "install-path": "..\/php-di\/php-di"
+            "install-path": "..\/php-di\/phpdoc-reader"
         },
         {
             "name": "psr\/container",
@@ -248,6 +217,70 @@
                 "source": "https:\/\/github.com\/php-fig\/container\/tree\/1.1.2"
             },
             "install-path": "..\/psr\/container"
+        },
+        {
+            "name": "smashballoon\/framework",
+            "version": "dev-master",
+            "version_normalized": "dev-master",
+            "source": {
+                "type": "git",
+                "url": "git@github.com:awesomemotive\/sb-common.git",
+                "reference": "77aa1314e55e645ff8c79e17b2f2f4de382facbd"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https:\/\/api.github.com\/repos\/awesomemotive\/sb-common\/zipball\/77aa1314e55e645ff8c79e17b2f2f4de382facbd",
+                "reference": "77aa1314e55e645ff8c79e17b2f2f4de382facbd",
+                "shasum": ""
+            },
+            "require": {
+                "laravel\/serializable-closure": "^1.0",
+                "php": ">=7.4",
+                "php-di\/invoker": "^2.0",
+                "php-di\/phpdoc-reader": "^2.0.1",
+                "psr\/container": "^1.0"
+            },
+            "replace": {
+                "php-di\/php-di": "6.4.0"
+            },
+            "require-dev": {
+                "phpcompatibility\/php-compatibility": "^9.3",
+                "squizlabs\/php_codesniffer": "^3.7"
+            },
+            "time": "2026-02-11T20:26:46+00:00",
+            "default-branch": true,
+            "type": "library",
+            "installation-source": "dist",
+            "autoload": {
+                "psr-4": {
+                    "SmashBalloon\\WPChat\\Vendor\\Smashballoon\\Framework\\": "",
+                    "SmashBalloon\\WPChat\\Vendor\\DI\\": "Packages\/php-di\/src\/"
+                },
+                "files": [
+                    "Utilities\/functions.php",
+                    "Packages\/php-di\/src\/functions.php"
+                ],
+                "exclude-from-classmap": [
+                    "Packages\/Blocks\/blocks\/*"
+                ]
+            },
+            "scripts": {
+                "post-package-install": [
+                    "phpcs --config-set installed_paths vendor\/phpcompatibility\/php-compatibility"
+                ]
+            },
+            "authors": [
+                {
+                    "name": "Smashballoon",
+                    "email": "support@smashballoon.com"
+                }
+            ],
+            "description": "WordPress plugin framework. Developed by SmashBalloon Team.",
+            "support": {
+                "source": "https:\/\/github.com\/awesomemotive\/sb-common\/tree\/master",
+                "issues": "https:\/\/github.com\/awesomemotive\/sb-common\/issues"
+            },
+            "install-path": "..\/smashballoon\/framework"
         }
     ],
     "dev": false,

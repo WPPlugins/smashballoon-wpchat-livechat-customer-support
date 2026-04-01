@@ -1,7 +1,7 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
 import SvgLoader from '@Components/SvgLoader';
-import { useChatStore } from '@FDataStore/Chat/chatStore';
+import { useChatStore } from '@Frontend/context/ChatStoreContext';
 
 /**
  * ChatConversationIntro displays the intro header for conversation history.

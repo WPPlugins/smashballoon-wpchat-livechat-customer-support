@@ -1,7 +1,7 @@
 import React from 'react';
 import { Route, MemoryRouter as Router, Routes, useLocation } from 'react-router';
 import { AnimatePresence } from 'motion/react';
-import { useChatStore } from '@FDataStore/Chat/chatStore';
+import { useChatStore } from '@Frontend/context/ChatStoreContext';
 import PageLayout from '@FC/PageLayout';
 import Chat from '@FP/chat';
 import Home from '@FP/home';

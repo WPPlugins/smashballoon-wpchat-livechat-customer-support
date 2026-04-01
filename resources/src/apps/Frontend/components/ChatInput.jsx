@@ -1,6 +1,6 @@
 import React from 'react';
 import SvgLoader from '@Components/SvgLoader';
-import { useChatStore } from '@FDataStore/Chat/chatStore';
+import { useChatStore } from '@Frontend/context/ChatStoreContext';
 import { cn } from '@Utils/cn';
 
 const chatInputVariations = {

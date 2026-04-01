@@ -12,11 +12,11 @@ use SmashBalloon\WPChat\Common\Contracts\ServiceProviderInterface;
 class ChatBubbleGUIService implements ServiceProviderInterface
 {
 	/**
-	 * Track if shortcode is present on current page.
+	 * Counter for unique shortcode instance IDs.
 	 *
-	 * @var bool
+	 * @var int
 	 */
-	private $shortcode_present = false;
+	private static $shortcode_counter = 0;
 
 	/**
 	 * Register service hooks and filters.
@@ -27,7 +27,6 @@ class ChatBubbleGUIService implements ServiceProviderInterface
 	{
 		add_action('wp_footer', [$this, 'injectChatBubbleTemplate']);
 		add_action('init', [$this, 'chatBubbleShortCode']);
-		add_action('wp', [$this, 'detectShortcodePresence']);
 	}
 
 
@@ -44,34 +43,15 @@ class ChatBubbleGUIService implements ServiceProviderInterface
 		add_shortcode('wpchat', [$this, 'renderChatBubbleShortCode']);
 	}
 
-
-	/**
-	 * Detect if shortcode is present on current page.
-	 *
-	 * @return void
-	 */
-	public function detectShortcodePresence(): void
-	{
-		global $post;
-
-		if (is_singular() && $post) {
-			$this->shortcode_present = has_shortcode($post->post_content, 'wpchat');
-		}
-	}
-
 	/**
 	 * Inject chat bubble template automatically.
+	 * Now renders alongside shortcodes with independent state.
 	 *
 	 * @return void
 	 */
 	public function injectChatBubbleTemplate(): void
 	{
-		// Don't inject if shortcode is present on the page.
-		if ($this->shortcode_present) {
-			return;
-		}
-
-		echo wp_kses_post('<div id="wp-chat" class="wp-chat-frontend"></div>');
+		echo wp_kses_post('<div id="wp-chat-floating" class="wp-chat-frontend" data-instance-type="floating"></div>');
 	}
 
 
@@ -79,21 +59,27 @@ class ChatBubbleGUIService implements ServiceProviderInterface
 	 * Render chat bubble for shortcode.
 	 *
 	 * Default: [wpchat] renders inline, visible, without toggle button.
+	 * Each shortcode instance gets a unique ID for independent state.
 	 *
 	 * @param array $atts Shortcode attributes from WordPress
 	 * @return string The HTML content for the shortcode (sanitized)
 	 */
 	public function renderChatBubbleShortCode($atts = []): string
 	{
+		// Increment counter for unique instance ID
+		self::$shortcode_counter++;
+		$instance_id = self::$shortcode_counter;
+
 		// Parse shortcode attributes with smart defaults (inline, visible, no toggle)
 		$attributes = shortcode_atts([
 			'disablefixed' => 'true',       // Default to inline positioning
 			'showchat' => 'true',           // Default to visible/open
-			'disablechattoggle' => 'true',  // Default to no toggle button
+			'disablechattoggle' => 'false',  // Default to have toggle button
 		], $atts);
 
 		// Build data attributes array with proper boolean conversion
 		$data_attrs_array = [];
+		$data_attrs_array[] = 'data-instance-type="shortcode"';
 
 		// Convert to boolean using filter_var for flexible input handling
 		if (filter_var($attributes['disablefixed'], FILTER_VALIDATE_BOOLEAN)) {
@@ -111,15 +97,17 @@ class ChatBubbleGUIService implements ServiceProviderInterface
 			'div' => array(
 				'id' => array(),
 				'class' => array(),
+				'data-instance-type' => array(),
 				'data-disable-fixed' => array(),
 				'data-show-chat' => array(),
 				'data-disable-chat-toggle' => array(),
 			),
 		);
 
-		// Build complete HTML string, then sanitize with explicit allowed tags
+		// Build complete HTML string with unique ID, then sanitize with explicit allowed tags
 		$html = sprintf(
-			'<div id="wp-chat" class="wp-chat-frontend" %s></div>',
+			'<div id="wp-chat-shortcode-%d" class="wp-chat-frontend" %s></div>',
+			$instance_id,
 			implode(' ', $data_attrs_array)
 		);
 

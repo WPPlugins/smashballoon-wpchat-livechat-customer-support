@@ -2,10 +2,35 @@
  * Conversation storage utility for persisting chat messages.
  * Uses localStorage for data (shared across tabs).
  * Clears when PHP session expires (browser close or session timeout).
+ * Supports multiple independent widget instances via instanceId.
  */
 
-const STORAGE_KEY = 'wpchat_conversation_history';
-const SESSION_ID_KEY = 'wpchat_session_id';
+const STORAGE_KEY_PREFIX = 'wpchat_conversation_history';
+const SESSION_ID_KEY_PREFIX = 'wpchat_session_id';
+
+/**
+ * Get storage key for a specific instance.
+ * @param {string} instanceId - The instance identifier.
+ * @returns {string} The storage key.
+ */
+const getStorageKey = (instanceId) => {
+  if (!instanceId || instanceId === 'default') {
+    return STORAGE_KEY_PREFIX;
+  }
+  return `${STORAGE_KEY_PREFIX}_${instanceId}`;
+};
+
+/**
+ * Get session ID key for a specific instance.
+ * @param {string} instanceId - The instance identifier.
+ * @returns {string} The session ID key.
+ */
+const getSessionIdKey = (instanceId) => {
+  if (!instanceId || instanceId === 'default') {
+    return SESSION_ID_KEY_PREFIX;
+  }
+  return `${SESSION_ID_KEY_PREFIX}_${instanceId}`;
+};
 
 /**
  * Safely set item in localStorage, handling quota and availability errors.
@@ -23,32 +48,36 @@ const safeSetItem = (key, value) => {
 };
 
 /**
- * Clear all conversation data.
+ * Clear all conversation data for a specific instance.
+ * @param {string} instanceId - The instance identifier.
  * @returns {void}
  */
-const clearAllConversations = () => {
-	localStorage.removeItem(STORAGE_KEY);
-	localStorage.removeItem(STORAGE_KEY + '_archive');
+const clearAllConversations = (instanceId) => {
+	const storageKey = getStorageKey(instanceId);
+	localStorage.removeItem(storageKey);
+	localStorage.removeItem(storageKey + '_archive');
 };
 
 /**
  * Check if PHP session has changed (expired or new session).
+ * @param {string} instanceId - The instance identifier.
  * @returns {boolean} True if session has changed.
  */
-const isSessionChanged = () => {
+const isSessionChanged = (instanceId) => {
 	const currentSessionId = window.wpChatFrontend?.sessionId;
 	if (!currentSessionId) return false;
 
-	const storedSessionId = localStorage.getItem(SESSION_ID_KEY);
+	const sessionIdKey = getSessionIdKey(instanceId);
+	const storedSessionId = localStorage.getItem(sessionIdKey);
 	if (!storedSessionId) {
 		// First visit - store session ID
-		safeSetItem(SESSION_ID_KEY, currentSessionId);
+		safeSetItem(sessionIdKey, currentSessionId);
 		return false;
 	}
 
 	if (storedSessionId !== currentSessionId) {
 		// Session changed - update stored ID
-		safeSetItem(SESSION_ID_KEY, currentSessionId);
+		safeSetItem(sessionIdKey, currentSessionId);
 		return true;
 	}
 
@@ -57,10 +86,12 @@ const isSessionChanged = () => {
 
 /**
  * Move current conversation to archive (append to existing archive).
+ * @param {string} instanceId - The instance identifier.
  * @returns {void}
  */
-const moveCurrentToArchive = () => {
-	const current = localStorage.getItem(STORAGE_KEY);
+const moveCurrentToArchive = (instanceId) => {
+	const storageKey = getStorageKey(instanceId);
+	const current = localStorage.getItem(storageKey);
 	if (!current) return;
 
 	try {
@@ -68,7 +99,7 @@ const moveCurrentToArchive = () => {
 		const currentMessages = currentData.messages || [];
 		if (currentMessages.length === 0) return;
 
-		const existingArchive = localStorage.getItem(STORAGE_KEY + '_archive');
+		const existingArchive = localStorage.getItem(storageKey + '_archive');
 		let archivedMessages = [];
 		let archivedDate = currentData.displayDate;
 
@@ -82,8 +113,8 @@ const moveCurrentToArchive = () => {
 			messages: [...archivedMessages, ...currentMessages],
 			displayDate: archivedDate || getCurrentDateString(),
 		};
-		safeSetItem(STORAGE_KEY + '_archive', JSON.stringify(newArchive));
-		localStorage.removeItem(STORAGE_KEY);
+		safeSetItem(storageKey + '_archive', JSON.stringify(newArchive));
+		localStorage.removeItem(storageKey);
 	} catch (e) {
 		// Ignore parse errors
 	}
@@ -91,20 +122,22 @@ const moveCurrentToArchive = () => {
 
 /**
  * Clear data if PHP session changed. Call on page load.
+ * @param {string} instanceId - The instance identifier.
  * @returns {void}
  */
-export const clearExpiredData = () => {
-	if (isSessionChanged()) {
-		clearAllConversations();
+export const clearExpiredData = (instanceId = 'default') => {
+	if (isSessionChanged(instanceId)) {
+		clearAllConversations(instanceId);
 	}
 };
 
 /**
  * Initialize session - moves current messages to archive.
+ * @param {string} instanceId - The instance identifier.
  * @returns {void}
  */
-export const initSession = () => {
-	moveCurrentToArchive();
+export const initSession = (instanceId = 'default') => {
+	moveCurrentToArchive(instanceId);
 };
 
 /**
@@ -149,9 +182,10 @@ const isSerializable = (msg) => {
 /**
  * Save current conversation to localStorage.
  * @param {Array} messages - Array of message objects.
+ * @param {string} instanceId - The instance identifier.
  * @returns {void}
  */
-export const saveConversation = (messages) => {
+export const saveConversation = (messages, instanceId = 'default') => {
 	if (!messages || messages.length === 0) return;
 
 	const serializableMessages = messages.filter(isSerializable);
@@ -173,23 +207,25 @@ export const saveConversation = (messages) => {
 		messages: messagesWithTime,
 		displayDate: getCurrentDateString(),
 	};
-	safeSetItem(STORAGE_KEY, JSON.stringify(data));
+	safeSetItem(getStorageKey(instanceId), JSON.stringify(data));
 };
 
 /**
  * Check if old (archived) conversations exist.
+ * @param {string} instanceId - The instance identifier.
  * @returns {boolean} True if archived conversations exist.
  */
-export const hasOldConversations = () => {
-	return !!localStorage.getItem(STORAGE_KEY + '_archive');
+export const hasOldConversations = (instanceId = 'default') => {
+	return !!localStorage.getItem(getStorageKey(instanceId) + '_archive');
 };
 
 /**
  * Get archived (old) conversations from previous session.
+ * @param {string} instanceId - The instance identifier.
  * @returns {Array|null} Array of messages or null if none exist.
  */
-export const getOldConversations = () => {
-	const data = localStorage.getItem(STORAGE_KEY + '_archive');
+export const getOldConversations = (instanceId = 'default') => {
+	const data = localStorage.getItem(getStorageKey(instanceId) + '_archive');
 	if (!data) return null;
 
 	try {
@@ -202,10 +238,11 @@ export const getOldConversations = () => {
 
 /**
  * Get the display date of archived conversations.
+ * @param {string} instanceId - The instance identifier.
  * @returns {string|null} Formatted date string or null if no archived conversations.
  */
-export const getOldConversationsDisplayDate = () => {
-	const data = localStorage.getItem(STORAGE_KEY + '_archive');
+export const getOldConversationsDisplayDate = (instanceId = 'default') => {
+	const data = localStorage.getItem(getStorageKey(instanceId) + '_archive');
 	if (!data) return null;
 
 	try {

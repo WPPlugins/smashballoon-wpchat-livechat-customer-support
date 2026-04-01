@@ -4,7 +4,7 @@ import { motion } from 'motion/react';
 import { __ } from '@wordpress/i18n';
 import SvgLoader from '@Components/SvgLoader';
 import ChatSubSection from '@FC/ChatSubSection';
-import { useChatStore } from '@FDataStore/Chat/chatStore';
+import { useChatStore } from '@Frontend/context/ChatStoreContext';
 import { useTransitions } from '@Hooks/useTransitions';
 import { cn } from '@Utils/cn';
 import useFaqsStore from '@FDataStore/faqs/faqsStore';

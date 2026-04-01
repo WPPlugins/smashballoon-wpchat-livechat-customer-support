@@ -56,6 +56,17 @@ class PluginUninstallService implements ServiceProviderInterface
 		// Clean up funnels visibility map
 		delete_option('wpchat_funnels_visibility_map');
 
+		// Clean up wpchat_admin capability from all roles
+		global $wp_roles;
+		if (isset($wp_roles) && is_object($wp_roles)) {
+			foreach ($wp_roles->roles as $role_name => $role_data) {
+				$role = get_role($role_name);
+				if ($role && $role->has_cap('wpchat_admin')) {
+					$role->remove_cap('wpchat_admin');
+				}
+			}
+		}
+
 		// Clean up vector embeddings
 		try {
 			$vectorService = $container->get(\SmashBalloon\WPChat\Common\Services\VectorEmbeddingService::class);

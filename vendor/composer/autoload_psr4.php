@@ -6,9 +6,11 @@ $vendorDir = dirname(__DIR__);
 $baseDir = dirname($vendorDir);
 
 return array(
+    'SmashBalloon\\WPChat\\Vendor\\Smashballoon\\Framework\\' => array($vendorDir . '/smashballoon/framework'),
     'SmashBalloon\\WPChat\\Vendor\\Psr\\Container\\' => array($vendorDir . '/psr/container/src'),
+    'SmashBalloon\\WPChat\\Vendor\\PhpDocReader\\' => array($vendorDir . '/php-di/phpdoc-reader/src/PhpDocReader'),
     'SmashBalloon\\WPChat\\Vendor\\Laravel\\SerializableClosure\\' => array($vendorDir . '/laravel/serializable-closure/src'),
     'SmashBalloon\\WPChat\\Vendor\\Invoker\\' => array($vendorDir . '/php-di/invoker/src'),
-    'SmashBalloon\\WPChat\\Vendor\\DI\\' => array($vendorDir . '/php-di/php-di/src'),
+    'SmashBalloon\\WPChat\\Vendor\\DI\\' => array($vendorDir . '/smashballoon/framework/Packages/php-di/src'),
     'SmashBalloon\\WPChat\\' => array($baseDir . '/src'),
 );

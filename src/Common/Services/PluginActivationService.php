@@ -55,12 +55,26 @@ class PluginActivationService implements ServiceProviderInterface
 		delete_transient('wpchat_pro_migrations_verified');
 
 		$this->migrator->migrate();
+		$this->registerCapabilities();
 
 		// Trigger plugin activation hook for other services.
 		do_action('wpchat_plugin_activated');
 
 		// Set redirect flag.
 		set_transient('wpchat_activation_redirect', true, 30);
+	}
+
+	/**
+	 * Register the wpchat_admin capability for the administrator role.
+	 *
+	 * @return void
+	 */
+	private function registerCapabilities(): void
+	{
+		$admin_role = get_role('administrator');
+		if ($admin_role && !$admin_role->has_cap('wpchat_admin')) {
+			$admin_role->add_cap('wpchat_admin');
+		}
 	}
 
 	/**

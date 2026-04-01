@@ -106,6 +106,6 @@ abstract class RestEndpoint extends WP_REST_Controller
 	 */
 	public function checkPermission()
 	{
-		return current_user_can('manage_options');
+		return current_user_can('manage_options') || current_user_can('wpchat_admin');
 	}
 }
