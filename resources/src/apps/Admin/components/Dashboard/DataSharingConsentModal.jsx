@@ -41,7 +41,7 @@ export default function DataSharingConsentModal({ isOpen, onAccept, onSkip }) {
                 </h3>
                 <div className='wpchat:text-sm wpchat:text-gray-700 wpchat:flex wpchat:flex-col wpchat:gap-3'>
                   <p className='wpchat:m-0'>
-                    {__('Help us build the best chat plugin for WordPress. By sharing anonymous usage data, you\'ll help our team prioritize the features that matter most.', 'smashballoon-wpchat-livechat-customer-support')}
+                    {__('Help us build the best chat plugin for WordPress. By sharing usage data (your site URL, versions, active plugins and theme, and licence status), you\'ll help our team prioritize the features that matter most.', 'smashballoon-wpchat-livechat-customer-support')}
                   </p>
                   <p className='wpchat:m-0'>
                     {__('In return, we\'ll keep you in the loop with product updates and helpful tips. You can change your mind anytime in Settings.', 'smashballoon-wpchat-livechat-customer-support')}

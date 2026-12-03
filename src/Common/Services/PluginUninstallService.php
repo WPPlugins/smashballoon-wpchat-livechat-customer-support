@@ -60,6 +60,11 @@ class PluginUninstallService implements ServiceProviderInterface
 		delete_option('wpchat_translations_version');
 		delete_site_transient('wpchat_t15s_smashballoon-wpchat-livechat-customer-support');
 
+		// Clean up usage tracking
+		wp_clear_scheduled_hook('wpchat_usage_tracking_cron');
+		delete_option('wpchat_usage_tracking_last_send');
+		delete_option('wpchat_usage_tracking_site_token');
+
 		// Clean up wpchat_admin capability from all roles
 		global $wp_roles;
 		if (isset($wp_roles) && is_object($wp_roles)) {

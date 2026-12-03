@@ -4,9 +4,9 @@ Tags: whatsapp, chat button, click-to-chat, chat widget, customer support
 Author: Smash Balloon
 Author URI: https://wpchat.com
 Requires at least: 5.8
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.4.6
+Stable tag: 1.4.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -177,11 +177,12 @@ Interaction analytics (widget opens and closes, navigation, FAQ clicks, FAQ rati
 
 **External Connections**
 
-This plugin connects to three external sites:
+This plugin connects to four external sites:
 
 * **wpchat.com**: Used for performing seamless upgrades from Free version to the Pro plugin.
 * **api.wpchat.com**: Used for AI enabled features like smart search. When smart search is on, the text a visitor types into the FAQ search is sent to api.wpchat.com. Turn smart search off on the FAQs page, or with the `wpchat_smart_search_enabled` filter, to use the local FAQ search only.
 * **license.wpchat.com**: Used for license related requests, like license activation, deactivation and checks.
+* **usage.smashballoon.com**: Only when you allow usage data sharing in WPChat > Settings (off by default in the free version), a weekly report is sent with your site URL, WordPress, PHP and plugin versions, active plugins and theme, and your WPChat licence tier and status. It never includes chat content, FAQs, or your visitors' data. Turn data sharing off in WPChat > Settings to stop it.
 
 **Data Usage**
 
@@ -255,6 +256,9 @@ Add up to 10 frequently asked questions in the free version (unlimited in Pro). 
 8. Chat funnels builder (Pro)
 
 == Changelog ==
+
+= 1.4.7 =
+* New: When usage data sharing is on in WPChat > Settings, WPChat sends a weekly usage report: your site URL, WordPress, PHP and plugin versions, active plugins and theme. We use it to keep WPChat secure and up to date, and to decide which features to build next. It never includes chat content or visitor data.
 
 = 1.4.6 =
 * Tweak: Connecting Smart Search from the emailed link now opens a "Connect Smart Search" screen in WPChat, so you confirm before Smart Search connects.

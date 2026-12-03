@@ -6,7 +6,7 @@ export default function DataSharingSection({
   dataSharingConsent,
   onConsentChange,
   title = __('Help improve WPChat', 'smashballoon-wpchat-livechat-customer-support'),
-  description = __('Share anonymised usage data with WPChat and Smash Balloon to help improve our products. This also enables in-plugin notifications for updates, fixes, and new features.', 'smashballoon-wpchat-livechat-customer-support'),
+  description = __('Share usage data with WPChat and Smash Balloon to help improve our products: your site URL, WordPress, PHP and plugin versions, active plugins and theme, and licence status. This also enables in-plugin notifications for updates, fixes, and new features.', 'smashballoon-wpchat-livechat-customer-support'),
 }) {
   return (
     <div className='wpchat:rounded-lg wpchat:shadow wpchat:border wpchat:border-gray-200 wpchat:md:py-6 wpchat:md:px-11 wpchat:p-5 wpchat:bg-[linear-gradient(180deg,#F1FBFF_0%,#FFFFFF_41.61%)]'>

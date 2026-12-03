@@ -8,6 +8,7 @@ use SmashBalloon\WPChat\Common\Services\Chat\ChatBubbleGUIService;
 use SmashBalloon\WPChat\Common\Contracts\LicenseServiceInterface;
 use SmashBalloon\WPChat\Common\Services\Database\AgentRoutingService;
 use SmashBalloon\WPChat\Common\Services\Analytics\AnalyticsCron;
+use SmashBalloon\WPChat\Common\Services\UsageTracking\UsageTrackingService;
 
 /**
  * ServiceContainer
@@ -53,6 +54,7 @@ protected array $providers = array(
     AnalyticsCron::class,
     NotificationService::class,
     DebugService::class,
+    UsageTrackingService::class,
 );
 
 /**

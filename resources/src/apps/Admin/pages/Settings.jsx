@@ -553,7 +553,7 @@ export default function Support() {
                   )}
                   titleClassName='wpchat:text-base wpchat:leading-[1.6]'
                   description={__(
-                    'Share anonymised usage data with WPChat and Smash Balloon to help improve our products.',
+                    'Share usage data with WPChat and Smash Balloon to help improve our products: your site URL, versions, active plugins and theme, and licence status.',
                     'smashballoon-wpchat-livechat-customer-support',
                   )}
                   descriptionClassName='wpchat:text-gray-700 wpchat:max-w-[395px] wpchat:leading-[1.6] wpchat:mb-0'
@@ -631,7 +631,7 @@ export default function Support() {
               )}
               titleClassName='wpchat:text-base wpchat:leading-[1.6]'
               description={__(
-                "To keep your WPChat and Smash Balloon plugins secure and up to date, we collect limited, anonymised usage data. We never collect your chat content or your visitors' personal information. We'll also send you occasional in-plugin notifications about updates, fixes, and new features.",
+                "To keep your WPChat and Smash Balloon plugins secure and up to date, we collect limited usage data: your site URL, WordPress, PHP and plugin versions, active plugins and theme, and licence status. We never collect your chat content or your visitors' personal information. We'll also send you occasional in-plugin notifications about updates, fixes, and new features.",
                 'smashballoon-wpchat-livechat-customer-support',
               )}
               descriptionClassName='wpchat:text-gray-700 wpchat:leading-[1.6] wpchat:mb-0 wpchat:max-w-none'
